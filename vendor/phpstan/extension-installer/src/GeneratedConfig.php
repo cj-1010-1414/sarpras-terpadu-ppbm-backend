@@ -12,7 +12,7 @@ final class GeneratedConfig
 	public const EXTENSIONS = array (
   'nette/phpstan-rules' => 
   array (
-    'install_path' => '/home/cj/Projects/sarpras-terpadu-ppbm/vendor/nette/phpstan-rules',
+    'install_path' => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/vendor/nette/phpstan-rules',
     'relative_install_path' => '../../../nette/phpstan-rules',
     'extra' => 
     array (

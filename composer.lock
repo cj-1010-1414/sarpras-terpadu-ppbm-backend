@@ -568,7 +568,8 @@
                 "issues": "https://github.com/nette/database/issues",
                 "source": "https://github.com/nette/database/tree/v3.2.10"
             },
-            "time": "2026-10-27T21:45:24+00:00"
+            "time": "2026-10-27T21:45:24+00:00",
+            "published-time": "2026-10-27T21:49:50+00:00"
         },
         {
             "name": "nette/di",
@@ -1815,5 +1816,5 @@
         "php": ">= 8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

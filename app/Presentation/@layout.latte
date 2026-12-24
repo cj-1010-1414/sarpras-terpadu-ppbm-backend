@@ -12,6 +12,21 @@
 <body>
 	<div n:foreach="$flashes as $flash" n:class="flash, $flash->type">{$flash->message}</div>
 
+	<nav>
+    {if $user->isLoggedIn()}
+        <span>{$user->getIdentity()->phone}</span>
+        {if $user->isInRole('super_admin')}
+            <a n:href="UserApproval:">Pending Approvals</a>
+        {/if}
+        <a n:href="Sign:out">Sign out</a>
+    {else}
+        <a n:href="Sign:in">Sign in</a>
+        <a n:href="Sign:up">Register</a>
+    {/if}
+	</nav>
+
 	{include content}
+
+	<script src="{$basePath}/js/netteForms.min.js"></script>
 </body>
 </html>

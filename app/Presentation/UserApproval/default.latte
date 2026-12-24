@@ -1,0 +1,30 @@
+{block content}
+<h1>Pending Registrations</h1>
+
+{if count($pendingUsers) === 0}
+    <p>No pending accounts right now.</p>
+{else}
+    <table>
+        <thead>
+            <tr>
+                <th>Phone</th>
+                <th>Registered At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {foreach $pendingUsers as $u}
+                <tr>
+                    <td>{$u->phone}</td>
+                    <td>{$u->created_at|date:'Y-m-d H:i'}</td>
+                    <td>
+                        {form "actionForm-{$u->id}"}
+                            <button n:name="approve">Approve</button>
+                            <button n:name="reject">Reject</button>
+                        {/form}
+                    </td>
+                </tr>
+            {/foreach}
+        </tbody>
+    </table>
+{/if}
