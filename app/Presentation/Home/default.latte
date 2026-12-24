@@ -1,38 +1,655 @@
 {* This is the welcome page, you can delete it *}
 
 {block content}
-<div id="banner">
-	<h1 n:block=title>Congratulations!</h1>
-</div>
 
-<div id="content">
-	<h2>You have successfully created your <a href="https://nette.org">Nette</a> Web project.</h2>
+<main>
+  <!-- HERO / HEADER -->
+  <section class="bg-base-100">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16"
+    >
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+      >
+        <!-- Left: Title & Description -->
+        <header class="lg:col-span-7 space-y-5">
+          <div
+            class="inline-flex items-center gap-2 rounded-box border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-primary"
+          >
+            <span
+              class="size-2 rounded-full bg-primary shrink-0"
+              aria-hidden="true"
+            ></span>
+            Pondok Pesantren Baitul Mukhlasin
+          </div>
 
-	<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABVCAYAAAD0bJKxAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAACudJREFUeNrMXG1sFMcZfvfu7ECw7+xDaQL+AApE1B+EJLapSNs4QIhtVWpSVTJNVIkqatX+II1apf8SoTZSq/KHiv5oqRolVaUS5UfgD04qtRAcUGipSrDdjxjHxDa0xOIcDBiMOU9nZj9udndmZ2Y/zjen0d7uzs7u+8z7Pu87H7sGCFLvrqfWGABbwMyBqfW5C5BrvhFYBkFFpiMvP3HlQ94JgwPI43izD+du1dpbn8XArLlRmaLLW+Qiznte3n7lPS4wPU/uyuHN6zg/rXpPwzAvb+kfhSzWGJTMg0fHBfGe3ZQ+hbORonIQcN5wAdOz80kCygnWbOrzeWhsbITabBZyuSz/ptYNjU3HwaidXhIBw6SF4i2YW5iGIlownz+FAUpTKLpfsTQnYwqI9tmgVFVVwUMPb4F8fqWjTsW7RQtiDio43WMsg3S6puwChtXE6lQNrKi6D67dnoC5uzOAiqY8qTS1mHWkTGrXjp1rcB0v2hdtfHAj1pAcLBaLUFxkcvEuzkUr33WdIxipZm1QUMiskHLLmiFtVNHyWAzyfGt/8ufPfc3WmD0swCMj/6RZyCucYy35Mcimb8bCJShZog1MBBysNcRyjmawGW1RIdige4vMAy2RgNIqRfUv4mwCgzUGoTo/XbNUgpTuiipJwGg3qHPIV0Sqij47FHckLqBi/Uiwn1F9JkNYMyqft0EJWh+yhEQ2MAINUeEWFzYoPg5ZMgJmrs2UorQQ3CIhGZSghkSqBsnNIhOKW3wgSmRACVoSitdUEVLkGCOoLxDyAcvlwWR1I+4Jg88xOtzCtaSKETAi+fqVQf8mcZFvbAJGMSUf+YbgFtEDLbmAEJLzXO46KrdYWobEalB+ARN11zG3cFkFFNSLVGkhtLsWAVkm4kVJgcfGMTKyNUS8wlynRb4oIWVBMVxiyTE+Pu7nGCOMlyIcg5ZOQKXLVOo1LGywMJk4ngtVmoBhb2zluvr6mNw1CmEiuMCqulZYXpVzDn08fTo2jYuCXzqdJqYk6F3zHLbQXetz97KqLPxg+3HXsbfO7oW/T7wp65smZ6qMHCnR4DHS+Kl2ztjcsqrXV6xlda+7nKLqq2S2TpUx9Ewk2zX8SKum1tW9nGN9sCyThdsLs9EpBkXgGaIxNGqVZFlFSLMVifAEBJJu3bkGlz8bdgHmKs6bfok4fcKrt6RRyAJGoT4pcCpqypoRoy1j06dg7NNTLnOKRcCwc1sOx0QzXefhdFqQNaORSwMwcnnA2W9r6KPEHMvknSb/8PtKcfSwFXoW9SuaqPB2GsbAEE4hJrW8OucAd/bim1K+6FjXD60NvbD+vseca23zJFo4+NEhrJGnlTmI9a4pbTPlNB2yIl+k0IKstlyaGYbbd2bpcQKQi2cknuTFXX+B/q6DFGQWFJLIfltjH3x/+xHoWNuvSVaS3rU2sSuOdnas3e38H/zoN04ZAkznOvMcEYqYEwVNUCsh7Ib6NijcnKDaMXNz0oqPcrQeG6zdWw/CZdwApBF0vFL43jVjWr6YA4nNiAjjmNHUgHPfkaljLnNqwyZydvywcMj0bx//ES5cOUXLeNO7Q7+AH/Uch3xNM93/8oPfhcNnXpC3HCNHKnIA5+h6sJqSX1tDDwOKCQR7GTnGahYKsOuxT0+XQPHcjmjau8P7S4SONZDvmjmG5It8Ax5CDhxS8iAd60pmNDQ14LvPMHNsw/2PQf29TfzoVUHAS4VhF+foxj+ZOKJGhOTXm2bUXgJh8pjvOgJW4caEYwJtjb1w8j+HlJ5r/f3bqJmSTulqsvUQMrl/weIhmWdSGqhSHbySVUOEZN3pt7/ye245ViBCoif/fUjYbnks7FPtL0F7k98z8RqmcGNSY8w3TJfCg4JKsNXJmBERgpiKLDXk24UCdX5+NzzT8aoPEELIrDnyPI5wAgAJNMaQBG/aw4R2y9Y0USHDJGpORGuQ22ye3XawFA8VhuCd8/thaNLNWwe+Na38jCDsXUO4yTYVjWHNiHDIT99+NBDY57vfoOZBUhfWjPf+5Tanns0/doHyqz89jc1zVjlGEY6Fo4C+UtRhQZ7XIMI5BItbVegMrJ2hiQGXOREuYQtveKBkIu98uJ+CInOuog6n79khYNghCjZeoIhQrBn99cJhqas8P3HMrXFN7i4Cm+asWMhbV3tjrzSY84IS2LtWGWYQDT14BSR/O9eXtOUqNqMpHF/IYh6iASw4XUwd3pRf0ewTkHQnera8FKwxIo2FOE0pQE1ZoVgTkZkkW7bR8k52vVOYV+z0TNersP6Bbc6lG/D/vT1H6DW6QxAIacQxSp5KEOA15NtgpRWskXQGm5GqpRKNeQ5KnmcrBnjgnBnmD/xjP3xnhxkH3Yvd9Qs9R33Xz81fo0TfuLLd/5goeKRWSWPUTImvpl0b3GZ06eqwcmh+ax6b0yeMOeG67NPnsTb9YXAvFZ6XRv97Cva99Ygr/iG9blAZvbMHGzoffoTMYXRHMaOWr1+BbMM8J0AjoXnWinZnKb/oDFuQ+IdkJ3j732lPlJyFzc19kK81y9zCQI3iMrQByPW1pesL1ydx40wG3py8aFG93DjxSt/YE1pdApFZIcGKqqmrw5F4i7Q4EUik/XNYqz4YPSxE9+r1CZqV+4BUEEO/SyAEUXX8Vbl/imIpolXUM0tANSZKV4B1hZUiYGRhoPS+UsjBu3AzbolOmoUcpPeWyUS7GfJzTAUIGLr3617ny/SuwYhgS0ssZAzvQyEA/nLWKKstyy1kIubonnDTJRYNUFDMNBLnKlnJhJveclbRw+mudkhYwDiSOeEWcbItyorNxAQM8W4T8k24RSEIw3AHb2UUMNTtZCuq4nDXNqhIZdVmOQXUvZzTsNK3T3TvVAkCRqlMqDFh3z5BlSSgAvhIiWOSfIYyxDdJfGxDbzlrXBpTRgGDL0UcOQxPgGcEX6TzgOV+Qx/F9aYqf31MtI4dqiQBwzZgrO5a0IlEib1mwq8vjne1E3DX4SfqkhAwDkeR2MuiSypgyLpcqzbB/ARTLIGRaC5ae80/BC+g1lotHmT63nrMkxft3vU5jRGGeEwigdgmjirTGVoRxSP129d+dxTDdU4CrPJy+KitqL0EHsSv8OlOy6bMrzIdoRrzhZYWst2DzxKTqqukFox1BkFSoGo5+fSb8frP+sc/sTkG3j/zAfl6YDfOn4WOY2JuQV2uCfM2iq0p1RiUTJVBrMb5iJlxbba0EulLW79IFrQdAOuDXqpp01cLULv6TqjWLstcEacqEpUQTslU0xCFgNL982+O08nw6xgTB5izj9bBjtFF+r9106a1YH5B8XHcZ6rDLNwddLPN35iBXOMCVFySjgFRD/TLX3+vcMA+dnJwEO7Mz4PhcT6Gwtb5v/P5mrpVGzMPkclMywwMS63dW0CGrba0bMnFSx0fHR803P/NGNRA1mchzW4f2Zrn7DKIBqvc4wCv/XDmhAc+15bUmeYJzcmi4ynBcVkdPOB57Y04HY8wr1UtKlzvnDOs6FcmUCrgWNgt+98LDvuQixwBFz3nZFtRPUIgw4ASJHBKsB+UvfcAjvCybH/gxGD2Fz3gpphjwNn3BbcZibmkJMdk/1MKZhekMSigpXn/FxXKiupzmVIqwP5l/KLDRTJiB0WegSBuAL33TET7XI+k6p1AAigEAGAodM2C3mlBgmMywlbZAjjrqtSTobEvKwsaGgMhQFPd56b/CzAArAe2YDJd4I4AAAAASUVORK5CYII=" alt="">
-	If you are exploring Nette for the first time, you should read the
-	<a href="https://doc.nette.org/quickstart">Quick Start</a>, <a href="https://doc.nette.org">documentation</a>,
-	<a href="https://blog.nette.org">blog</a> and <a href="https://forum.nette.org">forum</a>.</p>
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-base-content"
+          >
+            SARPRAS TERPADU
+          </h1>
 
-	<h2>We hope you enjoy Nette!</h2>
-</div>
+          <div class="w-20 h-1 rounded-box bg-accent"></div>
 
-<style>
-	html { font: normal 18px/1.3 Georgia, "New York CE", utopia, serif; color: #666; -webkit-text-stroke: 1px rgba(0,0,0,0); overflow-y: scroll; }
-	body { background: #3484d2; color: #333; margin: 2em auto; padding: 0 .5em; max-width: 600px; min-width: 320px; }
+          <p
+            class="italic text-base sm:text-lg leading-relaxed text-base-content/80 max-w-2xl"
+          >
+            Di halaman ini, panjenengan bisa melihat, memantau, mengawasi,
+            melaporkan, atau memberikan kritik dan saran mengenai fasilitas
+            dan peralatan yang ada di lingkungan Pondok Pesantren Baitul
+            Mukhlasin.
+          </p>
 
-	a { color: #006aeb; padding: 3px 1px; }
-	a:hover, a:active, a:focus { background-color: #006aeb; text-decoration: none; color: white; }
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="/pages/laporan-kebutuhan-lapangan/"
+              class="btn btn-primary btn-sm sm:btn-md"
+            >
+              Pantau Kebutuhan
+            </a>
+            <a
+              href="/pages/lapor-kritik-saran/"
+              class="btn btn-outline btn-primary btn-sm sm:btn-md"
+            >
+              Lapor, Kritik & Saran
+            </a>
+          </div>
+        </header>
 
-	#banner { border-radius: 12px 12px 0 0; background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAB5CAMAAADPursXAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAGBQTFRFD1CRDkqFDTlmDkF1D06NDT1tDTNZDk2KEFWaDTZgDkiCDTtpDT5wDkZ/DTBVEFacEFOWD1KUDTRcDTFWDkV9DkR7DkN4DkByDTVeDC9TDThjDTxrDkeADkuIDTRbDC9SbsUaggAAAEdJREFUeNqkwYURgAAQA7DH3d3335LSKyxAYpf9vWCpnYbf01qcOdFVXc14w4BznNTjkQfsscAdU3b4wIh9fDVYc4zV8xZgAAYaCMI6vPgLAAAAAElFTkSuQmCC); }
+        <!-- Right: Quick Access Panel -->
+        <aside class="lg:col-span-5">
+          <div
+            class="rounded-box border border-base-300 bg-base-200/70 p-5 sm:p-6 space-y-4"
+          >
+            <div class="flex items-center justify-between">
+              <h2
+                class="text-sm font-bold uppercase tracking-wider text-base-content/70"
+              >
+                Akses Cepat
+              </h2>
+              <span class="badge badge-soft badge-accent badge-sm">
+                Menu Utama
+              </span>
+            </div>
 
-	h1 { font: inherit; color: white; font-size: 50px; line-height: 121px; margin: 0; padding-left: 4%; background: url(https://files.nette.org/images/logo-nette@2.png) no-repeat 95%; background-size: 130px auto; text-shadow: 1px 1px 0 rgba(0, 0, 0, .9); }
-	@media (max-width: 600px) {
-		h1 { background: none; font-size: 40px; }
-	}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href="/pages/ruang-area/"
+                class="rounded-box bg-base-100 border border-base-300 p-4 hover:border-primary hover:bg-primary/5 transition-colors group"
+              >
+                <div
+                  class="font-semibold text-sm text-base-content group-hover:text-primary"
+                >
+                  Ruang dan Area
+                </div>
+                <p class="mt-1 text-xs text-base-content/60">
+                  Daftar bangunan & area pondok
+                </p>
+              </a>
 
-	#content { background: white; border: 1px solid #eff4f7; border-radius: 0 0 12px 12px; padding: 10px 4%; overflow: hidden; }
+              <a
+                href="/pages/peralatan-perlengkapan/"
+                class="rounded-box bg-base-100 border border-base-300 p-4 hover:border-primary hover:bg-primary/5 transition-colors group"
+              >
+                <div
+                  class="font-semibold text-sm text-base-content group-hover:text-primary"
+                >
+                  Peralatan & Perlengkapan
+                </div>
+                <p class="mt-1 text-xs text-base-content/60">
+                  Inventaris alat kerja & sarana
+                </p>
+              </a>
 
-	h2 { font: inherit; padding: 1.2em 0; margin: 0; }
+              <a
+                href="/pages/proker-kegiatan/"
+                class="rounded-box bg-base-100 border border-base-300 p-4 hover:border-primary hover:bg-primary/5 transition-colors group"
+              >
+                <div
+                  class="font-semibold text-sm text-base-content group-hover:text-primary"
+                >
+                  Program Kerja
+                </div>
+                <p class="mt-1 text-xs text-base-content/60">
+                  Jadwal kegiatan & perawatan
+                </p>
+              </a>
 
-	img { border: none; float: right; margin: 0 0 1em 3em; }
-</style>
+              <a
+                href="/pages/struktur-kepengurusan/"
+                class="rounded-box bg-base-100 border border-base-300 p-4 hover:border-primary hover:bg-primary/5 transition-colors group"
+              >
+                <div
+                  class="font-semibold text-sm text-base-content group-hover:text-primary"
+                >
+                  Kepengurusan
+                </div>
+                <p class="mt-1 text-xs text-base-content/60">
+                  Struktur & kontak bidang sarpras
+                </p>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG KERJA BAKTI -->
+  <section class="bg-base-200 border-y border-base-300">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+      >
+        <div class="border-l-4 border-primary pl-4 space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Blog Kerja Bakti
+          </h2>
+          <p class="text-sm sm:text-base text-base-content/70">
+            Dokumentasi kegiatan perawatan dan pembenahan fasilitas pondok.
+          </p>
+        </div>
+        <a
+          href="/pages/blog-kerja-bakti/"
+          class="btn btn-soft btn-primary btn-sm sm:btn-md self-start sm:self-auto"
+        >
+          Selengkapnya
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+            />
+          </svg>
+        </a>
+      </div>
+
+      <ul class="space-y-6 lg:space-y-8">
+        <!-- Blog Card 1 -->
+        <li
+          class="rounded-box bg-base-100 border border-base-300 overflow-hidden shadow-xs"
+        >
+          <article class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Text Column -->
+            <div class="lg:col-span-5 flex flex-col">
+              <div
+                class="bg-primary text-primary-content px-5 sm:px-6 py-3.5 font-bold text-base sm:text-lg"
+              >
+                Rabu, 13 September 2026
+              </div>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
+                <p
+                  class="text-sm sm:text-base font-medium text-base-content"
+                >
+                  Telah berlangsung kerja bakti di tiga titik:
+                </p>
+
+                <ol class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    >
+                      1
+                    </span>
+                    <div>
+                      <div class="font-semibold text-sm sm:text-base">
+                        Masjid
+                      </div>
+                      <div class="text-sm text-base-content/75">
+                        Pengecoran tembok tahap dua
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    >
+                      2
+                    </span>
+                    <div>
+                      <div class="font-semibold text-sm sm:text-base">
+                        Lapangan
+                      </div>
+                      <div class="text-sm text-base-content/75">
+                        Pemotongan rumput
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    >
+                      3
+                    </span>
+                    <div>
+                      <div class="font-semibold text-sm sm:text-base">
+                        MCK Utara
+                      </div>
+                      <div class="text-sm text-base-content/75">
+                        Perawatan toilet
+                      </div>
+                    </div>
+                  </li>
+                </ol>
+
+                <div
+                  class="mt-auto pt-4 border-t border-base-200 text-xs sm:text-sm italic text-base-content/60"
+                >
+                  <span>Diupdate:</span>
+                  <span class="text-base-content/80">
+                    Rabu, 13 September 2026, jam 20.00
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Masonry Gallery Column -->
+            <div
+              class="lg:col-span-7 p-4 sm:p-6 bg-base-200/40 border-t lg:border-t-0 lg:border-l border-base-200"
+            >
+              <div class="columns-2 sm:columns-3 gap-3 sm:gap-4">
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/1-DNnqDol5.jpg"
+                    alt="Dokumentasi kerja bakti 1"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/2-DnbSenuN.jpg"
+                    alt="Dokumentasi kerja bakti 2"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/3-Mnol2bpc.jpg"
+                    alt="Dokumentasi kerja bakti 3"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/4-Bjwhjxof.jpg"
+                    alt="Dokumentasi kerja bakti 4"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/5-CayzmAF4.jpg"
+                    alt="Dokumentasi kerja bakti 5"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <!-- Blog Card 2 -->
+        <li
+          class="rounded-box bg-base-100 border border-base-300 overflow-hidden shadow-xs"
+        >
+          <article class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Text Column -->
+            <div class="lg:col-span-5 flex flex-col">
+              <div
+                class="bg-primary text-primary-content px-5 sm:px-6 py-3.5 font-bold text-base sm:text-lg"
+              >
+                Rabu, 13 September 2026
+              </div>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
+                <p
+                  class="text-sm sm:text-base font-medium text-base-content"
+                >
+                  Telah berlangsung kerja bakti di tiga titik:
+                </p>
+
+                <ol class="space-y-3">
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    >
+                      1
+                    </span>
+                    <div>
+                      <div class="font-semibold text-sm sm:text-base">
+                        Masjid
+                      </div>
+                      <div class="text-sm text-base-content/75">
+                        Pengecoran tembok tahap dua
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    >
+                      2
+                    </span>
+                    <div>
+                      <div class="font-semibold text-sm sm:text-base">
+                        Lapangan
+                      </div>
+                      <div class="text-sm text-base-content/75">
+                        Pemotongan rumput
+                      </div>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    >
+                      3
+                    </span>
+                    <div>
+                      <div class="font-semibold text-sm sm:text-base">
+                        MCK Utara
+                      </div>
+                      <div class="text-sm text-base-content/75">
+                        Perawatan toilet
+                      </div>
+                    </div>
+                  </li>
+                </ol>
+
+                <div
+                  class="mt-auto pt-4 border-t border-base-200 text-xs sm:text-sm italic text-base-content/60"
+                >
+                  <span>Diupdate:</span>
+                  <span class="text-base-content/80">
+                    Rabu, 13 September 2026, jam 20.00
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Masonry Gallery Column -->
+            <div
+              class="lg:col-span-7 p-4 sm:p-6 bg-base-200/40 border-t lg:border-t-0 lg:border-l border-base-200"
+            >
+              <div class="columns-2 sm:columns-3 gap-3 sm:gap-4">
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/1-DNnqDol5.jpg"
+                    alt="Dokumentasi kerja bakti 1"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/2-DnbSenuN.jpg"
+                    alt="Dokumentasi kerja bakti 2"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/3-Mnol2bpc.jpg"
+                    alt="Dokumentasi kerja bakti 3"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/4-Bjwhjxof.jpg"
+                    alt="Dokumentasi kerja bakti 4"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+                <div
+                  class="break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300"
+                >
+                  <img
+                    src="/assets/5-CayzmAF4.jpg"
+                    alt="Dokumentasi kerja bakti 5"
+                    class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LAPORAN KEBUTUHAN LAPANGAN -->
+  <section class="bg-base-100">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8"
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+      >
+        <div class="border-l-4 border-secondary pl-4 space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Laporan Kebutuhan Lapangan
+          </h2>
+          <p class="text-sm sm:text-base text-base-content/70">
+            Daftar kebutuhan sarana yang diajukan beserta status
+            penanganannya.
+          </p>
+        </div>
+        <a
+          href="/pages/laporan-kebutuhan-lapangan/"
+          class="btn btn-soft btn-secondary btn-sm sm:btn-md self-start sm:self-auto"
+        >
+          Selengkapnya
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+            />
+          </svg>
+        </a>
+      </div>
+
+      <ul
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"
+      >
+        <!-- Report Card 1 -->
+        <li
+          class="rounded-box bg-base-100 border border-base-300 border-t-4 border-t-secondary p-5 sm:p-6 flex flex-col gap-4 shadow-xs hover:shadow-md transition-shadow"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              class="badge badge-soft badge-secondary badge-sm font-medium"
+            >
+              Jangka menengah
+            </span>
+            <span
+              class="badge badge-soft badge-success badge-sm font-semibold"
+            >
+              Selesai
+            </span>
+          </div>
+
+          <p
+            class="text-sm sm:text-base font-medium leading-relaxed text-base-content"
+          >
+            Dibutuhkan 12 ember untuk mengganti beberapa ember MCK yang
+            rusak
+          </p>
+
+          <dl
+            class="rounded-box bg-base-200/60 p-3.5 text-xs sm:text-sm space-y-1.5"
+          >
+            <div class="flex justify-between gap-3">
+              <dt class="text-base-content/60 shrink-0">Tanggal laporan</dt>
+              <dd class="font-medium text-right">12 Desember 2026</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-base-content/60 shrink-0">Dari</dt>
+              <dd class="font-medium text-right">Sub Bidang Kelistrikan</dd>
+            </div>
+          </dl>
+
+          <div
+            class="mt-auto pt-3 border-t border-base-200 flex items-center justify-between gap-2 text-xs sm:text-sm"
+          >
+            <span class="text-base-content/60 italic"
+              >Kontak koordinasi</span
+            >
+            <a href="#" class="link link-primary font-semibold">Cak Adi</a>
+          </div>
+        </li>
+
+        <!-- Report Card 2 (Urgen) -->
+        <li
+          class="rounded-box bg-base-100 border border-base-300 border-t-4 border-t-warning p-5 sm:p-6 flex flex-col gap-4 shadow-xs hover:shadow-md transition-shadow"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="badge badge-warning badge-sm font-semibold">
+              Urgen
+            </span>
+            <span
+              class="badge badge-soft badge-info badge-sm font-semibold"
+            >
+              Menunggu
+            </span>
+          </div>
+
+          <p
+            class="text-sm sm:text-base font-medium leading-relaxed text-base-content"
+          >
+            Dibutuhkan 12 ember untuk mengganti beberapa ember MCK yang
+            rusak
+          </p>
+
+          <dl
+            class="rounded-box bg-base-200/60 p-3.5 text-xs sm:text-sm space-y-1.5"
+          >
+            <div class="flex justify-between gap-3">
+              <dt class="text-base-content/60 shrink-0">Tanggal laporan</dt>
+              <dd class="font-medium text-right">12 Desember 2026</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-base-content/60 shrink-0">Dari</dt>
+              <dd class="font-medium text-right">Sub Bidang Kelistrikan</dd>
+            </div>
+          </dl>
+
+          <div
+            class="mt-auto pt-3 border-t border-base-200 flex items-center justify-between gap-2 text-xs sm:text-sm"
+          >
+            <span class="text-base-content/60 italic"
+              >Kontak koordinasi</span
+            >
+            <a href="#" class="link link-primary font-semibold">Cak Adi</a>
+          </div>
+        </li>
+
+        <!-- Report Card 3 -->
+        <li
+          class="rounded-box bg-base-100 border border-base-300 border-t-4 border-t-secondary p-5 sm:p-6 flex flex-col gap-4 shadow-xs hover:shadow-md transition-shadow md:col-span-2 lg:col-span-1"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              class="badge badge-soft badge-neutral badge-sm font-medium"
+            >
+              Perlu
+            </span>
+            <span
+              class="badge badge-soft badge-success badge-sm font-semibold"
+            >
+              Selesai
+            </span>
+          </div>
+
+          <p
+            class="text-sm sm:text-base font-medium leading-relaxed text-base-content"
+          >
+            Dibutuhkan 12 ember untuk mengganti beberapa ember MCK yang
+            rusak
+          </p>
+
+          <dl
+            class="rounded-box bg-base-200/60 p-3.5 text-xs sm:text-sm space-y-1.5"
+          >
+            <div class="flex justify-between gap-3">
+              <dt class="text-base-content/60 shrink-0">Tanggal laporan</dt>
+              <dd class="font-medium text-right">12 Desember 2026</dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt class="text-base-content/60 shrink-0">Dari</dt>
+              <dd class="font-medium text-right">Sub Bidang Kelistrikan</dd>
+            </div>
+          </dl>
+
+          <div
+            class="mt-auto pt-3 border-t border-base-200 flex items-center justify-between gap-2 text-xs sm:text-sm"
+          >
+            <span class="text-base-content/60 italic"
+              >Kontak koordinasi</span
+            >
+            <a href="#" class="link link-primary font-semibold">Cak Adi</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLOSING INFO CALLOUT -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+    <div
+      class="rounded-box bg-base-200 border border-base-300 px-5 py-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+    >
+      <p class="text-sm sm:text-base text-base-content/80">
+        Untuk informasi lebih lengkap, silahkan mengakses melalui menu yang
+        disediakan
+      </p>
+      <a
+        href="/pages/tentang/"
+        class="btn btn-ghost btn-sm text-primary self-start sm:self-auto shrink-0"
+      >
+        Tentang Situs Ini
+      </a>
+    </div>
+  </section>
+</main>

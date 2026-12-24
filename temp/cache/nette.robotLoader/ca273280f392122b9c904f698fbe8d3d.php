@@ -68,6 +68,7 @@ return array (
     'App\\Presentation\\UserApproval\\UserApprovalTemplate' => 3,
     'App\\Presentation\\Sign\\SignOutTemplate' => 1,
     'App\\Presentation\\Sign\\SignUpTemplate' => 3,
+    'App\\Presentation\\Favicon\\Png\\PngPresenter' => 2,
   ),
   2 => 
   array (

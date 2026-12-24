@@ -1,0 +1,1 @@
+import"./mode-DlnLpC0H.js";/* empty css              */var e=document.getElementById(`category`),t=document.getElementById(`report-reason-group`),n=document.getElementById(`report-reason`);e.addEventListener(`change`,e=>{let r=e.target.value===`report`;t.classList.toggle(`hidden`,!r),n.disabled=!r,n.required=r,r||(n.value=``)});
