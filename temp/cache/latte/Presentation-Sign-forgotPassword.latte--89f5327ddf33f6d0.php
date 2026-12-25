@@ -25,9 +25,26 @@ final class Template_89f5327ddf33f6d0 extends Latte\Runtime\Template
 	}
 
 
+	public function prepare(): array
+	{
+		extract($this->params);
+
+		if (!$this->getReferringTemplate() || $this->getReferenceType() === 'extends') {
+			foreach (array_intersect_key(['error' => '75'], $this->params) as $ʟ_v => $ʟ_l) {
+				trigger_error("Variable \$$ʟ_v overwritten in foreach on line $ʟ_l");
+			}
+		}
+		return get_defined_vars();
+	}
+
+
 	/** {block content} on line 1 */
 	public function blockContent(array $ʟ_args): void
 	{
+		extract($this->params);
+		extract($ʟ_args);
+		unset($ʟ_args);
+
 		echo '
 <section
   class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center"
@@ -78,6 +95,43 @@ final class Template_89f5327ddf33f6d0 extends Latte\Runtime\Template
       </p>
     </div>
 
+    <!-- Error Alert -->
+';
+		if ($presenter['forgotPasswordForm']->ownErrors) /* pos 55:7 */ {
+			echo '    <div
+      role="alert"
+      aria-live="assertive"
+      class="rounded-field bg-error/10 border border-error/25 px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-base-content/85"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4 text-error shrink-0 mt-0.5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"></path>
+      </svg>
+';
+			foreach ($presenter['forgotPasswordForm']->ownErrors as $error) /* pos 75:34 */ {
+				echo '      <p class="leading-relaxed">
+        ';
+				echo LR\HtmlHelpers::escapeText($error) /* pos 76:9 */;
+				echo '
+      </p>
+';
+
+			}
+
+			echo '    </div>
+';
+		}
+		echo '
     <!-- Form -->
     <form class="space-y-4">
       <!-- Nomor Telepon (Indonesia +62) -->

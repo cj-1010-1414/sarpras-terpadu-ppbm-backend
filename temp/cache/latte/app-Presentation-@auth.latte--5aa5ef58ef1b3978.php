@@ -34,28 +34,85 @@ final class Template_5aa5ef58ef1b3978 extends Latte\Runtime\Template
 			echo ' | ';
 		}
 		echo 'Sarpras Terpadu PP. Baitul Mukhlasin</title>
-    <script type="module" crossorigin src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 8:44 */;
-		echo '/assets/mode-DlnLpC0H.js"></script>
-    <link rel="stylesheet" crossorigin href="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 9:46 */;
-		echo '/assets/style-ChhYyxUF.css">
 
     ';
-		if ($ʟ_tmp = $this->global->assets->resolve('main.js', [], true)) /* pos 11:5 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('css/style-BBByxkYY.css', [], false)) /* pos 9:5 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo '
+
+    ';
+		if ($ʟ_tmp = $this->global->assets->resolve('js/mode-DlnLpC0H.js', [], false)) /* pos 11:5 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo '
+    ';
+		if ($ʟ_tmp = $this->global->assets->resolve('main.js', [], true)) /* pos 12:5 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   </head>
   <body class="bg-base-200/60 text-base-content min-h-screen">
+    <!-- Floating Top-Center Toast Container -->
 ';
-		foreach ($flashes as $flash) /* pos 14:10 */ {
-			echo '    <div';
-			echo ($ʟ_tmp = array_filter(['flash', $flash->type])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 14:41 */;
-			echo '>
-      ';
-			echo LR\HtmlHelpers::escapeText($flash->message) /* pos 15:7 */;
+		foreach ($flashes as $flash) /* pos 17:6 */ {
+			echo '  	<div';
+			echo ($ʟ_tmp = array_filter(['flash toast toast-top toast-center z-50 w-full max-w-md whitespace-normal pointer-events-none', $flash->type])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 18:6 */;
 			echo '
-    </div>
+  	>
+      <!-- Informational Toast (auto-dismiss after 5 seconds) -->
+      <div
+        role="status"
+        aria-live="polite"
+        data-toast-item
+        data-auto-dismiss="5000"
+        class="pointer-events-auto whitespace-normal rounded-field bg-base-100 border border-info/30 shadow-lg overflow-hidden transition-all duration-300 ease-out"
+      >
+        <div
+          class="bg-info/10 px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-base-content/85"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4 text-info shrink-0 mt-0.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"></path>
+          </svg>
+
+          <p class="leading-relaxed flex-1 min-w-0">
+            ';
+			echo LR\HtmlHelpers::escapeText($flash->message) /* pos 48:13 */;
+			echo '
+          </p>
+
+          <button
+            type="button"
+            data-dismiss
+            aria-label="Tutup pemberitahuan"
+            class="btn btn-ghost btn-xs btn-circle shrink-0 -mr-1 -mt-0.5 text-base-content/60 hover:text-base-content"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18 18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+  	</div>
 ';
 
 		}
@@ -138,7 +195,7 @@ final class Template_5aa5ef58ef1b3978 extends Latte\Runtime\Template
             >
               <img
                 src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 98:22 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 157:22 */;
 		echo '/assets/logo-ppbm-ColsEFsA.png"
                 alt="Logo PP. Baitul Mukhlasin"
                 class="size-full object-contain"
@@ -271,7 +328,7 @@ final class Template_5aa5ef58ef1b3978 extends Latte\Runtime\Template
 
         <!-- RIGHT PANEL: Form -->
 ';
-		$this->renderBlock('content', [], 'html') /* pos 232:9 */;
+		$this->renderBlock('content', [], 'html') /* pos 291:9 */;
 		echo '      </div>
 
       <!-- Bottom Attribution -->
@@ -282,9 +339,14 @@ final class Template_5aa5ef58ef1b3978 extends Latte\Runtime\Template
       </p>
     </main>
 
-    <script src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 243:18 */;
-		echo '/js/netteForms.min.js"></script>
+    ';
+		if ($ʟ_tmp = $this->global->assets->resolve('js/toast-dismiss.js', [], false)) /* pos 302:5 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo '
+    ';
+		if ($ʟ_tmp = $this->global->assets->resolve('js/netteForms.min.js', [], false)) /* pos 303:5 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo '
   </body>
 </html>
 ';
@@ -296,7 +358,7 @@ final class Template_5aa5ef58ef1b3978 extends Latte\Runtime\Template
 		extract($this->params);
 
 		if (!$this->getReferringTemplate() || $this->getReferenceType() === 'extends') {
-			foreach (array_intersect_key(['flash' => '14'], $this->params) as $ʟ_v => $ʟ_l) {
+			foreach (array_intersect_key(['flash' => '17'], $this->params) as $ʟ_v => $ʟ_l) {
 				trigger_error("Variable \$$ʟ_v overwritten in foreach on line $ʟ_l");
 			}
 		}

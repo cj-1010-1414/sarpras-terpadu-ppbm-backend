@@ -66,10 +66,11 @@ return array (
     'App\\Presentation\\Sign\\SignTemplate' => 3,
     'App\\Presentation\\UserApproval\\UserApprovalDefaultTemplate' => 3,
     'App\\Presentation\\UserApproval\\UserApprovalTemplate' => 3,
-    'App\\Presentation\\Sign\\SignOutTemplate' => 1,
+    'App\\Presentation\\Sign\\SignOutTemplate' => 3,
     'App\\Presentation\\Sign\\SignUpTemplate' => 3,
     'App\\Presentation\\Favicon\\Png\\PngPresenter' => 3,
-    'App\\Presentation\\Sign\\SignForgotPasswordTemplate' => 2,
+    'App\\Presentation\\Sign\\SignForgotPasswordTemplate' => 3,
+    'App\\Presentation\\Favicon\\Ico\\IcoPresenter' => 2,
   ),
   2 => 
   array (
