@@ -7,6 +7,7 @@ namespace App\Model;
 use Nette\Database\Explorer;
 use Nette\Database\Table\Selection;
 use Nette\Database\UniqueConstraintViolationException;
+use Nette\Database\Table\ActiveRow;
 use Nette\Security\AuthenticationException;
 use Nette\Security\Authenticator;
 use Nette\Security\IIdentity;
@@ -168,5 +169,164 @@ final class UserFacade implements Authenticator
             'user_id' => $user->id,
             'status' => 'pending',
         ]);
+    }
+
+    public const WAY_OF_ADDRESS_OPTIONS = [
+        'Mas' => 'Mas',
+        'Cak' => 'Cak',
+        'Pak' => 'Pak',
+        'Abah' => 'Abah',
+        'Mr.' => 'Mr.',
+    ];
+
+    public const ROLE_OPTIONS = [
+        'user' => 'User',
+        'admin' => 'Admin',
+        'super_admin' => 'Super Admin',
+    ];
+
+    public function getAccessState(int $userId): ?ActiveRow
+    {
+        return $this->database->table('users')
+            ->select('id, phone, avatar_path, nickname, full_name, way_of_address, role, status, profile_completed_at, can_appoint_super_admin')
+            ->where('id', $userId)
+            ->fetch();
+    }
+
+    public function isProfileComplete(ActiveRow $row): bool
+    {
+        return $row->profile_completed_at !== null
+            && !empty($row->avatar_path)
+            && trim((string) $row->nickname) !== ''
+            && trim((string) $row->full_name) !== '';
+    }
+
+    /**
+     * Only updates user-editable profile fields.
+     * Never touches phone, role, way_of_address, or can_appoint_super_admin.
+     */
+    public function saveOwnProfile(
+        int $userId,
+        string $nickname,
+        string $fullName,
+        ?string $newAvatarPath,
+    ): void {
+        $row = $this->database->table('users')
+            ->where('id', $userId)
+            ->fetch();
+
+        if (!$row) {
+            throw new \RuntimeException('Akun tidak ditemukan.');
+        }
+
+        $finalAvatar = $newAvatarPath ?? $row->avatar_path;
+        if (empty($finalAvatar)) {
+            throw new \InvalidArgumentException('Foto profil wajib diunggah.');
+        }
+
+        $cleanNickname = trim($nickname);
+        $cleanFullName = trim($fullName);
+        if ($cleanNickname === '' || $cleanFullName === '') {
+            throw new \InvalidArgumentException('Nama panggilan dan nama lengkap wajib diisi.');
+        }
+
+        $data = [
+            'nickname' => $cleanNickname,
+            'full_name' => $cleanFullName,
+            'avatar_path' => $finalAvatar,
+            'profile_completed_at' => $row->profile_completed_at ?? new \DateTimeImmutable(),
+        ];
+
+        $row->update($data);
+    }
+
+    public function canAppointSuperAdmin(int $userId): bool
+    {
+        $row = $this->getAccessState($userId);
+
+        return $row !== null
+            && $row->status === 'approved'
+            && $row->role === 'super_admin'
+            && (bool) $row->can_appoint_super_admin;
+    }
+
+    public function getApprovedUsers(): Selection
+    {
+        return $this->database->table('users')
+            ->select('id, phone, nickname, full_name, avatar_path, way_of_address, role, status, profile_completed_at, can_appoint_super_admin')
+            ->where('status', 'approved')
+            ->order('id ASC');
+    }
+
+    public function updateWayOfAddress(int $targetUserId, ?string $wayOfAddress, int $actorId): void
+    {
+        $actor = $this->getAccessState($actorId);
+        if (!$actor || $actor->status !== 'approved' || $actor->role !== 'super_admin') {
+            throw new \RuntimeException('Hanya super admin yang dapat mengubah sapaan.');
+        }
+
+        if ($wayOfAddress !== null && !isset(self::WAY_OF_ADDRESS_OPTIONS[$wayOfAddress])) {
+            throw new \InvalidArgumentException('Pilihan sapaan tidak valid.');
+        }
+
+        $updated = $this->database->table('users')
+            ->where('id', $targetUserId)
+            ->update(['way_of_address' => $wayOfAddress]);
+
+        if ($updated === 0) {
+            $exists = $this->database->table('users')->where('id', $targetUserId)->fetch();
+            if (!$exists) {
+                throw new \RuntimeException('User tidak ditemukan.');
+            }
+        }
+    }
+
+    public function updateUserRole(int $targetUserId, string $newRole, int $actorId): void
+    {
+        if (!isset(self::ROLE_OPTIONS[$newRole])) {
+            throw new \InvalidArgumentException('Role tidak valid.');
+        }
+
+        if ($targetUserId === $actorId) {
+            throw new \RuntimeException('Anda tidak dapat mengubah role akun Anda sendiri.');
+        }
+
+        $this->database->transaction(function () use ($targetUserId, $newRole, $actorId): void {
+            $actor = $this->database->query(
+                'SELECT id, role, status, can_appoint_super_admin FROM users WHERE id = ? FOR UPDATE',
+                $actorId,
+            )->fetch();
+
+            $target = $this->database->query(
+                'SELECT id, role, status, can_appoint_super_admin FROM users WHERE id = ? FOR UPDATE',
+                $targetUserId,
+            )->fetch();
+
+            if (!$actor || $actor->status !== 'approved' || $actor->role !== 'super_admin') {
+                throw new \RuntimeException('Hanya super admin yang dapat mengubah role.');
+            }
+
+            if (!$target || $target->status !== 'approved') {
+                throw new \RuntimeException('Target user tidak aktif atau tidak ditemukan.');
+            }
+
+            if ((bool) $target->can_appoint_super_admin) {
+                throw new \RuntimeException('Role super admin utama tidak dapat diubah dari halaman ini.');
+            }
+
+            $actorIsRoot = (bool) $actor->can_appoint_super_admin;
+
+            if ($newRole === 'super_admin' && !$actorIsRoot) {
+                throw new \RuntimeException('Hanya dua super admin utama yang dapat mengangkat super admin baru.');
+            }
+
+            if ($target->role === 'super_admin' && !$actorIsRoot) {
+                throw new \RuntimeException('Hanya dua super admin utama yang dapat mengubah role sesama super admin.');
+            }
+
+            $this->database->table('users')
+                ->where('id', $targetUserId)
+                ->update(['role' => $newRole]);
+        });
     }
 }

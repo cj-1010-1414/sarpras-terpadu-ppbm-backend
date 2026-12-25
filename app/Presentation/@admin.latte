@@ -13,7 +13,6 @@
     {asset? 'main.js'}
   </head>
   <body class="bg-slate-50 text-slate-950 antialiased">
-    {include content}
     <div class="drawer lg:drawer-open">
       <input id="portal-drawer" type="checkbox" class="drawer-toggle" />
 
@@ -67,101 +66,7 @@
           </section>
 
           <!-- Page Content -->
-          <div id="page-content">
-            <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overview</p>
-                <h1 id="dashboard-greeting" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">Welcome back</h1>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <a href="./blog/form.html" data-quick-perm="blog" class="btn btn-primary btn-sm">New Blog Post</a>
-                <a href="./necessity/form.html" data-quick-perm="necessity" class="btn btn-outline btn-sm border-slate-300">New Necessity</a>
-                <a href="./equipment/form.html" data-quick-perm="equipment" class="btn btn-outline btn-sm border-slate-300">Log Equipment</a>
-              </div>
-            </div>
-
-            <!-- KPI Cards -->
-            <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div class="rounded-lg border border-slate-200 bg-white p-4">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Blog Reports</p>
-                <p id="kpi-blog-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
-                <p id="kpi-blog-meta" class="mt-1 text-xs text-slate-600">-</p>
-              </div>
-              <div class="rounded-lg border border-slate-200 bg-white p-4">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Necessity Reports</p>
-                <p id="kpi-nec-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
-                <p id="kpi-nec-meta" class="mt-1 text-xs text-slate-600">-</p>
-              </div>
-              <div class="rounded-lg border border-slate-200 bg-white p-4">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Equipment Health</p>
-                <p id="kpi-eq-health" class="mt-2 text-3xl font-bold text-slate-950">0%</p>
-                <p id="kpi-eq-meta" class="mt-1 text-xs text-slate-600">-</p>
-              </div>
-              <div class="rounded-lg border border-slate-200 bg-white p-4">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Work Programs</p>
-                <p id="kpi-wp-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
-                <p id="kpi-wp-meta" class="mt-1 text-xs text-slate-600">-</p>
-              </div>
-            </div>
-
-            <!-- Equipment Health Bars -->
-            <section class="mb-6 rounded-lg border border-slate-200 bg-white p-5">
-              <div class="mb-4 flex items-center justify-between">
-                <h2 class="text-sm font-semibold text-slate-950">Equipment & Tools Health Breakdown</h2>
-                <a href="./equipment/index.html" data-quick-perm="equipment" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">View inventory</a>
-              </div>
-              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div>
-                  <div class="mb-1 flex justify-between text-xs">
-                    <span class="font-medium text-slate-700">Equipment</span>
-                    <span id="eq-bar-text" class="text-slate-600">-</span>
-                  </div>
-                  <progress id="eq-bar-fill" class="progress w-full" value="0" max="100"></progress>
-                </div>
-                <div>
-                  <div class="mb-1 flex justify-between text-xs">
-                    <span class="font-medium text-slate-700">Tools</span>
-                    <span id="tools-bar-text" class="text-slate-600">-</span>
-                  </div>
-                  <progress id="tools-bar-fill" class="progress w-full" value="0" max="100"></progress>
-                </div>
-              </div>
-            </section>
-
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <!-- Recent Necessity Reports -->
-              <section class="rounded-lg border border-slate-200 bg-white p-5">
-                <div class="mb-3 flex items-center justify-between">
-                  <h2 class="text-sm font-semibold text-slate-950">Recent Necessity Reports</h2>
-                  <a href="./necessity/index.html" data-quick-perm="necessity" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">See all</a>
-                </div>
-                <div class="overflow-x-auto">
-                  <table class="table table-sm w-full">
-                    <thead>
-                      <tr class="text-xs text-slate-600">
-                        <th>Date</th>
-                        <th>Division</th>
-                        <th>Nature</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody id="dashboard-nec-body"></tbody>
-                  </table>
-                </div>
-                <p id="dashboard-nec-empty" class="hidden py-6 text-center text-xs text-slate-500">No necessity reports logged yet.</p>
-              </section>
-
-              <!-- Recent Blog Reports -->
-              <section class="rounded-lg border border-slate-200 bg-white p-5">
-                <div class="mb-3 flex items-center justify-between">
-                  <h2 class="text-sm font-semibold text-slate-950">Latest Daily Blog Reports</h2>
-                  <a href="./blog/index.html" data-quick-perm="blog" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">See all</a>
-                </div>
-                <div id="dashboard-blog-list" class="space-y-3"></div>
-                <p id="dashboard-blog-empty" class="hidden py-6 text-center text-xs text-slate-500">No blog posts logged yet.</p>
-              </section>
-            </div>
-          </div>
+          {include content}
         </main>
       </div>
 
@@ -171,10 +76,10 @@
         <aside class="flex min-h-full w-64 flex-col border-r border-slate-200 bg-white">
           <!-- Brand Header -->
           <div class="flex h-14 items-center gap-2.5 border-b border-slate-200 px-4">
-            <img src="./favicon.svg" alt="Admin Portal logo" class="h-7 w-7 rounded" />
+            <img src="{$basePath}/favicon.png" alt="Admin Portal logo" class="h-7 w-7 rounded" />
             <div class="min-w-0">
-              <p class="truncate text-sm font-bold tracking-tight text-slate-950">Admin Portal</p>
-              <p class="truncate text-[11px] text-slate-500">Operations Suite</p>
+              <p class="truncate text-sm font-bold tracking-tight text-slate-950">Portal Administrasi</p>
+              <p class="truncate text-[11px] text-slate-500">Sarpras PP. Baitul Mukhlasin</p>
             </div>
           </div>
 

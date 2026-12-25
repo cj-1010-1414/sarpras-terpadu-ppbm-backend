@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
+class Container_6c1509ef28_b8cb6f16 extends Nette\DI\Container
 {
 	protected array $aliases = [
 		'application' => 'application.application',
@@ -63,25 +63,36 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 		'Tracy\Bar' => [['tracy.bar']],
 		'Nette\Routing\RouteList' => [['01']],
 		'Nette\Routing\Router' => [['01']],
-		'ArrayAccess' => [2 => ['01', 'application.1', 'application.3', 'application.4', 'application.5', 'application.6']],
+		'ArrayAccess' => [
+			2 => [
+				'01',
+				'application.1',
+				'application.3',
+				'application.4',
+				'application.5',
+				'application.6',
+				'application.7',
+			],
+		],
 		'Nette\Application\Routers\RouteList' => [['01']],
 		'Nette\Security\Authenticator' => [['02']],
 		'Nette\Security\IAuthenticator' => [['02']],
 		'App\Model\UserFacade' => [['02']],
+		'App\Model\AvatarStorage' => [['03']],
 		'Nette\Application\UI\Presenter' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\Application\UI\Control' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\Application\UI\Component' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\ComponentModel\Container' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\ComponentModel\Component' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\Application\IPresenter' => [
 			2 => [
@@ -93,31 +104,34 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 				'application.6',
 				'application.7',
 				'application.8',
+				'application.9',
 			],
 		],
 		'Nette\Application\UI\Renderable' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\Application\UI\StatePersistent' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\Application\UI\SignalReceiver' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\ComponentModel\IContainer' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'Nette\ComponentModel\IComponent' => [
-			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6'],
+			2 => ['application.1', 'application.3', 'application.4', 'application.5', 'application.6', 'application.7'],
 		],
 		'App\Presentation\Error\Error4xx\Error4xxPresenter' => [2 => ['application.1']],
 		'App\Presentation\Error\Error5xx\Error5xxPresenter' => [2 => ['application.2']],
 		'App\Presentation\Home\HomePresenter' => [2 => ['application.3']],
 		'App\Presentation\Sign\SignPresenter' => [2 => ['application.4']],
+		'App\Presentation\SecuredPresenter' => [2 => ['application.5', 'application.6', 'application.7']],
 		'App\Presentation\UserApproval\UserApprovalPresenter' => [2 => ['application.5']],
 		'App\Presentation\Admin\AdminPresenter' => [2 => ['application.6']],
-		'NetteModule\ErrorPresenter' => [2 => ['application.7']],
-		'NetteModule\MicroPresenter' => [2 => ['application.8']],
+		'App\Presentation\UserManagement\UserManagementPresenter' => [2 => ['application.7']],
+		'NetteModule\ErrorPresenter' => [2 => ['application.8']],
+		'NetteModule\MicroPresenter' => [2 => ['application.9']],
 	];
 
 
@@ -139,6 +153,12 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 	public function createService02(): App\Model\UserFacade
 	{
 		return new App\Model\UserFacade($this->getService('database.default.explorer'), $this->getService('security.passwords'));
+	}
+
+
+	public function createService03(): App\Model\AvatarStorage
+	{
+		return new App\Model\AvatarStorage('/home/cj/Projects/sarpras-terpadu-ppbm-backend/www');
 	}
 
 
@@ -201,7 +221,7 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 
 	public function createServiceApplication__5(): App\Presentation\UserApproval\UserApprovalPresenter
 	{
-		$service = new App\Presentation\UserApproval\UserApprovalPresenter($this->getService('02'));
+		$service = new App\Presentation\UserApproval\UserApprovalPresenter;
 		$service->injectPrimary(
 			$this->getService('http.request'),
 			$this->getService('http.response'),
@@ -211,6 +231,7 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 			$this->getService('security.user'),
 			$this->getService('latte.templateFactory'),
 		);
+		$service->injectUserFacade($this->getService('02'));
 		$service->invalidLinkMode = 5;
 		return $service;
 	}
@@ -218,7 +239,7 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 
 	public function createServiceApplication__6(): App\Presentation\Admin\AdminPresenter
 	{
-		$service = new App\Presentation\Admin\AdminPresenter;
+		$service = new App\Presentation\Admin\AdminPresenter($this->getService('03'));
 		$service->injectPrimary(
 			$this->getService('http.request'),
 			$this->getService('http.response'),
@@ -228,18 +249,37 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 			$this->getService('security.user'),
 			$this->getService('latte.templateFactory'),
 		);
+		$service->injectUserFacade($this->getService('02'));
 		$service->invalidLinkMode = 5;
 		return $service;
 	}
 
 
-	public function createServiceApplication__7(): NetteModule\ErrorPresenter
+	public function createServiceApplication__7(): App\Presentation\UserManagement\UserManagementPresenter
+	{
+		$service = new App\Presentation\UserManagement\UserManagementPresenter;
+		$service->injectPrimary(
+			$this->getService('http.request'),
+			$this->getService('http.response'),
+			$this->getService('application.presenterFactory'),
+			$this->getService('01'),
+			$this->getService('session.session'),
+			$this->getService('security.user'),
+			$this->getService('latte.templateFactory'),
+		);
+		$service->injectUserFacade($this->getService('02'));
+		$service->invalidLinkMode = 5;
+		return $service;
+	}
+
+
+	public function createServiceApplication__8(): NetteModule\ErrorPresenter
 	{
 		return new NetteModule\ErrorPresenter($this->getService('tracy.logger'));
 	}
 
 
-	public function createServiceApplication__8(): NetteModule\MicroPresenter
+	public function createServiceApplication__9(): NetteModule\MicroPresenter
 	{
 		return new NetteModule\MicroPresenter($this, $this->getService('http.request'), $this->getService('01'));
 	}
@@ -394,7 +434,7 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 	{
 		return new class ($this) implements Nette\Bridges\ApplicationLatte\LatteFactory {
 			public function __construct(
-				private Container_6c1509ef28_b69db8bb $container,
+				private Container_6c1509ef28_b8cb6f16 $container,
 			) {
 			}
 
@@ -533,4 +573,4 @@ class Container_6c1509ef28_b69db8bb extends Nette\DI\Container
 	}
 }
 
-return 'Container_6c1509ef28_b69db8bb';
+return 'Container_6c1509ef28_b8cb6f16';

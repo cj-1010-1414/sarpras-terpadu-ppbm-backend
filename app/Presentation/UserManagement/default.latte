@@ -1,0 +1,32 @@
+{block content}
+
+<table>
+    <thead>
+        <tr>
+            <th>HP</th>
+            <th>Nama</th>
+            <th>Sapaan & Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        {foreach $users as $u}
+            <tr>
+                <td>{$u->phone}</td>
+                <td>{$u->full_name ?? '—'} ({$u->nickname ?? '—'})</td>
+                <td>
+                    {form "manageUserForm-{$u->id}"}
+                        <select n:name="way_of_address"></select>
+                        {if isset($form['role'])}
+                            <select n:name="role"></select>
+                        {else}
+                            <span>{$u->role}{if $u->can_appoint_super_admin} (Utama){/if}</span>
+                        {/if}
+                        <button n:name="save">Simpan</button>
+                    {/form}
+                </td>
+            </tr>
+        {/foreach}
+    </tbody>
+</table>
+
+{/block}

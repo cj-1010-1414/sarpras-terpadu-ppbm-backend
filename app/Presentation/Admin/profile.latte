@@ -1,0 +1,123 @@
+{block content}
+
+<div n:if="$presenter['profileForm']->ownErrors">
+    <p n:foreach="$presenter['profileForm']->ownErrors as $error">{$error}</p>
+</div>
+
+<div n:if="!$isComplete">
+    <p>Lengkapi profil Anda terlebih dahulu untuk membuka menu lainnya.</p>
+</div>
+
+<form n:name="profileForm">
+    <div>
+        <img n:if="$userRow->avatar_path" src="{$basePath}/{$userRow->avatar_path}" alt="Foto Profil">
+        <label n:name="avatar">Foto Profil (otomatis diperkecil maks. 200 KB)</label>
+        <input n:name="avatar">
+        <p n:ifcontent>{inputError avatar}</p>
+    </div>
+
+    <div>
+        <label n:name="phone">Nomor HP</label>
+        <input n:name="phone">
+    </div>
+
+    <div>
+        <label n:name="way_of_address">Sapaan</label>
+        <input n:name="way_of_address">
+    </div>
+
+    <div>
+        <label n:name="nickname">Nama Panggilan</label>
+        <input n:name="nickname">
+        <p n:ifcontent>{inputError nickname}</p>
+    </div>
+
+    <div>
+        <label n:name="full_name">Nama Lengkap</label>
+        <input n:name="full_name">
+        <p n:ifcontent>{inputError full_name}</p>
+    </div>
+
+    <button n:name="send">Simpan Profil</button>
+</form>
+
+<div id="page-content">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-950">Profile & Role Access</h1>
+    <p class="mt-1 text-sm text-slate-600">Manage your identity, Indonesian phone number, and view or assign administrator permissions.</p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <!-- Profile Form -->
+    <section class="rounded-lg border border-slate-200 bg-white p-5 lg:col-span-2">
+      <h2 class="mb-4 text-base font-semibold text-slate-950">Account Information</h2>
+      <form n:name="profileForm" id="profile-form" class="space-y-4">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <img id="profile-avatar-preview" src="./favicon.svg" alt="Profile photo preview" class="h-16 w-16 rounded-md border border-slate-300 object-cover" />
+          <div class="flex-1">
+            <label for="profile-photo" class="mb-1 block text-xs font-semibold text-slate-700">Profile Photo</label>
+            <input id="profile-photo" type="file" accept="image/*" class="file-input file-input-sm w-full max-w-xs border-slate-300 bg-white" />
+            <p class="mt-1 text-[11px] text-slate-500">PNG, JPG, or SVG up to 2 MB.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="profile-nickname" class="mb-1 block text-xs font-semibold text-slate-700">Nickname *</label>
+            <input id="profile-nickname" type="text" required class="input w-full border-slate-300 bg-white" placeholder="e.g. Raka" />
+          </div>
+          <div>
+            <label for="profile-fullname" class="mb-1 block text-xs font-semibold text-slate-700">Full Name *</label>
+            <input id="profile-fullname" type="text" required class="input w-full border-slate-300 bg-white" placeholder="e.g. Raka Pratama" />
+          </div>
+        </div>
+
+        <div>
+          <label for="profile-phone" class="mb-1 block text-xs font-semibold text-slate-700">Phone Number (ID) *</label>
+          <div class="join w-full max-w-sm">
+            <span class="join-item flex items-center border border-slate-300 bg-slate-100 px-3 text-sm font-semibold text-slate-700">+62</span>
+            <input id="profile-phone" type="tel" required inputmode="numeric" class="input join-item w-full border-slate-300 bg-white" placeholder="81234567890" />
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Role Summary -->
+    <section class="rounded-lg border border-slate-200 bg-white p-5">
+      <h2 class="text-base font-semibold text-slate-950">Assigned Access</h2>
+      <p id="profile-role-summary" class="mt-1 text-xs font-medium text-slate-600">Standard Admin</p>
+      <div id="my-roles-list" class="mt-4 flex flex-wrap gap-2"></div>
+      <p id="standard-admin-note" class="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+        Contact a Super Power Admin to update your operational permissions or room coordinator assignments.
+      </p>
+    </section>
+  </div>
+
+  <!-- Super Power Admin Roster & Permissions -->
+  <section id="super-admin-panel" class="mt-6 hidden rounded-lg border border-slate-200 bg-white p-5">
+    <div class="mb-4">
+      <h2 class="text-base font-semibold text-slate-950">Administrator Roster & Role Assignment</h2>
+      <p class="mt-1 text-xs text-slate-600">Super Power Admins can assign operational roles, limit their own operational access, and oversee all 8 administrators. Rooms & Divisions remain exclusive to Super Power accounts.</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="table table-sm shadowless-table w-full">
+        <thead>
+          <tr class="text-xs">
+            <th>Admin</th>
+            <th>Tier</th>
+            <th class="text-center">Blog</th>
+            <th class="text-center">Necessity</th>
+            <th class="text-center">Equipment</th>
+            <th class="text-center">Work Prog.</th>
+            <th class="text-center">Rooms & Div.</th>
+          </tr>
+        </thead>
+        <tbody id="admin-roster-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -5,7 +5,7 @@ return array (
     'App\\Core\\RouterFactory' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Core/RouterFactory.php',
-      1 => 1794973909,
+      1 => 1798216433,
     ),
     'App\\Presentation\\Accessory\\LatteExtension' => 
     array (
@@ -35,12 +35,22 @@ return array (
     'App\\Presentation\\UserApproval\\UserApprovalPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/UserApproval/UserApprovalPresenter.php',
-      1 => 1797958225,
+      1 => 1798216896,
     ),
     'App\\Presentation\\Admin\\AdminPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Admin/AdminPresenter.php',
-      1 => 1798195932,
+      1 => 1798217146,
+    ),
+    'App\\Presentation\\SecuredPresenter' => 
+    array (
+      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/SecuredPresenter.php',
+      1 => 1798215921,
+    ),
+    'App\\Presentation\\UserManagement\\UserManagementPresenter' => 
+    array (
+      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/UserManagement/UserManagementPresenter.php',
+      1 => 1798216463,
     ),
     'App\\Bootstrap' => 
     array (
@@ -55,7 +65,12 @@ return array (
     'App\\Model\\UserFacade' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Model/UserFacade.php',
-      1 => 1798173951,
+      1 => 1798215806,
+    ),
+    'App\\Model\\AvatarStorage' => 
+    array (
+      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Model/AvatarStorage.php',
+      1 => 1798217129,
     ),
   ),
   1 => 
@@ -65,14 +80,11 @@ return array (
     'string' => 1,
     'object' => 1,
     'null' => 1,
-    'App\\Presentation\\Home\\HomeDefaultTemplate' => 1,
-    'App\\Presentation\\Home\\HomeTemplate' => 1,
-    'App\\Presentation\\Sign\\SignOutTemplate' => 1,
-    'App\\Presentation\\Sign\\SignTemplate' => 2,
-    'App\\Presentation\\Sign\\SignInTemplate' => 1,
-    'App\\Presentation\\Admin\\AdminDefaultTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminDefaultTemplate' => 1,
     'App\\Presentation\\Admin\\AdminTemplate' => 3,
-    'App\\Presentation\\Src\\SrcPresenter' => 2,
+    'App\\Presentation\\Admin\\AdminProfileTemplate' => 3,
+    'App\\Presentation\\UserManagement\\UserManagementDefaultTemplate' => 1,
+    'App\\Presentation\\UserManagement\\UserManagementTemplate' => 1,
   ),
   2 => 
   array (

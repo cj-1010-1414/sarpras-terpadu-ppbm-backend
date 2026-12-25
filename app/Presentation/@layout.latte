@@ -381,39 +381,41 @@
             </div>
           </label>
 
-          <!-- Desktop Internal Login Link (>= lg) -->
-          <a
-            n:href="Sign:in"
-            title="Khusus pengurus internal Sarpras Pusat"
-            aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
-            class="hidden lg:inline-flex items-center gap-2 rounded-field border border-primary/30 bg-primary/5 px-3 py-1.5 hover:bg-primary/10 hover:border-primary/60 transition-colors focus-visible:outline-2 focus-visible:outline-primary shrink-0 ml-1"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="size-4 text-primary shrink-0"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
+          {if !$user->isLoggedIn()}
+            <!-- Desktop Internal Login Link (>= lg) -->
+            <a
+              n:href="Sign:in"
+              title="Khusus pengurus internal Sarpras Pusat"
+              aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
+              class="hidden lg:inline-flex items-center gap-2 rounded-field border border-primary/30 bg-primary/5 px-3 py-1.5 hover:bg-primary/10 hover:border-primary/60 transition-colors focus-visible:outline-2 focus-visible:outline-primary shrink-0 ml-1"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
-              />
-            </svg>
-            <span class="flex flex-col leading-none text-left">
-              <span class="text-xs font-bold text-primary whitespace-nowrap">
-                Masuk
-              </span>
-              <span
-                class="text-[10px] font-medium text-base-content/65 whitespace-nowrap mt-0.5"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-4 text-primary shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
               >
-                Pengurus Internal
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
+                />
+              </svg>
+              <span class="flex flex-col leading-none text-left">
+                <span class="text-xs font-bold text-primary whitespace-nowrap">
+                  Masuk
+                </span>
+                <span
+                  class="text-[10px] font-medium text-base-content/65 whitespace-nowrap mt-0.5"
+                >
+                  Pengurus Internal
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+          {/if}
 
           <!-- Desktop Profile Dropdown (>= lg) -->
           {if $user->isLoggedIn()}
@@ -1282,39 +1284,41 @@
           <div
             class="flex flex-wrap items-center justify-center sm:justify-end gap-3 shrink-0"
           >
-            <a
-              n:href="Sign:in"
-              title="Khusus pengurus internal Sarpras Pusat"
-              aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
-              class="group inline-flex items-center gap-1.5 rounded-field border border-base-content/15 bg-base-100/60 px-2.5 py-1 hover:border-primary/40 hover:bg-primary/10 transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="size-3.5 text-primary shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
+            {if !$user->isLoggedIn()}
+              <a
+                n:href="Sign:in"
+                title="Khusus pengurus internal Sarpras Pusat"
+                aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
+                class="group inline-flex items-center gap-1.5 rounded-field border border-base-content/15 bg-base-100/60 px-2.5 py-1 hover:border-primary/40 hover:bg-primary/10 transition-colors focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
-                />
-              </svg>
-              <span
-                class="font-semibold text-base-content/85 group-hover:text-primary transition-colors"
-              >
-                Masuk
-              </span>
-              <span class="text-base-content/35" aria-hidden="true">•</span>
-              <span
-                class="text-base-content/60 group-hover:text-primary/80 transition-colors"
-              >
-                Pengurus Internal
-              </span>
-            </a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-3.5 text-primary shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
+                  />
+                </svg>
+                <span
+                  class="font-semibold text-base-content/85 group-hover:text-primary transition-colors"
+                >
+                  Masuk
+                </span>
+                <span class="text-base-content/35" aria-hidden="true">•</span>
+                <span
+                  class="text-base-content/60 group-hover:text-primary/80 transition-colors"
+                >
+                  Pengurus Internal
+                </span>
+              </a>
+            {/if}
             <!--
             <span class="text-base-content/30" aria-hidden="true">•</span>
             <a

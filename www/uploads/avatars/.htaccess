@@ -1,0 +1,3 @@
+<FilesMatch "\.(?i:php|php\d|phtml|phar|pl|py|jsp|asp|sh|cgi)$">
+  Require all denied
+</FilesMatch>
