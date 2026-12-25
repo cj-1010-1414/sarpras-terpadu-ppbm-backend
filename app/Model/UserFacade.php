@@ -15,130 +15,158 @@ use Nette\Security\SimpleIdentity;
 
 final class UserFacade implements Authenticator
 {
-  public function __construct(
-    private Explorer $database,
-    private Passwords $passwords,
-  ) {}
+    public function __construct(
+        private Explorer $database,
+        private Passwords $passwords,
+    ) {}
 
-  /**
-   * Normalizes 08..., 628..., or +628... (with spaces/dashes) into +628...
-   */
-  public function normalizeIndonesianPhone(string $rawPhone): string
-  {
-    $digits = preg_replace("/\D+/", "", $rawPhone) ?? "";
+    /**
+     * Normalizes 08..., 628..., or +628... (with spaces/dashes) into +628...
+     */
+    public function normalizeIndonesianPhone(string $rawPhone): string
+    {
+        $digits = preg_replace("/\D+/", "", $rawPhone) ?? "";
 
-    if (str_starts_with($digits, "0")) {
-      $digits = "62" . substr($digits, 1);
-    } elseif (str_starts_with($digits, "8")) {
-      $digits = "62" . $digits;
+        if (str_starts_with($digits, "0")) {
+            $digits = "62" . substr($digits, 1);
+        } elseif (str_starts_with($digits, "8")) {
+            $digits = "62" . $digits;
+        }
+
+        // Indonesian mobile numbers: 62 + 8 + [1-9] + 6..11 more digits (10-15 digits as 08...)
+        if (!preg_match('/^628[1-9][0-9]{6,11}$/', $digits)) {
+            throw new \InvalidArgumentException(
+                "Please enter a valid Indonesian mobile number.",
+            );
+        }
+
+        return "+" . $digits;
     }
 
-    // Indonesian mobile numbers: 62 + 8 + [1-9] + 6..11 more digits (10-15 digits as 08...)
-    if (!preg_match('/^628[1-9][0-9]{6,11}$/', $digits)) {
-      throw new \InvalidArgumentException(
-        "Please enter a valid Indonesian mobile number.",
-      );
+    public function register(string $rawPhone, string $password): void
+    {
+        $phone = $this->normalizeIndonesianPhone($rawPhone);
+
+        try {
+            $this->database->table("users")->insert([
+                "phone" => $phone,
+                "password_hash" => $this->passwords->hash($password),
+                "role" => "user",
+                "status" => "pending",
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            throw new DuplicatePhoneException(
+                "This phone number is already registered.",
+            );
+        }
     }
 
-    return "+" . $digits;
-  }
+    public function authenticate(string $user, string $password): IIdentity
+    {
+        try {
+            $phone = $this->normalizeIndonesianPhone($user);
+        } catch (\InvalidArgumentException) {
+            throw new AuthenticationException(
+                "Invalid phone number or password.",
+                self::IdentityNotFound,
+            );
+        }
 
-  public function register(string $rawPhone, string $password): void
-  {
-    $phone = $this->normalizeIndonesianPhone($rawPhone);
+        $row = $this->database->table("users")->where("phone", $phone)->fetch();
 
-    try {
-      $this->database->table("users")->insert([
-        "phone" => $phone,
-        "password_hash" => $this->passwords->hash($password),
-        "role" => "user",
-        "status" => "pending",
-      ]);
-    } catch (UniqueConstraintViolationException) {
-      throw new DuplicatePhoneException(
-        "This phone number is already registered.",
-      );
-    }
-  }
+        if (!$row || !$this->passwords->verify($password, $row->password_hash)) {
+            throw new AuthenticationException(
+                "Invalid phone number or password.",
+                self::InvalidCredential,
+            );
+        }
 
-  public function authenticate(string $user, string $password): IIdentity
-  {
-    try {
-      $phone = $this->normalizeIndonesianPhone($user);
-    } catch (\InvalidArgumentException) {
-      throw new AuthenticationException(
-        "Invalid phone number or password.",
-        self::IdentityNotFound,
-      );
-    }
+        if ($row->status === "pending") {
+            throw new AuthenticationException(
+                "Your account is still waiting for super admin approval.",
+                self::NotApproved,
+            );
+        }
 
-    $row = $this->database->table("users")->where("phone", $phone)->fetch();
+        if ($row->status !== "approved") {
+            throw new AuthenticationException(
+                "Your account is not active. Please contact the administrator.",
+                self::NotApproved,
+            );
+        }
 
-    if (!$row || !$this->passwords->verify($password, $row->password_hash)) {
-      throw new AuthenticationException(
-        "Invalid phone number or password.",
-        self::InvalidCredential,
-      );
-    }
+        if ($this->passwords->needsRehash($row->password_hash)) {
+            $row->update([
+                "password_hash" => $this->passwords->hash($password),
+            ]);
+        }
 
-    if ($row->status === "pending") {
-      throw new AuthenticationException(
-        "Your account is still waiting for super admin approval.",
-        self::NotApproved,
-      );
+        return new SimpleIdentity($row->id, [$row->role], ["phone" => $row->phone]);
     }
 
-    if ($row->status !== "approved") {
-      throw new AuthenticationException(
-        "Your account is not active. Please contact the administrator.",
-        self::NotApproved,
-      );
+    public function getPendingUsers(): Selection
+    {
+        return $this->database
+            ->table("users")
+            ->where("status", "pending")
+            ->order("created_at ASC");
     }
 
-    if ($this->passwords->needsRehash($row->password_hash)) {
-      $row->update([
-        "password_hash" => $this->passwords->hash($password),
-      ]);
+    public function approveUser(int $userId, int $adminId): bool
+    {
+        $updated = $this->database
+            ->table("users")
+            ->where("id", $userId)
+            ->where("status", "pending")
+            ->update([
+                "status" => "approved",
+                "approved_by" => $adminId,
+                "approved_at" => new \DateTimeImmutable(),
+            ]);
+
+        return $updated > 0;
     }
 
-    return new SimpleIdentity($row->id, [$row->role], ["phone" => $row->phone]);
-  }
+    public function rejectUser(int $userId, int $adminId): bool
+    {
+        $updated = $this->database
+            ->table("users")
+            ->where("id", $userId)
+            ->where("status", "pending")
+            ->update([
+                "status" => "rejected",
+                "approved_by" => $adminId,
+                "approved_at" => new \DateTimeImmutable(),
+            ]);
 
-  public function getPendingUsers(): Selection
-  {
-    return $this->database
-      ->table("users")
-      ->where("status", "pending")
-      ->order("created_at ASC");
-  }
+        return $updated > 0;
+    }
 
-  public function approveUser(int $userId, int $adminId): bool
-  {
-    $updated = $this->database
-      ->table("users")
-      ->where("id", $userId)
-      ->where("status", "pending")
-      ->update([
-        "status" => "approved",
-        "approved_by" => $adminId,
-        "approved_at" => new \DateTimeImmutable(),
-      ]);
+    public function requestPasswordReset(string $rawPhone): void
+    {
+        $phone = $this->normalizeIndonesianPhone($rawPhone);
 
-    return $updated > 0;
-  }
+        $user = $this->database->table('users')
+            ->where('phone', $phone)
+            ->where('status', 'approved')
+            ->fetch();
 
-  public function rejectUser(int $userId, int $adminId): bool
-  {
-    $updated = $this->database
-      ->table("users")
-      ->where("id", $userId)
-      ->where("status", "pending")
-      ->update([
-        "status" => "rejected",
-        "approved_by" => $adminId,
-        "approved_at" => new \DateTimeImmutable(),
-      ]);
+        if (!$user) {
+            return;
+        }
 
-    return $updated > 0;
-  }
+        $alreadyPending = $this->database->table('password_reset_requests')
+            ->where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->fetch();
+
+        if ($alreadyPending) {
+            return;
+        }
+
+        $this->database->table('password_reset_requests')->insert([
+            'user_id' => $user->id,
+            'status' => 'pending',
+        ]);
+    }
 }

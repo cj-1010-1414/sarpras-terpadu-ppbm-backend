@@ -30,7 +30,7 @@ return array (
     'App\\Presentation\\Sign\\SignPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Sign/SignPresenter.php',
-      1 => 1797958056,
+      1 => 1798174384,
     ),
     'App\\Presentation\\UserApproval\\UserApprovalPresenter' => 
     array (
@@ -50,7 +50,7 @@ return array (
     'App\\Model\\UserFacade' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Model/UserFacade.php',
-      1 => 1797957835,
+      1 => 1798173951,
     ),
   ),
   1 => 
@@ -68,7 +68,8 @@ return array (
     'App\\Presentation\\UserApproval\\UserApprovalTemplate' => 3,
     'App\\Presentation\\Sign\\SignOutTemplate' => 1,
     'App\\Presentation\\Sign\\SignUpTemplate' => 3,
-    'App\\Presentation\\Favicon\\Png\\PngPresenter' => 2,
+    'App\\Presentation\\Favicon\\Png\\PngPresenter' => 3,
+    'App\\Presentation\\Sign\\SignForgotPasswordTemplate' => 2,
   ),
   2 => 
   array (

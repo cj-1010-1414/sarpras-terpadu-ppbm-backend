@@ -21,7 +21,9 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 <html lang="id" data-theme="ppbm-light">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/png" href="';
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 5:43 */;
+		echo '/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>';
 		if ($this->hasBlock('title')) /* pos 7:10 */ {
@@ -1003,7 +1005,9 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
               class="size-11 rounded-box bg-base-100 border border-base-300 p-1.5 shadow-xs shrink-0 flex items-center justify-center"
             >
               <img
-                src="/assets/logo-ppbm-ColsEFsA.png"
+                src="';
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 960:22 */;
+		echo '/assets/logo-ppbm-ColsEFsA.png"
                 alt="Logo Sarpras PP. Baitul Mukhlasin"
                 class="size-full object-contain"
               />

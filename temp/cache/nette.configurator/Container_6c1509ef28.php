@@ -9,7 +9,7 @@
 
 declare(strict_types=1);
 
-class Container_6c1509ef28_4b5edb61 extends Nette\DI\Container
+class Container_6c1509ef28_8b2fcc2b extends Nette\DI\Container
 {
 	protected array $aliases = [
 		'application' => 'application.application',
@@ -359,7 +359,7 @@ class Container_6c1509ef28_4b5edb61 extends Nette\DI\Container
 	{
 		return new class ($this) implements Nette\Bridges\ApplicationLatte\LatteFactory {
 			public function __construct(
-				private Container_6c1509ef28_4b5edb61 $container,
+				private Container_6c1509ef28_8b2fcc2b $container,
 			) {
 			}
 
@@ -497,4 +497,4 @@ class Container_6c1509ef28_4b5edb61 extends Nette\DI\Container
 	}
 }
 
-return 'Container_6c1509ef28_4b5edb61';
+return 'Container_6c1509ef28_8b2fcc2b';

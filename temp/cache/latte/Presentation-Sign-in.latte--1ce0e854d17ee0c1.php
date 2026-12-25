@@ -25,6 +25,19 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
 	}
 
 
+	public function prepare(): array
+	{
+		extract($this->params);
+
+		if (!$this->getReferringTemplate() || $this->getReferenceType() === 'extends') {
+			foreach (array_intersect_key(['error' => '49'], $this->params) as $ʟ_v => $ʟ_l) {
+				trigger_error("Variable \$$ʟ_v overwritten in foreach on line $ʟ_l");
+			}
+		}
+		return get_defined_vars();
+	}
+
+
 	/** {block content} on line 1 */
 	public function blockContent(array $ʟ_args): void
 	{
@@ -32,17 +45,182 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
 		extract($ʟ_args);
 		unset($ʟ_args);
 
-		echo '<h1>Sign in</h1>
-
-';
-		$ʟ_tmp = $this->global->uiControl->getComponent('signInForm');
-		if ($ʟ_tmp instanceof Nette\Application\UI\Renderable) $ʟ_tmp->redrawControl(null, false);
-		$ʟ_tmp->render() /* pos 4:1 */;
-
 		echo '
-<p>Need an account? <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('up')) /* pos 6:24 */;
-		echo '">Register here</a></p>
+<section
+  class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center"
+>
+  <div class="space-y-6">
+    <!-- Header -->
+    <div class="space-y-2">
+      <span
+        class="badge badge-soft badge-primary badge-sm font-semibold"
+      >
+        Akses Akun
+      </span>
+      <h1
+        class="text-2xl sm:text-3xl font-extrabold tracking-tight text-base-content"
+      >
+        Masuk
+      </h1>
+      <p
+        class="text-xs sm:text-sm text-base-content/70 leading-relaxed"
+      >
+        Masukkan nomor telepon terdaftar dan kata sandi Anda untuk
+        mengakses sistem Sarpras Terpadu PP. Baitul Mukhlasin.
+      </p>
+    </div>
+
+    <!-- Error Alert -->
+';
+		if ($presenter['signInForm']->ownErrors) /* pos 29:7 */ {
+			echo '    <div
+      role="alert"
+      aria-live="assertive"
+      class="rounded-field bg-error/10 border border-error/25 px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-base-content/85"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="size-4 text-error shrink-0 mt-0.5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"></path>
+      </svg>
+';
+			foreach ($presenter['signInForm']->ownErrors as $error) /* pos 49:34 */ {
+				echo '      <p class="leading-relaxed">
+        ';
+				echo LR\HtmlHelpers::escapeText($error) /* pos 50:9 */;
+				echo '
+      </p>
+';
+
+			}
+
+			echo '    </div>
+';
+		}
+		echo '
+    <!-- Form -->
+';
+		$this->global->forms->begin($form = $this->global->uiControl['signInForm'], global: $this->global) /* pos 55:11 */;
+		echo '    <form';
+		echo $this->global->forms->renderFormBegin(['class' => null], false) /* pos 55:11 */;
+		echo ' class="space-y-4">
+      <!-- 1. Nomor Telepon (Indonesia +62) -->
+      <fieldset class="fieldset p-0 gap-1.5">
+        <label';
+		echo ($ʟ_elem = $this->global->forms->get('phone')->getLabelPart())->addAttributes(['for' => null, 'class' => null])->attributes() /* pos 59:11 */;
+		echo '
+          for="login-phone"
+          class="fieldset-legend text-xs sm:text-sm font-semibold py-0"
+        >
+          Nomor Telepon
+        </label>
+        <div class="input w-full flex items-center gap-2">
+          <span
+            class="font-semibold text-base-content/75 select-none border-r border-base-300 pr-2.5 text-xs sm:text-sm shrink-0"
+          >
+            🇮🇩 +62
+          </span>
+          <input';
+		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->addAttributes(['id' => null, 'name' => null, 'type' => null, 'inputmode' => null, 'autocomplete' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 72:13 */;
+		echo '
+            id="login-phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            placeholder="812 3456 7890"
+            class="grow"
+            required
+          />
+        </div>
+        <p class="text-[11px] sm:text-xs text-base-content/60">
+          Masukkan nomor tanpa angka 0 di depan.
+        </p>
+      </fieldset>
+
+      <!-- 2. Kata Sandi -->
+      <fieldset class="fieldset p-0 gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label';
+		echo ($ʟ_elem = $this->global->forms->get('password')->getLabelPart())->addAttributes(['for' => null, 'class' => null])->attributes() /* pos 92:13 */;
+		echo '
+            for="login-password"
+            class="fieldset-legend text-xs sm:text-sm font-semibold py-0"
+          >
+            Kata Sandi
+          </label>
+          <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('forgotPassword')) /* pos 99:13 */;
+		echo '"
+            class="link link-primary text-xs font-medium shrink-0"
+          >
+            Lupa kata sandi?
+          </a>
+        </div>
+        <div class="input w-full flex items-center gap-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4 opacity-50 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"></path>
+          </svg>
+          <input';
+		echo ($ʟ_elem = $this->global->forms->get('password')->getControlPart())->addAttributes(['id' => null, 'name' => null, 'type' => null, 'autocomplete' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 122:13 */;
+		echo '
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Masukkan kata sandi"
+            class="grow"
+            required
+          />
+        </div>
+      </fieldset>
+
+      <div class="pt-2">
+        <button';
+		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->addAttributes(['type' => null, 'class' => null])->attributes() /* pos 135:17 */;
+		echo ' type="submit" class="btn btn-primary w-full">
+          Masuk
+        </button>
+      </div>
+    ';
+		echo $this->global->forms->renderFormEnd(false) /* pos 55:11 */;
+		echo '</form>
+';
+		$form = $this->global->forms->end() ?? $form;
+		echo '
+    <!-- Footer Link -->
+    <p
+      class="pt-5 border-t border-base-200 text-center text-xs sm:text-sm text-base-content/75"
+    >
+      Belum punya akun?
+      <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('up')) /* pos 146:10 */;
+		echo '" class="link link-primary font-semibold">
+        Daftar di sini
+      </a>
+    </p>
+  </div>
+</section>
 ';
 	}
 }
