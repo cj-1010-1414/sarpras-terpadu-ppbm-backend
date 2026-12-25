@@ -30,12 +30,17 @@ return array (
     'App\\Presentation\\Sign\\SignPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Sign/SignPresenter.php',
-      1 => 1798174384,
+      1 => 1798195947,
     ),
     'App\\Presentation\\UserApproval\\UserApprovalPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/UserApproval/UserApprovalPresenter.php',
       1 => 1797958225,
+    ),
+    'App\\Presentation\\Admin\\AdminPresenter' => 
+    array (
+      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Admin/AdminPresenter.php',
+      1 => 1798195932,
     ),
     'App\\Bootstrap' => 
     array (

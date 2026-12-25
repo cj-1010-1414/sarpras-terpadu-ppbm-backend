@@ -33,3 +33,7 @@ di:
 	export:
 		parameters: no
 		tags: no
+
+
+session:
+  expiration: 14 days

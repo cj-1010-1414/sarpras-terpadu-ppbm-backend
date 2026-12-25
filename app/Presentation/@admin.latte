@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="slate-admin">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Admin Portal</title>
+    <link rel="icon" type="image/svg+xml" href="{$basePath}/favicon.png" />
+
+    {asset 'css/shell-Co9u4cRO.css'}
+
+    {asset 'js/shell-DpnaHpdW.js'}
+    {asset 'js/main-DFq75jpL.js'}
+    {asset? 'main.js'}
+  </head>
+  <body class="bg-slate-50 text-slate-950 antialiased">
+    {include content}
+    <div class="drawer lg:drawer-open">
+      <input id="portal-drawer" type="checkbox" class="drawer-toggle" />
+
+      <!-- Main Column -->
+      <div class="drawer-content flex min-h-screen flex-col">
+        <!-- Top Navbar (Hardcoded in every HTML file) -->
+        <header class="navbar sticky top-0 z-20 min-h-14 border-b border-slate-200 bg-white px-4 lg:px-6">
+          <div class="flex flex-1 items-center gap-3">
+            <label for="portal-drawer" aria-label="Open navigation menu" class="btn btn-square btn-ghost btn-sm lg:hidden">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </label>
+            <span class="text-sm font-semibold text-slate-950 tracking-tight">Dashboard</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="./notifications.html" class="btn btn-ghost btn-sm gap-1.5" aria-label="Notifications">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span data-unread-badge class="badge badge-xs badge-neutral hidden">0</span>
+            </a>
+            <a href="./profile.html" class="flex items-center gap-2 rounded-md border border-slate-200 px-2.5 py-1 hover:bg-slate-100">
+              <img id="navbar-user-avatar" src="./favicon.svg" alt="Current admin" class="h-6 w-6 rounded object-cover" />
+              <span id="navbar-user-name" class="hidden text-xs font-semibold text-slate-900 sm:inline">Admin</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Page Body -->
+        <main class="mx-auto w-full max-w-6xl flex-1 p-4 lg:p-8">
+          <!-- Hardcoded Role Guard Fallback Panel -->
+          <section id="access-denied-panel" class="hidden rounded-lg border border-slate-300 bg-white p-8 text-center">
+            <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-950">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h1 class="text-lg font-semibold text-slate-950">Access Restricted</h1>
+            <p id="access-denied-message" class="mx-auto mt-2 max-w-md text-sm text-slate-600">
+              You do not have permission to view this page.
+            </p>
+            <div class="mt-6 flex justify-center gap-2">
+              <a href="./index.html" class="btn btn-primary btn-sm">Back to Dashboard</a>
+              <a href="./profile.html" class="btn btn-outline btn-sm border-slate-300">Check My Roles</a>
+            </div>
+          </section>
+
+          <!-- Page Content -->
+          <div id="page-content">
+            <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overview</p>
+                <h1 id="dashboard-greeting" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">Welcome back</h1>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <a href="./blog/form.html" data-quick-perm="blog" class="btn btn-primary btn-sm">New Blog Post</a>
+                <a href="./necessity/form.html" data-quick-perm="necessity" class="btn btn-outline btn-sm border-slate-300">New Necessity</a>
+                <a href="./equipment/form.html" data-quick-perm="equipment" class="btn btn-outline btn-sm border-slate-300">Log Equipment</a>
+              </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-lg border border-slate-200 bg-white p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Blog Reports</p>
+                <p id="kpi-blog-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
+                <p id="kpi-blog-meta" class="mt-1 text-xs text-slate-600">-</p>
+              </div>
+              <div class="rounded-lg border border-slate-200 bg-white p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Necessity Reports</p>
+                <p id="kpi-nec-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
+                <p id="kpi-nec-meta" class="mt-1 text-xs text-slate-600">-</p>
+              </div>
+              <div class="rounded-lg border border-slate-200 bg-white p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Equipment Health</p>
+                <p id="kpi-eq-health" class="mt-2 text-3xl font-bold text-slate-950">0%</p>
+                <p id="kpi-eq-meta" class="mt-1 text-xs text-slate-600">-</p>
+              </div>
+              <div class="rounded-lg border border-slate-200 bg-white p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Work Programs</p>
+                <p id="kpi-wp-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
+                <p id="kpi-wp-meta" class="mt-1 text-xs text-slate-600">-</p>
+              </div>
+            </div>
+
+            <!-- Equipment Health Bars -->
+            <section class="mb-6 rounded-lg border border-slate-200 bg-white p-5">
+              <div class="mb-4 flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-slate-950">Equipment & Tools Health Breakdown</h2>
+                <a href="./equipment/index.html" data-quick-perm="equipment" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">View inventory</a>
+              </div>
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                  <div class="mb-1 flex justify-between text-xs">
+                    <span class="font-medium text-slate-700">Equipment</span>
+                    <span id="eq-bar-text" class="text-slate-600">-</span>
+                  </div>
+                  <progress id="eq-bar-fill" class="progress w-full" value="0" max="100"></progress>
+                </div>
+                <div>
+                  <div class="mb-1 flex justify-between text-xs">
+                    <span class="font-medium text-slate-700">Tools</span>
+                    <span id="tools-bar-text" class="text-slate-600">-</span>
+                  </div>
+                  <progress id="tools-bar-fill" class="progress w-full" value="0" max="100"></progress>
+                </div>
+              </div>
+            </section>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <!-- Recent Necessity Reports -->
+              <section class="rounded-lg border border-slate-200 bg-white p-5">
+                <div class="mb-3 flex items-center justify-between">
+                  <h2 class="text-sm font-semibold text-slate-950">Recent Necessity Reports</h2>
+                  <a href="./necessity/index.html" data-quick-perm="necessity" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">See all</a>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="table table-sm w-full">
+                    <thead>
+                      <tr class="text-xs text-slate-600">
+                        <th>Date</th>
+                        <th>Division</th>
+                        <th>Nature</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-nec-body"></tbody>
+                  </table>
+                </div>
+                <p id="dashboard-nec-empty" class="hidden py-6 text-center text-xs text-slate-500">No necessity reports logged yet.</p>
+              </section>
+
+              <!-- Recent Blog Reports -->
+              <section class="rounded-lg border border-slate-200 bg-white p-5">
+                <div class="mb-3 flex items-center justify-between">
+                  <h2 class="text-sm font-semibold text-slate-950">Latest Daily Blog Reports</h2>
+                  <a href="./blog/index.html" data-quick-perm="blog" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">See all</a>
+                </div>
+                <div id="dashboard-blog-list" class="space-y-3"></div>
+                <p id="dashboard-blog-empty" class="hidden py-6 text-center text-xs text-slate-500">No blog posts logged yet.</p>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Hardcoded Responsive Drawer Sidebar -->
+      <div class="drawer-side z-30">
+        <label for="portal-drawer" aria-label="Close navigation menu" class="drawer-overlay"></label>
+        <aside class="flex min-h-full w-64 flex-col border-r border-slate-200 bg-white">
+          <!-- Brand Header -->
+          <div class="flex h-14 items-center gap-2.5 border-b border-slate-200 px-4">
+            <img src="./favicon.svg" alt="Admin Portal logo" class="h-7 w-7 rounded" />
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold tracking-tight text-slate-950">Admin Portal</p>
+              <p class="truncate text-[11px] text-slate-500">Operations Suite</p>
+            </div>
+          </div>
+
+          <!-- Active Admin Summary -->
+          <div class="border-b border-slate-200 px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <img id="sidebar-user-avatar" src="./favicon.svg" alt="Admin avatar" class="h-9 w-9 shrink-0 rounded-md object-cover border border-slate-200" />
+              <div class="min-w-0">
+                <p id="sidebar-user-name" class="truncate text-sm font-semibold text-slate-950">Loading...</p>
+                <p id="sidebar-user-role" class="truncate text-xs text-slate-500">Admin</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Menu -->
+          <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Sidebar Navigation">
+            <p class="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">General</p>
+            <ul class="menu w-full gap-0.5 p-0">
+              <li>
+                <a href="./index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 menu-active">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+                  </svg>
+                  <span class="flex-1">Dashboard</span>
+                </a>
+              </li>
+              <li>
+                <a href="./notifications.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                  <span class="flex-1">Notifications</span> <span data-unread-badge class="badge badge-xs badge-neutral hidden ml-auto">0</span>
+                </a>
+              </li>
+              <li>
+                <a href="./profile.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                  </svg>
+                  <span class="flex-1">Profile</span>
+                </a>
+              </li>
+            </ul>
+
+            <p class="mb-1.5 mt-5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Operations</p>
+            <ul class="menu w-full gap-0.5 p-0">
+              <li data-nav-perm="blog">
+                <a href="./blog/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                  <span class="flex-1">Blog Reports</span>
+                </a>
+              </li>
+              <li data-nav-perm="necessity">
+                <a href="./necessity/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  <span class="flex-1">Necessity Reports</span>
+                </a>
+              </li>
+              <li data-nav-perm="equipment">
+                <a href="./equipment/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                  <span class="flex-1">Equipment & Tools</span>
+                </a>
+              </li>
+              <li data-nav-perm="workProgram">
+                <a href="./work-programs/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span class="flex-1">Work Programs</span>
+                </a>
+              </li>
+            </ul>
+
+            <p id="sidebar-super-title" class="mb-1.5 mt-5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration</p>
+            <ul class="menu w-full gap-0.5 p-0">
+              <li data-nav-perm="rooms">
+                <a href="./rooms/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
+                  </svg>
+                  <span class="flex-1">Rooms & Areas</span>
+                </a>
+              </li>
+              <li data-nav-perm="divisions">
+                <a href="./divisions/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4m0 0-6 4m6-4 6 4"/>
+                  </svg>
+                  <span class="flex-1">Divisions</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Demo Session Switcher -->
+          <div class="border-t border-slate-200 bg-slate-50 p-3">
+            <label for="demo-session-switcher" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+              Demo Session Switcher
+            </label>
+            <select id="demo-session-switcher" class="select select-sm w-full border-slate-300 bg-white text-xs text-slate-950">
+              <option value="adm-1">Raka — Super Power</option>
+              <option value="adm-2">Dimas — Super Power</option>
+              <option value="adm-3">Siti — Admin</option>
+              <option value="adm-4">Budi — Admin</option>
+              <option value="adm-5">Ayu — Admin</option>
+              <option value="adm-6">Hendra — Admin</option>
+              <option value="adm-7">Nadia — Admin</option>
+              <option value="adm-8">Fajar — Admin</option>
+            </select>
+            <button id="reset-demo-btn" type="button" class="btn btn-outline btn-xs mt-2 w-full border-slate-300 text-slate-700 hover:border-slate-950 hover:bg-slate-950 hover:text-slate-50">
+              Reset Demo Data
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Hardcoded Reset Demo Confirmation Modal -->
+    <dialog id="reset-demo-dialog" class="modal">
+      <div class="modal-box max-w-sm border border-slate-300 bg-white">
+        <h3 class="text-base font-semibold text-slate-950">Reset Demo Data?</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          This restores all 8 seeded accounts, 7 divisions, rooms, equipment, blog posts, necessity reports, work programs, and notifications.
+        </p>
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn btn-outline btn-sm border-slate-300">Cancel</button>
+          </form>
+          <button id="reset-demo-confirm" type="button" class="btn btn-primary btn-sm">Reset Data</button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+
+
+
+    <!-- Hardcoded Toast Container & Template -->
+    <div id="toast-container" class="toast toast-bottom toast-end z-50"></div>
+    <template id="toast-template">
+      <div data-toast-alert role="alert" class="alert border border-slate-300 py-2.5 text-sm">
+        <span data-toast-text>Notification</span>
+      </div>
+    </template>
+
+    <template id="dashboard-nec-row-template">
+      <tr>
+        <td data-field="date" class="whitespace-nowrap text-xs text-slate-600"></td>
+        <td data-field="division" class="text-xs font-medium text-slate-950"></td>
+        <td><span data-field="nature" class="badge badge-xs"></span></td>
+        <td><span data-field="status" class="badge badge-xs"></span></td>
+      </tr>
+    </template>
+
+    <template id="dashboard-blog-item-template">
+      <article class="rounded-md border border-slate-200 bg-slate-50 p-3">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span data-field="date" class="font-semibold text-slate-950"></span>
+          <span data-field="author" class="text-slate-500"></span>
+        </div>
+        <p data-field="excerpt" class="mt-1 line-clamp-2 text-xs text-slate-700"></p>
+        <p data-field="meta" class="mt-1.5 text-[11px] text-slate-500"></p>
+      </article>
+    </template>
+
+  </body>
+</html>

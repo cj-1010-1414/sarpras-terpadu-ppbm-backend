@@ -130,7 +130,7 @@ final class SignPresenter extends Presenter
         try {
             $this->getUser()->setExpiration($data->remember ? "14 days" : "2 hours");
             $this->getUser()->login($data->phone, $data->password);
-            $this->redirect("Home:");
+            $this->redirect("Admin:");
         } catch (AuthenticationException $e) {
             $form->addError($e->getMessage());
         }
