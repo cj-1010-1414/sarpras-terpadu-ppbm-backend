@@ -36,7 +36,7 @@ final class Template_5aa5ef58ef1b3978 extends Latte\Runtime\Template
 		echo 'Sarpras Terpadu PP. Baitul Mukhlasin</title>
 
     ';
-		if ($ʟ_tmp = $this->global->assets->resolve('css/style-BBByxkYY.css', [], false)) /* pos 9:5 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('css/style-DodEohSR.css', [], false)) /* pos 9:5 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
 

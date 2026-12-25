@@ -130,10 +130,9 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
             🇮🇩 +62
           </span>
           <input';
-		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->addAttributes(['id' => null, 'name' => null, 'type' => null, 'inputmode' => null, 'autocomplete' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 72:13 */;
+		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->addAttributes(['id' => null, 'type' => null, 'inputmode' => null, 'autocomplete' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 72:13 */;
 		echo '
             id="login-phone"
-            name="phone"
             type="tel"
             inputmode="numeric"
             autocomplete="tel-national"
@@ -151,7 +150,7 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
       <fieldset class="fieldset p-0 gap-1.5">
         <div class="flex items-center justify-between gap-2">
           <label';
-		echo ($ʟ_elem = $this->global->forms->get('password')->getLabelPart())->addAttributes(['for' => null, 'class' => null])->attributes() /* pos 92:13 */;
+		echo ($ʟ_elem = $this->global->forms->get('password')->getLabelPart())->addAttributes(['for' => null, 'class' => null])->attributes() /* pos 91:13 */;
 		echo '
             for="login-password"
             class="fieldset-legend text-xs sm:text-sm font-semibold py-0"
@@ -159,7 +158,7 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
             Kata Sandi
           </label>
           <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('forgotPassword')) /* pos 99:13 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('forgotPassword')) /* pos 98:13 */;
 		echo '"
             class="link link-primary text-xs font-medium shrink-0"
           >
@@ -182,10 +181,9 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
               d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"></path>
           </svg>
           <input';
-		echo ($ʟ_elem = $this->global->forms->get('password')->getControlPart())->addAttributes(['id' => null, 'name' => null, 'type' => null, 'autocomplete' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 122:13 */;
+		echo ($ʟ_elem = $this->global->forms->get('password')->getControlPart())->addAttributes(['id' => null, 'type' => null, 'autocomplete' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 121:13 */;
 		echo '
             id="login-password"
-            name="password"
             type="password"
             autocomplete="current-password"
             placeholder="Masukkan kata sandi"
@@ -195,9 +193,26 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
         </div>
       </fieldset>
 
+      <!-- 3. Ingat Saya -->
+      <div class="flex items-center">
+        <label
+          for="login-remember"
+          class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs sm:text-sm font-medium text-base-content/80 hover:text-base-content transition-colors"
+        >
+          <input
+            id="login-remember"';
+		echo ($ʟ_elem = $this->global->forms->get('remember')->getControlPart())->addAttributes(['id' => null, 'type' => null, 'class' => null])->attributes() /* pos 140:13 */;
+		echo '
+            type="checkbox"
+            class="checkbox checkbox-sm checkbox-primary"
+          />
+          <span>Ingat saya</span>
+        </label>
+      </div>
+
       <div class="pt-2">
         <button';
-		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->addAttributes(['type' => null, 'class' => null])->attributes() /* pos 135:17 */;
+		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->addAttributes(['type' => null, 'class' => null])->attributes() /* pos 149:17 */;
 		echo ' type="submit" class="btn btn-primary w-full">
           Masuk
         </button>
@@ -214,7 +229,7 @@ final class Template_1ce0e854d17ee0c1 extends Latte\Runtime\Template
     >
       Belum punya akun?
       <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('up')) /* pos 146:10 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('up')) /* pos 160:10 */;
 		echo '" class="link link-primary font-semibold">
         Daftar di sini
       </a>

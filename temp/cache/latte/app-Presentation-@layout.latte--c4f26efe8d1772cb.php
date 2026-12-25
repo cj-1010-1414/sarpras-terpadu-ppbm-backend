@@ -34,19 +34,22 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 			echo ' | ';
 		}
 		echo 'Sarpras Terpadu PP. Baitul Mukhlasin Malang</title>
-  <script type="module" crossorigin src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 8:42 */;
-		echo '/assets/navbar-PVgblfsG.js"></script>
-  <script type="module" crossorigin src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 9:42 */;
-		echo '/assets/mode-DlnLpC0H.js"></script>
 
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('css/style-BBByxkYY.css', [], false)) /* pos 11:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('css/style-BBByxkYY.css', [], false)) /* pos 9:3 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo '
+
+  ';
+		if ($ʟ_tmp = $this->global->assets->resolve('js/mode-DlnLpC0H.js', [], false)) /* pos 11:3 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo '
+  ';
+		if ($ʟ_tmp = $this->global->assets->resolve('js/navbar-PVgblfsG.js', [], false)) /* pos 12:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
 	';
-		if ($ʟ_tmp = $this->global->assets->resolve('main.js', [], true)) /* pos 12:2 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('main.js', [], true)) /* pos 13:2 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
 </head>
@@ -54,9 +57,9 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 <body class="bg-base-100 text-base-content min-h-screen">
 	<!-- Floating Top-Center Toast Container -->
 ';
-		foreach ($flashes as $flash) /* pos 18:4 */ {
+		foreach ($flashes as $flash) /* pos 19:4 */ {
 			echo '	<div';
-			echo ($ʟ_tmp = array_filter(['flash toast toast-top toast-center z-50 w-full max-w-md whitespace-normal pointer-events-none', $flash->type])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 19:3 */;
+			echo ($ʟ_tmp = array_filter(['flash toast toast-top toast-center z-50 w-full max-w-md whitespace-normal pointer-events-none', $flash->type])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 20:3 */;
 			echo '
 	>
     <!-- Informational Toast (auto-dismiss after 5 seconds) -->
@@ -87,7 +90,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 
         <p class="leading-relaxed flex-1 min-w-0">
           ';
-			echo LR\HtmlHelpers::escapeText($flash->message) /* pos 49:11 */;
+			echo LR\HtmlHelpers::escapeText($flash->message) /* pos 50:11 */;
 			echo '
         </p>
 
@@ -133,7 +136,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
         >
           <img
             src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 90:18 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 91:18 */;
 		echo '/assets/logo-ppbm-ColsEFsA.png"
             alt="Logo Pondok Pesantren Baitul Mukhlasin"
             class="size-9 sm:size-10 object-contain shrink-0"
@@ -420,7 +423,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 
         <!-- Desktop Internal Login Link (>= lg) -->
         <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:in')) /* pos 385:11 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:in')) /* pos 386:11 */;
 		echo '"
           title="Khusus pengurus internal Sarpras Pusat"
           aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
@@ -454,7 +457,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 
         <!-- Desktop Profile Dropdown (>= lg) -->
 ';
-		if ($user->isLoggedIn()) /* pos 418:9 */ {
+		if ($user->isLoggedIn()) /* pos 419:9 */ {
 			echo '          <div class="dropdown dropdown-end hidden lg:block ml-1">
             <div
               tabindex="0"
@@ -464,7 +467,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
             >
               <div class="size-9 rounded-full ring-1 ring-base-300">
                 <img src="';
-			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 427:27 */;
+			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 428:27 */;
 			echo '/assets/atok-BlqXduQ3.jpeg" alt="Atok Fakhrudin" />
               </div>
             </div>
@@ -484,7 +487,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
               </li>
               <li class="border-t border-base-200 mt-1 pt-1">
                 <a href="';
-			echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:out')) /* pos 445:20 */;
+			echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:out')) /* pos 446:20 */;
 			echo '" class="text-error font-medium">Logout</a>
               </li>
             </ul>
@@ -536,19 +539,19 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
           class="flex items-center justify-between gap-3 px-5 py-4 border-b border-base-200"
         >
 ';
-		if ($user->isLoggedIn()) /* pos 495:11 */ {
+		if ($user->isLoggedIn()) /* pos 496:11 */ {
 			echo '            <div class="flex items-center gap-3 min-w-0">
               <img
                 class="size-11 rounded-box object-cover ring-1 ring-base-300 shrink-0"
                 src="';
-			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 499:22 */;
+			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 500:22 */;
 			echo '/assets/atok-BlqXduQ3.jpeg"
                 alt="Atok Fakhrudin"
               />
               <div class="min-w-0">
                 <div class="font-semibold text-sm truncate">Atok Fakhrudin</div>
                 <a href="';
-			echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:out')) /* pos 504:20 */;
+			echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:out')) /* pos 505:20 */;
 			echo '" class="text-xs font-medium text-error link-hover">
                   Logout
                 </a>
@@ -618,7 +621,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
         <!-- Internal Functionary Access Link -->
         <div class="px-4 py-3 border-t border-base-200 bg-base-100">
           <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:in')) /* pos 573:13 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:in')) /* pos 574:13 */;
 		echo '"
             aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
             class="flex items-start gap-3 rounded-box border border-primary/25 bg-primary/5 p-3 hover:bg-primary/10 hover:border-primary/50 transition-colors focus-visible:outline-2 focus-visible:outline-primary"
@@ -1009,7 +1012,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
   </div>
 
 ';
-		$this->renderBlock('content', [], 'html') /* pos 964:2 */;
+		$this->renderBlock('content', [], 'html') /* pos 965:2 */;
 		echo '
 	<!-- FOOTER -->
   <footer
@@ -1063,7 +1066,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
             >
               <img
                 src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 1020:22 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 1021:22 */;
 		echo '/assets/logo-ppbm-ColsEFsA.png"
                 alt="Logo Sarpras PP. Baitul Mukhlasin"
                 class="size-full object-contain"
@@ -1324,7 +1327,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
           class="flex flex-wrap items-center justify-center sm:justify-end gap-3 shrink-0"
         >
           <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:in')) /* pos 1285:13 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Sign:in')) /* pos 1286:13 */;
 		echo '"
             title="Khusus pengurus internal Sarpras Pusat"
             aria-label="Masuk, khusus pengurus internal Sarpras Pusat"
@@ -1393,11 +1396,11 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
   </footer>
 
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('js/toast-dismiss.js', [], false)) /* pos 1354:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('js/toast-dismiss.js', [], false)) /* pos 1355:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('js/netteForms.min.js', [], false)) /* pos 1355:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('js/netteForms.min.js', [], false)) /* pos 1356:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
 </body>
@@ -1411,7 +1414,7 @@ final class Template_c4f26efe8d1772cb extends Latte\Runtime\Template
 		extract($this->params);
 
 		if (!$this->getReferringTemplate() || $this->getReferenceType() === 'extends') {
-			foreach (array_intersect_key(['flash' => '18'], $this->params) as $ʟ_v => $ʟ_l) {
+			foreach (array_intersect_key(['flash' => '19'], $this->params) as $ʟ_v => $ʟ_l) {
 				trigger_error("Variable \$$ʟ_v overwritten in foreach on line $ʟ_l");
 			}
 		}
