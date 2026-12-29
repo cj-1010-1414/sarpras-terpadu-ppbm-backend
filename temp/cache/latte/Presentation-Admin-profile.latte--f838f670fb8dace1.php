@@ -60,232 +60,226 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
 			echo '</div>
 ';
 		}
-		echo "\n";
-		if (!$isComplete) /* pos 7:6 */ {
-			echo '<div>
-    <p>Lengkapi profil Anda terlebih dahulu untuk membuka menu lainnya.</p>
-</div>
-';
-		}
-		echo "\n";
-		$this->global->forms->begin($form = $this->global->uiControl['profileForm'], global: $this->global) /* pos 11:7 */;
-		echo '<form';
-		echo $this->global->forms->renderFormBegin([], false) /* pos 11:7 */;
-		echo '>
+		echo '
+<main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
+
+  <section class="space-y-5">
     <div>
-';
-		if ($userRow->avatar_path) /* pos 13:14 */ {
-			echo '        <img src="';
-			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 13:48 */;
-			echo '/';
-			echo LR\HtmlHelpers::escapeAttr($userRow->avatar_path) /* pos 13:60 */;
-			echo '" alt="Foto Profil">
-';
-		}
-		echo '        <label';
-		echo ($ʟ_elem = $this->global->forms->get('avatar')->getLabelPart())->attributes() /* pos 14:16 */;
-		echo '>Foto Profil (otomatis diperkecil maks. 200 KB)</label>
-        <input';
-		echo ($ʟ_elem = $this->global->forms->get('avatar')->getControlPart())->attributes() /* pos 15:16 */;
-		echo '>
-';
-		ob_start(fn() => '');
-		try {
-			echo '        <p>';
-			ob_start();
-			try {
-				echo LR\HtmlHelpers::escapeText($this->global->forms->get('avatar')->getError()) /* pos 16:24 */;
-			} finally {
-				$ʟ_ifc[0] = rtrim(ob_get_flush()) === '';
-			}
-			echo '</p>
-';
-
-		} finally {
-			if ($ʟ_ifc[0] ?? null) {
-				ob_end_clean();
-
-			} else {
-				echo ob_get_clean();
-			}
-		}
-		echo '    </div>
-
-    <div>
-        <label';
-		echo ($ʟ_elem = $this->global->forms->get('phone')->getLabelPart())->attributes() /* pos 20:16 */;
-		echo '>Nomor HP</label>
-        <input';
-		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->attributes() /* pos 21:16 */;
-		echo '>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Profil Saya</h1>
+      <p class="text-sm text-base-content/70 mt-0.5">Kelola identitas akun internal Sarpras PP. Baitul Mukhlasin Malang dan keamanan kata sandi.</p>
     </div>
 
-    <div>
-        <label';
-		echo ($ʟ_elem = $this->global->forms->get('way_of_address')->getLabelPart())->attributes() /* pos 25:16 */;
-		echo '>Sapaan</label>
-        <input';
-		echo ($ʟ_elem = $this->global->forms->get('way_of_address')->getControlPart())->attributes() /* pos 26:16 */;
-		echo '>
-    </div>
-
-    <div>
-        <label';
-		echo ($ʟ_elem = $this->global->forms->get('nickname')->getLabelPart())->attributes() /* pos 30:16 */;
-		echo '>Nama Panggilan</label>
-        <input';
-		echo ($ʟ_elem = $this->global->forms->get('nickname')->getControlPart())->attributes() /* pos 31:16 */;
-		echo '>
 ';
-		ob_start(fn() => '');
-		try {
-			echo '        <p>';
-			ob_start();
-			try {
-				echo LR\HtmlHelpers::escapeText($this->global->forms->get('nickname')->getError()) /* pos 32:24 */;
-			} finally {
-				$ʟ_ifc[1] = rtrim(ob_get_flush()) === '';
-			}
-			echo '</p>
+		if (!$isComplete) /* pos 45:5 */ {
+			echo '      <div
+        role="alert"
+        class="alert bg-warning/10 border border-warning/35 text-base-content rounded-box flex flex-col lg:flex-row lg:items-center gap-3 p-4"
+      >
+        <div class="flex items-start gap-3 flex-1 min-w-0">
+          <span
+            class="w-9 h-9 rounded-lg bg-warning/15 text-warning border border-warning/30 flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-[18px] h-[18px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+
+          <div class="flex-1 min-w-0">
+            <p
+              class="font-semibold text-sm text-base-content leading-snug"
+            >
+              Lengkapi profil Anda terlebih dahulu untuk membuka menu
+              lainnya.
+            </p>
+            <p
+              class="text-xs text-base-content/75 mt-0.5 leading-relaxed"
+            >
+              Wajib mengisi <strong>Foto Profil (maks. 200 KB)</strong>,
+              <strong>Nama Panggilan</strong>, dan
+              <strong>Nama Lengkap</strong> agar seluruh menu sesuai hak
+              akses dapat dibuka. Nomor HP bersifat tetap sesuai
+              pendaftaran awal.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 shrink-0 pl-12 lg:pl-0">
+          <span class="badge badge-xs badge-warning font-medium"
+            >Foto ≤ 200 KB</span>
+          <span class="badge badge-xs badge-warning font-medium"
+            >Nama Panggilan</span>
+          <span class="badge badge-xs badge-warning font-medium"
+            >Nama Lengkap</span>
+        </div>
+      </div>
 ';
-
-		} finally {
-			if ($ʟ_ifc[1] ?? null) {
-				ob_end_clean();
-
-			} else {
-				echo ob_get_clean();
-			}
 		}
-		echo '    </div>
+		echo '
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 space-y-5">
+        <div class="ppbm-card p-5 text-center space-y-4">
+          <div class="avatar mx-auto">
+            <div class="w-24 h-24 rounded-full ring-2 ring-primary/25 ring-offset-2 ring-offset-base-100 overflow-hidden bg-base-200">
+              <img id="profile-avatar-preview" src="';
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 108:53 */;
+		echo '/assets/admin/avatar-placeholder.svg" alt="Pratinjau foto profil" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <h2 class="font-bold text-lg text-base-content">Atok Fakhrudin</h2>
+            <p class="text-xs text-base-content/60 tabular-nums">08xx-xxxx-xxxx · ID #ADM-001</p>
+            <div class="flex flex-wrap justify-center gap-1.5 pt-1.5">
+              <span class="badge badge-sm bg-accent/15 text-accent border-accent/30 font-semibold">Super Power Admin</span>
+              <span class="badge badge-sm badge-success badge-outline">Akun Aktif</span>
+            </div>
+          </div>
+          <div class="border-t border-base-300 pt-4 text-left space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-base-content/55">Akses Modul Aktif</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="badge badge-xs badge-outline border-base-300">Laporan Harian</span>
+              <span class="badge badge-xs badge-outline border-base-300">Kebutuhan</span>
+              <span class="badge badge-xs badge-outline border-base-300">Peralatan</span>
+              <span class="badge badge-xs badge-outline border-base-300">Program Kerja</span>
+              <span class="badge badge-xs badge-outline border-base-300">Ruang &amp; Area</span>
+              <span class="badge badge-xs badge-outline border-base-300">Divisi</span>
+              <span class="badge badge-xs border-accent/40 text-accent bg-accent/10">Pengurus &amp; Peran</span>
+            </div>
+          </div>
+        </div>
 
-    <div>
-        <label';
-		echo ($ʟ_elem = $this->global->forms->get('full_name')->getLabelPart())->attributes() /* pos 36:16 */;
-		echo '>Nama Lengkap</label>
-        <input';
-		echo ($ʟ_elem = $this->global->forms->get('full_name')->getControlPart())->attributes() /* pos 37:16 */;
-		echo '>
+        <div class="ppbm-card p-5 space-y-3">
+          <h3 class="font-semibold text-sm">Catatan Sapaan &amp; Peran</h3>
+          <p class="text-xs text-base-content/70 leading-relaxed">
+            Kolom <strong>Sapaan</strong> bersifat opsional dan digunakan untuk menampilkan panggilan yang sopan pada laporan harian, tabel pengurus, dan notifikasi internal pondok.
+          </p>
+          <div class="ppbm-subcard p-3 text-xs space-y-1">
+            <p class="font-medium text-base-content">Otoritas Tingkat 1</p>
+            <p class="text-base-content/65">Super Power Admin dapat menyetujui akun baru dan menunjuk rekan pendamping untuk berbagi otoritas tingkat atas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-5">
 ';
-		ob_start(fn() => '');
-		try {
-			echo '        <p>';
-			ob_start();
-			try {
-				echo LR\HtmlHelpers::escapeText($this->global->forms->get('full_name')->getError()) /* pos 38:24 */;
-			} finally {
-				$ʟ_ifc[2] = rtrim(ob_get_flush()) === '';
-			}
-			echo '</p>
-';
+		$this->global->forms->begin($form = $this->global->uiControl['profileForm'], global: $this->global) /* pos 147:15 */;
+		echo '        <form';
+		echo $this->global->forms->renderFormBegin(['class' => null, 'data-demo-form' => null, 'data-demo-message' => null], false) /* pos 147:15 */;
+		echo ' class="ppbm-card p-5 sm:p-6 space-y-5" data-demo-form data-demo-message="Perubahan profil tervalidasi (hubungkan ke AdminPresenter Nette).">
+          <div class="border-b border-base-300 pb-3">
+            <h2 class="font-semibold text-base">Data Profil Wajib</h2>
+            <p class="text-xs text-base-content/60">Tanda <span class="text-error">*</span> menandakan kolom wajib diisi.</p>
+          </div>
 
-		} finally {
-			if ($ʟ_ifc[2] ?? null) {
-				ob_end_clean();
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend text-xs font-semibold">Foto Profil / Avatar <span class="text-error">*</span></legend>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-lg border border-dashed border-base-300 bg-base-200/40">
+              <div class="flex-1 min-w-0">
+                <input';
+		echo ($ʟ_elem = $this->global->forms->get('avatar')->getControlPart())->addAttributes(['id' => null, 'type' => null, 'accept' => null, 'class' => null, 'data-image-input' => null, 'data-max-bytes' => null, 'data-preview-target' => null, 'data-status-target' => null])->attributes() /* pos 158:19 */;
+		echo '
+                  id="profile-avatar-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="file-input file-input-sm w-full max-w-md border-base-300 bg-base-100"
+                  data-image-input
+                  data-max-bytes="204800"
+                  data-preview-target="#profile-avatar-preview"
+                  data-status-target="#avatar-upload-status"
+                />
+                <p id="avatar-upload-status" class="text-xs text-base-content/65 mt-1.5">
+                  Format JPG, PNG, atau WebP. Batas ukuran maksimal <strong>200 KB</strong> (otomatis disesuaikan oleh server PHP bila didukung).
+                </p>
+              </div>
+            </div>
+          </fieldset>
 
-			} else {
-				echo ob_get_clean();
-			}
-		}
-		echo '    </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend text-xs font-semibold">Sapaan <span class="text-base-content/50 font-normal">(Opsional)</span></legend>
+              <select';
+		echo ($ʟ_elem = $this->global->forms->get('way_of_address')->getControlPart())->addAttributes(['class' => null])->attributes() /* pos 178:23 */;
+		echo ' class="select select-sm w-full border-base-300 bg-base-100">';
+		echo $ʟ_elem->getHtml() /* pos 178:23 */;
+		echo '</select>
+              <p class="label text-[11px] text-base-content/55">Pilihan tersedia: Mas, Cak, Pak, Abah, atau Mr.</p>
+            </fieldset>
 
-    <button';
-		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->attributes() /* pos 41:13 */;
-		echo '>Simpan Profil</button>
-';
-		echo $this->global->forms->renderFormEnd(false) /* pos 11:7 */;
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend text-xs font-semibold">Nama Panggilan <span class="text-error">*</span></legend>
+              <input type="text"';
+		echo ($ʟ_elem = $this->global->forms->get('nickname')->getControlPart())->addAttributes(['type' => null, 'value' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 191:35 */;
+		echo ' value="" placeholder="Misal: Ian" class="input input-sm w-full border-base-300 bg-base-100" required />
+              <p class="label text-[11px] text-base-content/55">Ditampilkan pada tajuk sapaan dan label penulis ringkas.</p>
+            </fieldset>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend text-xs font-semibold">Nama Lengkap <span class="text-error">*</span></legend>
+            <input type="text"';
+		echo ($ʟ_elem = $this->global->forms->get('full_name')->getControlPart())->addAttributes(['type' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 198:32 */;
+		echo ' placeholder="Misal: Ian Kasela" class="input input-sm w-full border-base-300 bg-base-100" required />
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend class="fieldset-legend text-xs font-semibold flex items-center gap-1.5">Nomor Telepon / WhatsApp <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></legend>
+            <input type="tel"';
+		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->addAttributes(['type' => null, 'value' => null, 'class' => null, 'disabled' => null])->attributes() /* pos 203:31 */;
+		echo ' value="08xx-xxxx-xxxx" class="input input-sm w-full border-base-300 bg-base-200 text-base-content/70 cursor-not-allowed tabular-nums" disabled />
+            <p class="label text-[11px] text-base-content/60 whitespace-normal leading-relaxed">
+              Nomor telepon dikunci karena digunakan sebagai identitas login sejak pendaftaran awal. Hubungi Super Admin untuk perubahan nomor.
+            </p>
+          </fieldset>
+
+          <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-base-300">
+            <button type="reset" class="btn btn-sm btn-ghost">Atur Ulang</button>
+            <button';
+		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->addAttributes(['type' => null, 'class' => null])->attributes() /* pos 211:21 */;
+		echo ' type="submit" class="btn btn-sm btn-primary px-5">Simpan Perubahan Profil</button>
+          </div>
+        ';
+		echo $this->global->forms->renderFormEnd(false) /* pos 147:15 */;
 		echo '</form>
 ';
 		$form = $this->global->forms->end() ?? $form;
 		echo '
-<div id="page-content">
-  <div class="mb-6">
-    <h1 class="text-2xl font-bold tracking-tight text-slate-950">Profile & Role Access</h1>
-    <p class="mt-1 text-sm text-slate-600">Manage your identity, Indonesian phone number, and view or assign administrator permissions.</p>
-  </div>
-
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-    <!-- Profile Form -->
-    <section class="rounded-lg border border-slate-200 bg-white p-5 lg:col-span-2">
-      <h2 class="mb-4 text-base font-semibold text-slate-950">Account Information</h2>
-';
-		$this->global->forms->begin($form = $this->global->uiControl['profileForm'], global: $this->global) /* pos 54:13 */;
-		echo '      <form';
-		echo $this->global->forms->renderFormBegin(['id' => null, 'class' => null], false) /* pos 54:13 */;
-		echo ' id="profile-form" class="space-y-4">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <img id="profile-avatar-preview" src="./favicon.svg" alt="Profile photo preview" class="h-16 w-16 rounded-md border border-slate-300 object-cover" />
-          <div class="flex-1">
-            <label for="profile-photo" class="mb-1 block text-xs font-semibold text-slate-700">Profile Photo</label>
-            <input id="profile-photo" type="file" accept="image/*" class="file-input file-input-sm w-full max-w-xs border-slate-300 bg-white" />
-            <p class="mt-1 text-[11px] text-slate-500">PNG, JPG, or SVG up to 2 MB.</p>
+        <form class="ppbm-card p-5 sm:p-6 space-y-4" data-demo-form data-demo-message="Kata sandi tervalidasi (hubungkan ke UserFacade Nette).">
+          <div class="border-b border-base-300 pb-3">
+            <h2 class="font-semibold text-base">Keamanan Kata Sandi</h2>
+            <p class="text-xs text-base-content/60">Gunakan minimal 8 karakter campuran huruf dan angka.</p>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="profile-nickname" class="mb-1 block text-xs font-semibold text-slate-700">Nickname *</label>
-            <input id="profile-nickname" type="text" required class="input w-full border-slate-300 bg-white" placeholder="e.g. Raka" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend text-xs font-semibold">Kata Sandi Saat Ini</legend>
+              <input type="password" name="current_password" placeholder="••••••••" class="input input-sm w-full border-base-300 bg-base-100" required />
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend text-xs font-semibold">Kata Sandi Baru</legend>
+              <input type="password" name="new_password" minlength="8" placeholder="Minimal 8 karakter" class="input input-sm w-full border-base-300 bg-base-100" required />
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend text-xs font-semibold">Konfirmasi Sandi Baru</legend>
+              <input type="password" name="confirm_password" minlength="8" placeholder="Ulangi sandi baru" class="input input-sm w-full border-base-300 bg-base-100" required />
+            </fieldset>
           </div>
-          <div>
-            <label for="profile-fullname" class="mb-1 block text-xs font-semibold text-slate-700">Full Name *</label>
-            <input id="profile-fullname" type="text" required class="input w-full border-slate-300 bg-white" placeholder="e.g. Raka Pratama" />
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="btn btn-sm btn-outline border-base-300">Perbarui Kata Sandi</button>
           </div>
-        </div>
-
-        <div>
-          <label for="profile-phone" class="mb-1 block text-xs font-semibold text-slate-700">Phone Number (ID) *</label>
-          <div class="join w-full max-w-sm">
-            <span class="join-item flex items-center border border-slate-300 bg-slate-100 px-3 text-sm font-semibold text-slate-700">+62</span>
-            <input id="profile-phone" type="tel" required inputmode="numeric" class="input join-item w-full border-slate-300 bg-white" placeholder="81234567890" />
-          </div>
-        </div>
-
-        <div class="flex justify-end pt-2">
-          <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
-        </div>
-      ';
-		echo $this->global->forms->renderFormEnd(false) /* pos 54:13 */;
-		echo '</form>
-';
-		$form = $this->global->forms->end() ?? $form;
-		echo '    </section>
-
-    <!-- Role Summary -->
-    <section class="rounded-lg border border-slate-200 bg-white p-5">
-      <h2 class="text-base font-semibold text-slate-950">Assigned Access</h2>
-      <p id="profile-role-summary" class="mt-1 text-xs font-medium text-slate-600">Standard Admin</p>
-      <div id="my-roles-list" class="mt-4 flex flex-wrap gap-2"></div>
-      <p id="standard-admin-note" class="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-        Contact a Super Power Admin to update your operational permissions or room coordinator assignments.
-      </p>
-    </section>
-  </div>
-
-  <!-- Super Power Admin Roster & Permissions -->
-  <section id="super-admin-panel" class="mt-6 hidden rounded-lg border border-slate-200 bg-white p-5">
-    <div class="mb-4">
-      <h2 class="text-base font-semibold text-slate-950">Administrator Roster & Role Assignment</h2>
-      <p class="mt-1 text-xs text-slate-600">Super Power Admins can assign operational roles, limit their own operational access, and oversee all 8 administrators. Rooms & Divisions remain exclusive to Super Power accounts.</p>
-    </div>
-    <div class="overflow-x-auto">
-      <table class="table table-sm shadowless-table w-full">
-        <thead>
-          <tr class="text-xs">
-            <th>Admin</th>
-            <th>Tier</th>
-            <th class="text-center">Blog</th>
-            <th class="text-center">Necessity</th>
-            <th class="text-center">Equipment</th>
-            <th class="text-center">Work Prog.</th>
-            <th class="text-center">Rooms & Div.</th>
-          </tr>
-        </thead>
-        <tbody id="admin-roster-body"></tbody>
-      </table>
+        </form>
+      </div>
     </div>
   </section>
-</div>
+
+</main>
 ';
 	}
 }

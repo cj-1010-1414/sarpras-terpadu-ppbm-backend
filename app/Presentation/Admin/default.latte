@@ -1,97 +1,241 @@
 {block content}
 
-<div id="page-content">
-  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overview</p>
-      <h1 id="dashboard-greeting" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">Welcome back</h1>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      <a href="./blog/form.html" data-quick-perm="blog" class="btn btn-primary btn-sm">New Blog Post</a>
-      <a href="./necessity/form.html" data-quick-perm="necessity" class="btn btn-outline btn-sm border-slate-300">New Necessity</a>
-      <a href="./equipment/form.html" data-quick-perm="equipment" class="btn btn-outline btn-sm border-slate-300">Log Equipment</a>
-    </div>
-  </div>
+<main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
 
-  <!-- KPI Cards -->
-  <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    <div class="rounded-lg border border-slate-200 bg-white p-4">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Blog Reports</p>
-      <p id="kpi-blog-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
-      <p id="kpi-blog-meta" class="mt-1 text-xs text-slate-600">-</p>
-    </div>
-    <div class="rounded-lg border border-slate-200 bg-white p-4">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Necessity Reports</p>
-      <p id="kpi-nec-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
-      <p id="kpi-nec-meta" class="mt-1 text-xs text-slate-600">-</p>
-    </div>
-    <div class="rounded-lg border border-slate-200 bg-white p-4">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Equipment Health</p>
-      <p id="kpi-eq-health" class="mt-2 text-3xl font-bold text-slate-950">0%</p>
-      <p id="kpi-eq-meta" class="mt-1 text-xs text-slate-600">-</p>
-    </div>
-    <div class="rounded-lg border border-slate-200 bg-white p-4">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Work Programs</p>
-      <p id="kpi-wp-count" class="mt-2 text-3xl font-bold text-slate-950">0</p>
-      <p id="kpi-wp-meta" class="mt-1 text-xs text-slate-600">-</p>
-    </div>
-  </div>
-
-  <!-- Equipment Health Bars -->
-  <section class="mb-6 rounded-lg border border-slate-200 bg-white p-5">
-    <div class="mb-4 flex items-center justify-between">
-      <h2 class="text-sm font-semibold text-slate-950">Equipment & Tools Health Breakdown</h2>
-      <a href="./equipment/index.html" data-quick-perm="equipment" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">View inventory</a>
-    </div>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <div>
-        <div class="mb-1 flex justify-between text-xs">
-          <span class="font-medium text-slate-700">Equipment</span>
-          <span id="eq-bar-text" class="text-slate-600">-</span>
+  <section class="space-y-6">
+    <div class="ppbm-card ppbm-grid-bg p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge badge-sm bg-primary/15 text-primary border-primary/25 font-semibold">Super Power Admin</span>
+          <span class="badge badge-sm bg-accent/15 text-accent border-accent/30 font-medium">“Elek siji, elek kabeh”</span>
         </div>
-        <progress id="eq-bar-fill" class="progress w-full" value="0" max="100"></progress>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-base-content">Selamat datang, Atok Fakhrudin</h1>
+        <p class="text-sm text-base-content/70 max-w-2xl">
+          Ringkasan operasional sarana dan prasarana Pondok Pesantren Baitul Mukhlasin Malang. Kelola laporan harian, kebutuhan mendesak, inventaris, dan program kerja dalam satu ruang kendali.
+        </p>
       </div>
-      <div>
-        <div class="mb-1 flex justify-between text-xs">
-          <span class="font-medium text-slate-700">Tools</span>
-          <span id="tools-bar-text" class="text-slate-600">-</span>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a href="/blog/form.html" class="btn btn-sm btn-primary gap-1.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Tulis Laporan Harian</a>
+        <a href="/necessity/form.html" class="btn btn-sm btn-outline border-base-300 bg-base-100 gap-1.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Lapor Kebutuhan</a>
+      </div>
+    </div>
+
+    <!-- 4 Kartu Statistik Utama (Nette/Latte: ganti angka dengan agregasi query DB) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="ppbm-card p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">Laporan Harian</span>
+          <span class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
         </div>
-        <progress id="tools-bar-fill" class="progress w-full" value="0" max="100"></progress>
+        <div>
+          <p class="text-3xl font-bold tabular-nums text-base-content">18</p>
+          <p class="text-xs text-base-content/60 mt-1">Bulan ini · <span class="text-success font-medium">+4</span> dibanding pekan lalu</p>
+        </div>
+      </div>
+
+      <div class="ppbm-card p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">Kebutuhan Urgen</span>
+          <span class="w-8 h-8 rounded-lg bg-error/10 text-error flex items-center justify-center"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M12 11v4"/><path d="M10 13h4"/></svg></span>
+        </div>
+        <div>
+          <p class="text-3xl font-bold tabular-nums text-error">3</p>
+          <p class="text-xs text-base-content/60 mt-1">Menunggu tindak lanjut dari <span class="font-medium text-base-content">9 total</span></p>
+        </div>
+      </div>
+
+      <div class="ppbm-card p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">Peralatan Aktif</span>
+          <span class="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        </div>
+        <div>
+          <p class="text-3xl font-bold tabular-nums text-base-content">142</p>
+          <p class="text-xs text-base-content/60 mt-1">Tersebar di <span class="font-medium text-base-content">8 ruang &amp; area</span></p>
+        </div>
+      </div>
+
+      <div class="ppbm-card p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-base-content/60">Program Kerja</span>
+          <span class="w-8 h-8 rounded-lg bg-accent/15 text-accent flex items-center justify-center"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+        </div>
+        <div>
+          <p class="text-3xl font-bold tabular-nums text-base-content">6</p>
+          <p class="text-xs text-base-content/60 mt-1"><span class="text-primary font-medium">4 berjalan</span> · 2 direncanakan</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="ppbm-card lg:col-span-7 flex flex-col overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-base-300 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-semibold text-base">Laporan Kebutuhan Prioritas</h2>
+            <p class="text-xs text-base-content/60">Pantauan urgensi dan status penanganan terkini</p>
+          </div>
+          <a href="/necessity/index.html" class="btn btn-xs btn-ghost text-primary">Lihat semua →</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="table table-sm">
+            <thead>
+              <tr class="text-[11px] uppercase tracking-wider text-base-content/60 bg-base-200/60">
+                <th>Kebutuhan</th>
+                <th>Ruang / Area</th>
+                <th>Urgensi</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Nette/Latte: foreach $recentNecessities as $item -->
+              <tr class="hover:bg-base-200/40">
+                <td>
+                  <p class="font-medium text-sm">Penggantian MCB Panel Timur</p>
+                  <p class="text-[11px] text-base-content/55 tabular-nums">KEB-2026-041 · 24 Des 2026</p>
+                </td>
+                <td class="text-xs">Gedung Asrama Putra</td>
+                <td><span class="badge badge-sm badge-error font-medium">Urgen</span></td>
+                <td><span class="badge badge-sm badge-outline border-warning text-warning font-medium">Menunggu</span></td>
+              </tr>
+              <tr class="hover:bg-base-200/40">
+                <td>
+                  <p class="font-medium text-sm">Kran Air Wudhu Kuningan (6 unit)</p>
+                  <p class="text-[11px] text-base-content/55 tabular-nums">KEB-2026-040 · 22 Des 2026</p>
+                </td>
+                <td class="text-xs">Masjid Utama</td>
+                <td><span class="badge badge-sm badge-warning font-medium">Perlu</span></td>
+                <td><span class="badge badge-sm badge-outline border-warning text-warning font-medium">Menunggu</span></td>
+              </tr>
+              <tr class="hover:bg-base-200/40">
+                <td>
+                  <p class="font-medium text-sm">Cat Eksterior Tahan Cuaca (2 pail)</p>
+                  <p class="text-[11px] text-base-content/55 tabular-nums">KEB-2026-039 · 19 Des 2026</p>
+                </td>
+                <td class="text-xs">Aula Serbaguna</td>
+                <td><span class="badge badge-sm badge-info font-medium whitespace-nowrap">Jangka menengah</span></td>
+                <td><span class="badge badge-sm badge-outline border-warning text-warning font-medium">Menunggu</span></td>
+              </tr>
+              <tr class="hover:bg-base-200/40">
+                <td>
+                  <p class="font-medium text-sm">Lampu LED Sorot Halaman (4 unit)</p>
+                  <p class="text-[11px] text-base-content/55 tabular-nums">KEB-2026-037 · 15 Des 2026</p>
+                </td>
+                <td class="text-xs">Area Parkir &amp; Gerbang</td>
+                <td><span class="badge badge-sm badge-error font-medium">Urgen</span></td>
+                <td><span class="badge badge-sm badge-success font-medium">Selesai</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ppbm-card lg:col-span-5 flex flex-col">
+        <div class="p-4 sm:p-5 border-b border-base-300 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-semibold text-base">Laporan Harian Terbaru</h2>
+            <p class="text-xs text-base-content/60">Catatan kerja lapangan pengurus</p>
+          </div>
+          <a href="/blog/index.html" class="btn btn-xs btn-ghost text-primary">Lihat semua →</a>
+        </div>
+        <ul class="divide-y divide-base-300 flex-1">
+          <!-- Nette/Latte: foreach $recentLogs as $log -->
+          <li class="p-4 hover:bg-base-200/35 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <a href="/blog/index.html" class="text-sm font-semibold hover:text-primary leading-snug">Pengecekan Jalur Pipa Tandon Utara</a>
+              <span class="badge badge-xs badge-primary badge-outline shrink-0">Air &amp; Sanitasi</span>
+            </div>
+            <p class="text-xs text-base-content/65 mt-1">Ditemukan rembesan ringan pada sambungan knee PVC 2 inci dekat menara tandon; penambalan sementara selesai dilakukan.</p>
+            <p class="text-[11px] text-base-content/50 mt-2 tabular-nums">Oleh <strong class="text-base-content/75">Atok Fakhrudin (Anda)</strong> · 25 Des 2026</p>
+          </li>
+          <li class="p-4 hover:bg-base-200/35 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <a href="/blog/index.html" class="text-sm font-semibold hover:text-primary leading-snug">Perawatan Rutin Lampu Teras Masjid</a>
+              <span class="badge badge-xs badge-secondary badge-outline shrink-0">Kelistrikan</span>
+            </div>
+            <p class="text-xs text-base-content/65 mt-1">Tiga bohlam fitting selasar barat diganti dan timer otomatis disetel ulang ke pukul 17.30–05.00 WIB.</p>
+            <p class="text-[11px] text-base-content/50 mt-2 tabular-nums">Oleh <strong class="text-base-content/75">Mas Ahmad Fauzi</strong> · 24 Des 2026</p>
+          </li>
+          <li class="p-4 hover:bg-base-200/35 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <a href="/blog/index.html" class="text-sm font-semibold hover:text-primary leading-snug">Penataan Ulang Rak Perkakas Gudang</a>
+              <span class="badge badge-xs badge-accent badge-outline shrink-0">Inventaris</span>
+            </div>
+            <p class="text-xs text-base-content/65 mt-1">Seluruh kunci ring, bor listrik, dan tangga aluminium diberi label kode ruang baru untuk memudahkan pelacakan.</p>
+            <p class="text-[11px] text-base-content/50 mt-2 tabular-nums">Oleh <strong class="text-base-content/75">Cak Budi Santoso</strong> · 22 Des 2026</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="ppbm-card lg:col-span-7 p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-semibold text-base">Progres Program Kerja Berjalan</h2>
+            <p class="text-xs text-base-content/60">Pemantauan kegiatan berdasarkan bidang &amp; skala</p>
+          </div>
+          <a href="/work-programs/index.html" class="btn btn-xs btn-ghost text-primary">Kelola →</a>
+        </div>
+        <div class="space-y-3.5">
+          <div class="ppbm-subcard p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm font-semibold">Rehabilitasi Atap Selasar Timur</p>
+              <div class="flex items-center gap-1.5">
+                <span class="badge badge-xs badge-outline border-base-300">Pemeliharaan</span>
+                <span class="badge badge-xs bg-primary/15 text-primary border-primary/25">Besar</span>
+              </div>
+            </div>
+            <progress class="progress progress-primary w-full" value="65" max="100"></progress>
+            <div class="flex justify-between text-[11px] text-base-content/60 tabular-nums">
+              <span>Bidang: Pembangunan &amp; Renovasi · Berjalan</span>
+              <span class="font-semibold text-base-content">65%</span>
+            </div>
+          </div>
+          <div class="ppbm-subcard p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm font-semibold">Audit Jalur Kelistrikan Asrama</p>
+              <div class="flex items-center gap-1.5">
+                <span class="badge badge-xs badge-outline border-base-300">Rutin</span>
+                <span class="badge badge-xs bg-secondary/15 text-secondary border-secondary/25">Sedang</span>
+              </div>
+            </div>
+            <progress class="progress progress-secondary w-full" value="40" max="100"></progress>
+            <div class="flex justify-between text-[11px] text-base-content/60 tabular-nums">
+              <span>Bidang: Kelistrikan &amp; Penerangan · Berjalan</span>
+              <span class="font-semibold text-base-content">40%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ppbm-card lg:col-span-5 p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-semibold text-base">Hak Akses Aktif (7 Modul)</h2>
+              <p class="text-xs text-base-content/60">Tingkat: Super Power Admin</p>
+            </div>
+            <a href="/admins/index.html" class="btn btn-xs btn-ghost text-primary">Atur →</a>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-medium">Laporan Harian</span>
+            <span class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-medium">Laporan Kebutuhan</span>
+            <span class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-medium">Peralatan &amp; Perkakas</span>
+            <span class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-medium">Program Kerja</span>
+            <span class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-medium">Ruang &amp; Area</span>
+            <span class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-medium">Divisi</span>
+            <span class="badge badge-sm bg-accent/15 text-accent border-accent/30 font-semibold">Manajemen Pengurus</span>
+          </div>
+        </div>
+        <div class="ppbm-subcard p-3.5 text-xs text-base-content/75 flex items-start gap-2.5">
+          <span class="text-primary mt-0.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+          <div>
+            <p class="font-semibold text-base-content">2 Pengurus Menunggu Persetujuan</p>
+            <p class="mt-0.5">Tinjau pendaftaran nomor HP baru dan tetapkan hak akses modul di halaman <a href="/admins/index.html" class="link link-primary font-medium">Daftar Pengurus &amp; Peran</a>.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-    <!-- Recent Necessity Reports -->
-    <section class="rounded-lg border border-slate-200 bg-white p-5">
-      <div class="mb-3 flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-slate-950">Recent Necessity Reports</h2>
-        <a href="./necessity/index.html" data-quick-perm="necessity" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">See all</a>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="table table-sm w-full">
-          <thead>
-            <tr class="text-xs text-slate-600">
-              <th>Date</th>
-              <th>Division</th>
-              <th>Nature</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="dashboard-nec-body"></tbody>
-        </table>
-      </div>
-      <p id="dashboard-nec-empty" class="hidden py-6 text-center text-xs text-slate-500">No necessity reports logged yet.</p>
-    </section>
-
-    <!-- Recent Blog Reports -->
-    <section class="rounded-lg border border-slate-200 bg-white p-5">
-      <div class="mb-3 flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-slate-950">Latest Daily Blog Reports</h2>
-        <a href="./blog/index.html" data-quick-perm="blog" class="text-xs font-medium text-slate-700 underline hover:text-slate-950">See all</a>
-      </div>
-      <div id="dashboard-blog-list" class="space-y-3"></div>
-      <p id="dashboard-blog-empty" class="hidden py-6 text-center text-xs text-slate-500">No blog posts logged yet.</p>
-    </section>
-  </div>
-</div>
+</main>

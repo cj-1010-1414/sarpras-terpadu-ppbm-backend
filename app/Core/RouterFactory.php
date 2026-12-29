@@ -25,6 +25,8 @@ final class RouterFactory
         $router->addRoute('admin', 'Admin:default');
         $router->addRoute('admin/kelola-akun', 'UserManagement:default');
         $router->addRoute('admin/profil', 'Admin:profile');
+        $router->addRoute('admin/notifikasi', 'Admin:notification');
+        $router->addRoute('admin/laporan-kerja-bakti', 'Admin:communityServiceReport');
 
         $router->addRoute('<presenter>/<action>[/<id>]', 'Home:default');
 

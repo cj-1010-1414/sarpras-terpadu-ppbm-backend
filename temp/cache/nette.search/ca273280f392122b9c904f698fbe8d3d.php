@@ -40,7 +40,7 @@ return array (
     'App\\Presentation\\Admin\\AdminPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Admin/AdminPresenter.php',
-      1 => 1798216118,
+      1 => 1798217146,
     ),
     'App\\Presentation\\SecuredPresenter' => 
     array (
@@ -70,7 +70,7 @@ return array (
     'App\\Model\\AvatarStorage' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Model/AvatarStorage.php',
-      1 => 1798215526,
+      1 => 1798217129,
     ),
   ),
   1 => 

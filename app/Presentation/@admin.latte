@@ -1,255 +1,213 @@
 <!doctype html>
-<html lang="en" data-theme="slate-admin">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard — Admin Portal</title>
-    <link rel="icon" type="image/svg+xml" href="{$basePath}/favicon.png" />
+<html lang="id" data-theme="ppbm-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasbor — Portal Admin Sarpras PP. Baitul Mukhlasin Malang</title>
+  <meta name="description" content="Portal Administrasi Divisi Sarana dan Prasarana Pondok Pesantren Baitul Mukhlasin Malang." />
+  <link rel="icon" type="image/png" href="{$basePath}/favicon.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ppbm-theme');
+        var theme = (saved === 'ppbm-dark' || saved === 'ppbm-light')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'ppbm-dark' : 'ppbm-light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'ppbm-light');
+      }
+    })();
+  </script>
 
-    {asset 'css/shell-Co9u4cRO.css'}
+  {asset 'admin/main-CcolA7c8.css'}
 
-    {asset 'js/shell-DpnaHpdW.js'}
-    {asset 'js/main-DFq75jpL.js'}
-    {asset? 'main.js'}
-  </head>
-  <body class="bg-slate-50 text-slate-950 antialiased">
-    <div class="drawer lg:drawer-open">
-      <input id="portal-drawer" type="checkbox" class="drawer-toggle" />
+  {asset? 'main.js'}
+</head>
+<body class="min-h-screen antialiased bg-base-200 text-base-content">
+  <!-- Notifikasi Toast Melayang Atas-Tengah (Tanpa Injeksi HTML) -->
+  <div id="ppbm-toast" class="toast toast-top toast-center z-50 hidden max-w-md w-full px-4" role="status" aria-live="polite">
+    <div id="ppbm-toast-alert" class="alert border border-base-300 bg-base-100 text-base-content text-sm shadow-sm flex items-center gap-2 py-2.5 px-4">
+      <span id="ppbm-toast-text" class="flex-1"></span>
+      <button type="button" class="btn btn-xs btn-ghost btn-square" data-toast-close aria-label="Tutup notifikasi">✕</button>
+    </div>
+  </div>
 
-      <!-- Main Column -->
-      <div class="drawer-content flex min-h-screen flex-col">
-        <!-- Top Navbar (Hardcoded in every HTML file) -->
-        <header class="navbar sticky top-0 z-20 min-h-14 border-b border-slate-200 bg-white px-4 lg:px-6">
-          <div class="flex flex-1 items-center gap-3">
-            <label for="portal-drawer" aria-label="Open navigation menu" class="btn btn-square btn-ghost btn-sm lg:hidden">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            </label>
-            <span class="text-sm font-semibold text-slate-950 tracking-tight">Dashboard</span>
+  <!-- Layout Utama Drawer Responsif (Markup Berdiri Sendiri di Setiap Halaman) -->
+  <div class="drawer lg:drawer-open min-h-screen">
+    <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+
+    <!-- Konten Utama -->
+    <div class="drawer-content flex flex-col min-h-screen min-w-0">
+      <!-- Top Navbar -->
+      <header class="navbar bg-base-100/95 backdrop-blur border-b border-base-300 sticky top-0 z-30 px-3 sm:px-5 lg:px-7 min-h-[60px]">
+        <div class="flex-1 flex items-center gap-2 min-w-0">
+          <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Buka menu navigasi">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          </label>
+          <div class="breadcrumbs text-xs sm:text-sm py-0 overflow-hidden">
+            <ul>
+              <li class="hidden sm:inline-flex text-base-content/60">Utama</li>
+              <li class="text-base-content font-medium">Dasbor</li>
+            </ul>
           </div>
-          <div class="flex items-center gap-2">
-            <a href="./notifications.html" class="btn btn-ghost btn-sm gap-1.5" aria-label="Notifications">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-              </svg>
-              <span data-unread-badge class="badge badge-xs badge-neutral hidden">0</span>
-            </a>
-            <a href="./profile.html" class="flex items-center gap-2 rounded-md border border-slate-200 px-2.5 py-1 hover:bg-slate-100">
-              <img id="navbar-user-avatar" src="./favicon.svg" alt="Current admin" class="h-6 w-6 rounded object-cover" />
-              <span id="navbar-user-name" class="hidden text-xs font-semibold text-slate-900 sm:inline">Admin</span>
-            </a>
-          </div>
-        </header>
+        </div>
+        <div class="flex-none flex items-center gap-1.5 sm:gap-2">
+          <!-- Tombol Ganti Tema Terang / Gelap -->
+          <button type="button" data-theme-toggle class="btn btn-ghost btn-sm btn-square border border-transparent hover:border-base-300" aria-label="Ubah tema warna" title="Beralih mode tema">
+            <svg class="w-[18px] h-[18px] ppbm-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="w-[18px] h-[18px] ppbm-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
 
-        <!-- Page Body -->
-        <main class="mx-auto w-full max-w-6xl flex-1 p-4 lg:p-8">
-          <!-- Hardcoded Role Guard Fallback Panel -->
-          <section id="access-denied-panel" class="hidden rounded-lg border border-slate-300 bg-white p-8 text-center">
-            <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-950">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <h1 class="text-lg font-semibold text-slate-950">Access Restricted</h1>
-            <p id="access-denied-message" class="mx-auto mt-2 max-w-md text-sm text-slate-600">
-              You do not have permission to view this page.
-            </p>
-            <div class="mt-6 flex justify-center gap-2">
-              <a href="./index.html" class="btn btn-primary btn-sm">Back to Dashboard</a>
-              <a href="./profile.html" class="btn btn-outline btn-sm border-slate-300">Check My Roles</a>
-            </div>
-          </section>
+          <!-- Tautan Notifikasi -->
+          <a n:href="Admin:notification" class="btn btn-ghost btn-sm btn-square relative border border-transparent hover:border-base-300" aria-label="Lihat notifikasi">
+            <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span data-unread-count data-hide-zero class="badge badge-error badge-xs text-[10px] font-semibold absolute -top-0.5 -right-0.5 px-1 min-w-[16px] h-[16px] tabular-nums">4</span>
+          </a>
 
-          <!-- Page Content -->
-          {include content}
-        </main>
-      </div>
-
-      <!-- Hardcoded Responsive Drawer Sidebar -->
-      <div class="drawer-side z-30">
-        <label for="portal-drawer" aria-label="Close navigation menu" class="drawer-overlay"></label>
-        <aside class="flex min-h-full w-64 flex-col border-r border-slate-200 bg-white">
-          <!-- Brand Header -->
-          <div class="flex h-14 items-center gap-2.5 border-b border-slate-200 px-4">
-            <img src="{$basePath}/favicon.png" alt="Admin Portal logo" class="h-7 w-7 rounded" />
-            <div class="min-w-0">
-              <p class="truncate text-sm font-bold tracking-tight text-slate-950">Portal Administrasi</p>
-              <p class="truncate text-[11px] text-slate-500">Sarpras PP. Baitul Mukhlasin</p>
-            </div>
-          </div>
-
-          <!-- Active Admin Summary -->
-          <div class="border-b border-slate-200 px-4 py-3">
-            <div class="flex items-center gap-2.5">
-              <img id="sidebar-user-avatar" src="./favicon.svg" alt="Admin avatar" class="h-9 w-9 shrink-0 rounded-md object-cover border border-slate-200" />
-              <div class="min-w-0">
-                <p id="sidebar-user-name" class="truncate text-sm font-semibold text-slate-950">Loading...</p>
-                <p id="sidebar-user-role" class="truncate text-xs text-slate-500">Admin</p>
+          <!-- Dropdown Akun Pengurus -->
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-2 px-1.5 sm:px-2 border border-transparent hover:border-base-300">
+              <div class="avatar">
+                <div class="w-7 h-7 rounded-full ring-1 ring-base-300 overflow-hidden">
+                  <img src="{$basePath}/assets/admin/avatar-placeholder.svg" alt="Foto profil pengurus" />
+                </div>
+              </div>
+              <div class="hidden md:flex flex-col items-start leading-tight text-left">
+                <span class="text-xs font-semibold text-base-content truncate max-w-[120px]">Atok Fakhrudin</span>
+                <span class="text-[10px] text-primary font-medium">Super Power Admin</span>
               </div>
             </div>
+            <ul tabindex="0" class="dropdown-content menu bg-base-100 border border-base-300 rounded-box z-40 mt-2 w-56 p-1.5 shadow-sm text-sm">
+              <li class="px-2.5 py-2 border-b border-base-300 mb-1 pointer-events-none">
+                <p class="font-semibold text-xs text-base-content">Atok Fakhrudin</p>
+                <p class="text-[11px] text-base-content/60">Super Power Admin · Pusat</p>
+              </li>
+              <li><a n:href="Admin:profile"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> Profil Saya</a></li>
+              <li><a href="/admins/index.html"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Pengurus &amp; Peran</a></li>
+              <li class="border-t border-base-300 mt-1 pt-1">
+                <button type="button" data-modal-open="modal-logout" class="text-error hover:bg-error/10"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Keluar</button>
+              </li>
+            </ul>
           </div>
+        </div>
+      </header>
 
-          <!-- Navigation Menu -->
-          <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Sidebar Navigation">
-            <p class="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">General</p>
-            <ul class="menu w-full gap-0.5 p-0">
-              <li>
-                <a href="./index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950 menu-active">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
-                  </svg>
-                  <span class="flex-1">Dashboard</span>
-                </a>
-              </li>
-              <li>
-                <a href="./notifications.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                  </svg>
-                  <span class="flex-1">Notifications</span> <span data-unread-badge class="badge badge-xs badge-neutral hidden ml-auto">0</span>
-                </a>
-              </li>
-              <li>
-                <a href="./profile.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-                  </svg>
-                  <span class="flex-1">Profile</span>
-                </a>
-              </li>
-            </ul>
+      <!-- Area Kerja Halaman -->
+      {include content}
 
-            <p class="mb-1.5 mt-5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Operations</p>
-            <ul class="menu w-full gap-0.5 p-0">
-              <li data-nav-perm="blog">
-                <a href="./blog/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-                  </svg>
-                  <span class="flex-1">Blog Reports</span>
-                </a>
-              </li>
-              <li data-nav-perm="necessity">
-                <a href="./necessity/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                  </svg>
-                  <span class="flex-1">Necessity Reports</span>
-                </a>
-              </li>
-              <li data-nav-perm="equipment">
-                <a href="./equipment/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                  </svg>
-                  <span class="flex-1">Equipment & Tools</span>
-                </a>
-              </li>
-              <li data-nav-perm="workProgram">
-                <a href="./work-programs/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                  </svg>
-                  <span class="flex-1">Work Programs</span>
-                </a>
-              </li>
-            </ul>
-
-            <p id="sidebar-super-title" class="mb-1.5 mt-5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration</p>
-            <ul class="menu w-full gap-0.5 p-0">
-              <li data-nav-perm="rooms">
-                <a href="./rooms/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
-                  </svg>
-                  <span class="flex-1">Rooms & Areas</span>
-                </a>
-              </li>
-              <li data-nav-perm="divisions">
-                <a href="./divisions/index.html" class="sidebar-link flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950">
-                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4m0 0-6 4m6-4 6 4"/>
-                  </svg>
-                  <span class="flex-1">Divisions</span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          <!-- Demo Session Switcher -->
-          <div class="border-t border-slate-200 bg-slate-50 p-3">
-            <label for="demo-session-switcher" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
-              Demo Session Switcher
-            </label>
-            <select id="demo-session-switcher" class="select select-sm w-full border-slate-300 bg-white text-xs text-slate-950">
-              <option value="adm-1">Raka — Super Power</option>
-              <option value="adm-2">Dimas — Super Power</option>
-              <option value="adm-3">Siti — Admin</option>
-              <option value="adm-4">Budi — Admin</option>
-              <option value="adm-5">Ayu — Admin</option>
-              <option value="adm-6">Hendra — Admin</option>
-              <option value="adm-7">Nadia — Admin</option>
-              <option value="adm-8">Fajar — Admin</option>
-            </select>
-            <button id="reset-demo-btn" type="button" class="btn btn-outline btn-xs mt-2 w-full border-slate-300 text-slate-700 hover:border-slate-950 hover:bg-slate-950 hover:text-slate-50">
-              Reset Demo Data
-            </button>
+      <!-- Footer Instansi -->
+      <footer class="mt-auto border-t border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8 py-5 text-xs text-base-content/70">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="space-y-1">
+            <p class="font-semibold text-base-content">Divisi Sarana &amp; Prasarana — PP. Baitul Mukhlasin Malang</p>
+            <p class="leading-relaxed">Jl. Wringin Songo No. 40, Dusun Cokro, Desa Sukoanyar, Kecamatan Pakis, Kabupaten Malang, Jawa Timur 65154</p>
           </div>
-        </aside>
-      </div>
+          <div class="flex flex-col md:items-end gap-1 shrink-0">
+            <span class="badge badge-outline border-accent/60 text-accent font-medium text-[11px]">“Elek siji, elek kabeh”</span>
+            <p class="text-[11px] text-base-content/55">© 2026 Portal Internal Pengurus Sarpras · Tema: <span data-theme-label>Terang</span></p>
+          </div>
+        </div>
+      </footer>
     </div>
 
-    <!-- Hardcoded Reset Demo Confirmation Modal -->
-    <dialog id="reset-demo-dialog" class="modal">
-      <div class="modal-box max-w-sm border border-slate-300 bg-white">
-        <h3 class="text-base font-semibold text-slate-950">Reset Demo Data?</h3>
-        <p class="mt-2 text-sm text-slate-600">
-          This restores all 8 seeded accounts, 7 divisions, rooms, equipment, blog posts, necessity reports, work programs, and notifications.
-        </p>
-        <div class="modal-action">
-          <form method="dialog">
-            <button class="btn btn-outline btn-sm border-slate-300">Cancel</button>
-          </form>
-          <button id="reset-demo-confirm" type="button" class="btn btn-primary btn-sm">Reset Data</button>
+    <!-- Sidebar Navigasi Kiri (Markup Penuh Berdiri Sendiri) -->
+    <div class="drawer-side z-40">
+      <label for="admin-drawer" aria-label="Tutup navigasi" class="drawer-overlay"></label>
+      <aside class="w-64 min-h-full bg-base-100 border-r border-base-300 flex flex-col justify-between">
+        <div class="flex flex-col flex-1 min-h-0">
+          <!-- Identitas Brand -->
+          <div class="px-4 py-4 border-b border-base-300 flex items-center gap-3 min-h-[60px]">
+            <div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center border border-primary/20 shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M16 48V29.5C16 21.5 23.2 15 32 15C40.8 15 48 21.5 48 29.5V48" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 48V33C24 28.6 27.6 25 32 25C36.4 25 40 28.6 40 33V48" stroke="#b98a2f" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M12 48H52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="32" cy="11" r="3" fill="#b98a2f"/>
+              </svg>
+            </div>
+            <div class="min-w-0 leading-tight">
+              <p class="font-bold text-sm tracking-tight text-base-content truncate">SARPRAS PPBM</p>
+              <p class="text-[11px] text-base-content/60 truncate">Admin Portal · Malang</p>
+            </div>
+          </div>
+
+          <!-- Daftar Menu Navigasi (4 Kategori) -->
+          <nav class="flex-1 overflow-y-auto ppbm-scroll px-3 py-4 space-y-5" aria-label="Menu utama">
+            <div>
+              <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50">Utama</p>
+              <ul class="space-y-1">
+          <li><a n:href="Admin:" class="ppbm-sidebar-link ppbm-sidebar-link-active" aria-current="page"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="flex-1 truncate">Dasbor</span></a></li>
+          <li><a n:href="Admin:notification" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="flex-1 truncate">Notifikasi</span><span data-unread-count data-hide-zero class="badge badge-xs badge-error tabular-nums font-semibold">4</span></a></li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50">Operasional</p>
+              <ul class="space-y-1">
+          <li><a n:href="Admin:communityServiceReport" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><span class="flex-1 truncate">Laporan Kerja Bakti</span></a></li>
+          <li><a href="/necessity/index.html" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M12 11v4"/><path d="M10 13h4"/></svg><span class="flex-1 truncate">Laporan Kebutuhan</span></a></li>
+          <li><a href="/equipment/index.html" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span class="flex-1 truncate">Peralatan &amp; Perkakas</span></a></li>
+          <li><a href="/work-programs/index.html" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span class="flex-1 truncate">Program Kerja</span></a></li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50">Master &amp; Organisasi</p>
+              <ul class="space-y-1">
+          <li><a href="/rooms/index.html" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span class="flex-1 truncate">Ruang &amp; Area</span></a></li>
+          <li><a href="/divisions/index.html" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4"/><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg><span class="flex-1 truncate">Divisi</span></a></li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-base-content/50">Akun &amp; Otoritas</p>
+              <ul class="space-y-1">
+          <li><a n:href="Admin:profile" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="flex-1 truncate">Profil Saya</span></a></li>
+          <li><a href="/admins/index.html" class="ppbm-sidebar-link"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="flex-1 truncate">Daftar Pengurus &amp; Peran</span><span class="badge badge-xs bg-accent/15 text-accent border-accent/30 font-semibold">SPA</span></a></li>
+              </ul>
+            </div>
+          </nav>
         </div>
-      </div>
-      <form method="dialog" class="modal-backdrop"><button>close</button></form>
-    </dialog>
 
-
-
-    <!-- Hardcoded Toast Container & Template -->
-    <div id="toast-container" class="toast toast-bottom toast-end z-50"></div>
-    <template id="toast-template">
-      <div data-toast-alert role="alert" class="alert border border-slate-300 py-2.5 text-sm">
-        <span data-toast-text>Notification</span>
-      </div>
-    </template>
-
-    <template id="dashboard-nec-row-template">
-      <tr>
-        <td data-field="date" class="whitespace-nowrap text-xs text-slate-600"></td>
-        <td data-field="division" class="text-xs font-medium text-slate-950"></td>
-        <td><span data-field="nature" class="badge badge-xs"></span></td>
-        <td><span data-field="status" class="badge badge-xs"></span></td>
-      </tr>
-    </template>
-
-    <template id="dashboard-blog-item-template">
-      <article class="rounded-md border border-slate-200 bg-slate-50 p-3">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span data-field="date" class="font-semibold text-slate-950"></span>
-          <span data-field="author" class="text-slate-500"></span>
+        <!-- Ringkasan Akun & Tombol Keluar -->
+        <div class="p-3 border-t border-base-300 space-y-2.5 bg-base-100">
+          <a n:href="Admin:profile" class="flex items-center gap-2.5 p-2 rounded-lg bg-base-200/70 hover:bg-base-200 border border-base-300 transition-colors">
+            <div class="avatar shrink-0">
+              <div class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden">
+                <img src="{$basePath}/assets/admin/avatar-placeholder.svg" alt="Avatar pengguna" />
+              </div>
+            </div>
+            <div class="min-w-0 leading-tight">
+              <p class="text-xs font-semibold text-base-content truncate">Atok Fakhrudin</p>
+              <p class="text-[10px] text-primary font-medium truncate">Super Power Admin</p>
+            </div>
+          </a>
+          <button type="button" data-modal-open="modal-logout" class="btn btn-sm btn-outline border-base-300 hover:btn-error w-full justify-center gap-2 text-xs">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Keluar dari Portal
+          </button>
         </div>
-        <p data-field="excerpt" class="mt-1 line-clamp-2 text-xs text-slate-700"></p>
-        <p data-field="meta" class="mt-1.5 text-[11px] text-slate-500"></p>
-      </article>
-    </template>
+      </aside>
+    </div>
+  </div>
 
-  </body>
+  <!-- Modal Konfirmasi Keluar -->
+  <dialog id="modal-logout" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box ppbm-card max-w-sm shadow-lg">
+      <h3 class="font-semibold text-base">Akhiri Sesi Portal?</h3>
+      <p class="text-sm text-base-content/70 mt-1.5 leading-relaxed">
+        Anda akan keluar dari sesi admin Sarpras PP. Baitul Mukhlasin Malang. Hubungkan tombol ini ke rute <code class="font-mono text-xs bg-base-200 px-1 py-0.5 rounded">Sign:out</code> Nette.
+      </p>
+      <div class="modal-action mt-5">
+        <button type="button" class="btn btn-sm btn-ghost" data-modal-close>Batal</button>
+        <button type="button" class="btn btn-sm btn-error" data-modal-close data-toast-trigger data-toast-message="Sesi berakhir (simulasi UI statis)." data-toast-variant="info">Ya, Keluar</button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+  </dialog>
+
+  {asset 'admin/mode.js'}
+  {asset 'admin/admin.js'}
+  {asset 'front/netteForms.min.js'}
+</body>
 </html>
