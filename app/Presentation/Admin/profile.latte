@@ -4,40 +4,6 @@
 
 {block content}
 
-{*
-{if $presenter['profileForm']->ownErrors}
-  <p n:foreach="$presenter['profileForm']->ownErrors as $error">{$error}</p>
-{/if}
-
-<form n:name="profileForm"> <!-- wes -->
-    <div>
-        <img n:if="$userRow->avatar_path" src="{$basePath}/{$userRow->avatar_path}" alt="Foto Profil">
-        <input n:name="avatar"> <!-- wes -->
-        <p n:ifcontent>{inputError avatar}</p>
-    </div>
-
-    <div>
-        <input n:name="phone"> <!-- wes -->
-    </div>
-
-    <div>
-        <input n:name="way_of_address"> <!-- wes -->
-    </div>
-
-    <div>
-        <input n:name="nickname"> <!-- wes -->
-        <p n:ifcontent>{inputError nickname}</p>
-    </div>
-
-    <div>
-        <input n:name="full_name"> <!-- wes -->
-        <p n:ifcontent>{inputError full_name}</p>
-    </div>
-
-    <button n:name="send">Simpan Profil</button> <!-- wes -->
-</form>
-*}
-
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
 
   <section class="space-y-5">
@@ -109,12 +75,16 @@
         <div class="ppbm-card p-5 text-center space-y-4">
           <div class="avatar mx-auto">
             <div class="w-24 h-24 rounded-full ring-2 ring-primary/25 ring-offset-2 ring-offset-base-100 overflow-hidden bg-base-200">
-              <img id="profile-avatar-preview" src="{$basePath}/assets/admin/avatar-placeholder.svg" alt="Pratinjau foto profil" />
+              {if $userRow->avatar_path}
+                <img id="profile-avatar-preview" src="{$basePath}/{$userRow->avatar_path}" alt="Foto Profil" />
+              {else}
+                <img id="profile-avatar-preview" src="{$basePath}/assets/admin/avatar-placeholder.svg" alt="Pratinjau foto profil" />
+              {/if}
             </div>
           </div>
           <div class="space-y-1">
-            <h2 class="font-bold text-lg text-base-content">Atok Fakhrudin</h2>
-            <p class="text-xs text-base-content/60 tabular-nums">08xx-xxxx-xxxx · ID #ADM-001</p>
+            <h2 class="font-bold text-lg text-base-content">{$userRow->full_name}</h2>
+            <p class="text-xs text-base-content/60 tabular-nums">{$userRow->phone}</p>
             <div class="flex flex-wrap justify-center gap-1.5 pt-1.5">
               <span class="badge badge-sm bg-accent/15 text-accent border-accent/30 font-semibold">Super Power Admin</span>
               <span class="badge badge-sm badge-success badge-outline">Akun Aktif</span>
@@ -213,20 +183,13 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <fieldset class="fieldset">
               <legend class="fieldset-legend text-xs font-semibold">Sapaan <span class="text-base-content/50 font-normal">(Opsional)</span></legend>
-              <select n:name="way_of_address" class="select select-sm w-full border-base-300 bg-base-100">
-                <option value="">— Tanpa Sapaan —</option>
-                <option value="Mas">Mas</option>
-                <option value="Cak">Cak</option>
-                <option value="Pak">Pak</option>
-                <option value="Abah">Abah</option>
-                <option value="Mr.">Mr.</option>
-              </select>
+              <select n:name="way_of_address" class="select select-sm w-full border-base-300 bg-base-100"></select>
               <p class="label text-[11px] text-base-content/55">Pilihan tersedia: Mas, Cak, Pak, Abah, atau Mr.</p>
             </fieldset>
 
             <fieldset class="fieldset">
               <legend class="fieldset-legend text-xs font-semibold">Nama Panggilan <span class="text-error">*</span></legend>
-              <input type="text"  n:name="nickname" value="" placeholder="Misal: Ian" class="input input-sm w-full border-base-300 bg-base-100" required />
+              <input type="text" n:name="nickname" placeholder="Misal: Ian" class="input input-sm w-full border-base-300 bg-base-100" required />
               <p class="label text-[11px] text-base-content/55">Ditampilkan pada tajuk sapaan dan label penulis ringkas.</p>
             </fieldset>
           </div>

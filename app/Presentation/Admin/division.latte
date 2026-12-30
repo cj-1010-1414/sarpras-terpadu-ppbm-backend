@@ -15,14 +15,18 @@
     >
       <div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
-          Sub Bidang
+          Divisi
         </h1>
         <p class="text-sm text-base-content/70 mt-0.5">
-          Struktur unit kerja operasional Sub Bidang Sarpras PP. Baitul
+          Struktur unit kerja operasional Divisi Sarpras PP. Baitul
           Mukhlasin Malang.
         </p>
       </div>
-      <a n:href="AdminForms:division" class="btn btn-sm btn-primary gap-1.5 shrink-0"><svg
+      <a
+        href="/divisions/form.html"
+        class="btn btn-sm btn-primary gap-1.5 shrink-0"
+      >
+        <svg
           class="w-4 h-4 shrink-0"
           viewBox="0 0 24 24"
           fill="none"
@@ -33,425 +37,875 @@
           <path d="M12 5v14" />
           <path d="M5 12h14" />
         </svg>
-        Tambah Sub Bidang
+        Tambah Divisi
       </a>
     </div>
 
-    <div class="ppbm-card p-4 sm:p-5 space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <label
-          class="input input-sm border-base-300 bg-base-100 flex items-center gap-2 sm:col-span-2"
-        >
-          <svg
-            class="w-4 h-4 shrink-0 opacity-60"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            type="search"
-            data-filter-search
-            placeholder="Cari kode, nama divisi, atau koordinator…"
-            class="grow"
-          />
-        </label>
-        <select
-          data-filter-select
-          data-filter-key="status"
-          class="select select-sm border-base-300 bg-base-100"
-        >
-          <option value="all">Semua Status</option>
-          <option value="aktif">Aktif</option>
-          <option value="nonaktif">Nonaktif</option>
-        </select>
-      </div>
-
-      <div class="overflow-x-auto border border-base-300 rounded-lg">
-        <table class="table table-sm">
-          <thead>
-            <tr
-              class="text-[11px] uppercase tracking-wider text-base-content/60 bg-base-200/70"
-            >
-              <th>Kode</th>
-              <th>Nama Sub Bidang &amp; Tugas Pokok</th>
-              <th>Koordinator</th>
-              <th class="text-right">Anggota</th>
-              <th class="text-right">Proker Aktif</th>
-              <th>Status</th>
-              <th class="text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              data-filter-item
-              data-status="aktif"
-              class="hover:bg-base-200/35"
-            >
-              <td class="font-mono text-xs font-semibold">DIV-01</td>
-              <td>
-                <p
-                  class="font-semibold text-sm flex items-center gap-2"
-                >
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-primary inline-block"
-                  ></span
-                  >Bangunan &amp; Renovasi
-                </p>
-                <p class="text-xs text-base-content/60">
-                  Struktur fisik, atap, pengecatan, dan perbaikan sipil.
-                </p>
-              </td>
-              <td class="text-xs">Pak Hasan Basri</td>
-              <td class="text-right text-xs tabular-nums">3</td>
-              <td class="text-right text-xs tabular-nums">2</td>
-              <td>
-                <span class="badge badge-xs badge-success">Aktif</span>
-              </td>
-              <td class="text-right whitespace-nowrap">
-                <div class="inline-flex gap-1">
-                  <a
-                    href="/divisions/form.html"
-                    class="btn btn-xs btn-outline border-base-300"
-                    ><svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                      />
-                      <path
-                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-                      /></svg
-                  ></a>
-                  <button
-                    type="button"
-                    data-confirm-delete
-                    data-item-name="DIV-01 — Bangunan &amp; Renovasi"
-                    class="btn btn-xs btn-ghost text-error"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M3 6h18" />
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr
-              data-filter-item
-              data-status="aktif"
-              class="hover:bg-base-200/35"
-            >
-              <td class="font-mono text-xs font-semibold">DIV-02</td>
-              <td>
-                <p
-                  class="font-semibold text-sm flex items-center gap-2"
-                >
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"
-                  ></span
-                  >Kelistrikan &amp; Penerangan
-                </p>
-                <p class="text-xs text-base-content/60">
-                  Panel MCB, instalasi kabel, lampu, dan tata suara.
-                </p>
-              </td>
-              <td class="text-xs">Mas Ahmad Fauzi</td>
-              <td class="text-right text-xs tabular-nums">2</td>
-              <td class="text-right text-xs tabular-nums">2</td>
-              <td>
-                <span class="badge badge-xs badge-success">Aktif</span>
-              </td>
-              <td class="text-right whitespace-nowrap">
-                <div class="inline-flex gap-1">
-                  <a
-                    href="/divisions/form.html"
-                    class="btn btn-xs btn-outline border-base-300"
-                    ><svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                      />
-                      <path
-                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-                      /></svg
-                  ></a>
-                  <button
-                    type="button"
-                    data-confirm-delete
-                    data-item-name="DIV-02 — Kelistrikan &amp; Penerangan"
-                    class="btn btn-xs btn-ghost text-error"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M3 6h18" />
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr
-              data-filter-item
-              data-status="aktif"
-              class="hover:bg-base-200/35"
-            >
-              <td class="font-mono text-xs font-semibold">DIV-03</td>
-              <td>
-                <p
-                  class="font-semibold text-sm flex items-center gap-2"
-                >
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-info inline-block"
-                  ></span
-                  >Air &amp; Sanitasi
-                </p>
-                <p class="text-xs text-base-content/60">
-                  Tandon, pompa, saluran pipa, kran wudhu, dan drainase.
-                </p>
-              </td>
-              <td class="text-xs">Atok Fakhrudin</td>
-              <td class="text-right text-xs tabular-nums">2</td>
-              <td class="text-right text-xs tabular-nums">1</td>
-              <td>
-                <span class="badge badge-xs badge-success">Aktif</span>
-              </td>
-              <td class="text-right whitespace-nowrap">
-                <div class="inline-flex gap-1">
-                  <a
-                    href="/divisions/form.html"
-                    class="btn btn-xs btn-outline border-base-300"
-                    ><svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                      />
-                      <path
-                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-                      /></svg
-                  ></a>
-                  <button
-                    type="button"
-                    data-confirm-delete
-                    data-item-name="DIV-03 — Air &amp; Sanitasi"
-                    class="btn btn-xs btn-ghost text-error"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M3 6h18" />
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-            <tr
-              data-filter-item
-              data-status="aktif"
-              class="hover:bg-base-200/35"
-            >
-              <td class="font-mono text-xs font-semibold">DIV-04</td>
-              <td>
-                <p
-                  class="font-semibold text-sm flex items-center gap-2"
-                >
-                  <span
-                    class="w-2.5 h-2.5 rounded-full bg-accent inline-block"
-                  ></span
-                  >Inventaris &amp; Gudang
-                </p>
-                <p class="text-xs text-base-content/60">
-                  Pencatatan peralatan, perkakas, dan sirkulasi
-                  peminjaman.
-                </p>
-              </td>
-              <td class="text-xs">Cak Budi Santoso</td>
-              <td class="text-right text-xs tabular-nums">2</td>
-              <td class="text-right text-xs tabular-nums">1</td>
-              <td>
-                <span class="badge badge-xs badge-success">Aktif</span>
-              </td>
-              <td class="text-right whitespace-nowrap">
-                <div class="inline-flex gap-1">
-                  <a
-                    href="/divisions/form.html"
-                    class="btn btn-xs btn-outline border-base-300"
-                    ><svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                      />
-                      <path
-                        d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-                      /></svg
-                  ></a>
-                  <button
-                    type="button"
-                    data-confirm-delete
-                    data-item-name="DIV-04 — Inventaris &amp; Gudang"
-                    class="btn btn-xs btn-ghost text-error"
-                  >
-                    <svg
-                      class="w-3.5 h-3.5 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M3 6h18" />
-                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                    </svg>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div
-        data-filter-empty
-        class="hidden py-8 text-center text-sm text-base-content/60"
+    <!-- Bar Pencarian -->
+    <div
+      class="ppbm-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+    >
+      <label
+        class="input input-sm border-base-300 bg-base-100 flex items-center gap-2 flex-1"
       >
-        Tidak ada divisi sesuai filter.
-      </div>
-
-      <!-- Navigasi halaman statis responsif (mobile, tablet, desktop) -->
-      <div
-        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-t border-base-300 mt-4"
-      >
-        <p
-          class="text-xs text-base-content/65 tabular-nums text-center sm:text-left"
+        <svg
+          class="w-4 h-4 shrink-0 opacity-60"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
         >
-          Menampilkan 1–4 dari 4 divisi
-        </p>
-        <div class="join sm:hidden w-full grid grid-cols-3">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          data-filter-search
+          placeholder="Cari kode, nama divisi, tugas, lingkup, atau koordinator…"
+          class="grow"
+        />
+      </label>
+      <p
+        class="text-xs text-base-content/60 tabular-nums shrink-0 text-right"
+      >
+        <span data-filter-count class="font-semibold text-base-content"
+          >4</span
+        >
+        divisi ditemukan
+      </p>
+    </div>
+
+    <!-- Grid Kartu Divisi -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+      <!-- Nette/Latte: foreach $divisions as $division -->
+
+      <!-- DIV-01 -->
+      <article
+        data-filter-item
+        class="ppbm-card overflow-hidden flex flex-col"
+      >
+        <div
+          class="relative aspect-[16/9] bg-base-200 border-b border-base-300 overflow-hidden"
+        >
+          {* Nette/Latte: ganti placeholder ini dengan <img src="/uploads/divisions/{$division->image}" alt="{$division->name}" class="w-full h-full object-cover" /> *}
+          <div
+            class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1.5 text-base-content/50 p-6 text-center"
+          >
+            <svg
+              class="w-7 h-7 opacity-70"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span class="text-[11px] font-medium"
+              >Gambar divisi (rasio 16:9)</span
+            >
+          </div>
+          <span
+            class="badge badge-sm bg-base-100/90 backdrop-blur border border-base-300 text-base-content font-mono font-semibold absolute top-3 left-3"
+          >
+            DIV-01
+          </span>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col gap-4">
+          <h2
+            class="text-lg font-bold tracking-tight text-base-content"
+          >
+            Bangunan & Renovasi
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Tugas Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Memeriksa struktur fisik, atap, dan plafon secara
+                    berkala.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Melaksanakan pengecatan ulang dan perbaikan sipil
+                    ringan.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Lingkup Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span>Gedung Asrama Putra dan selasar utama.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Aula Serbaguna serta fasilitas ruang kelas.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-base-300 mt-auto">
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+            >
+              Koordinator Sub Bidang
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <div
+                class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-base-200 border border-base-300"
+              >
+                <span class="avatar shrink-0">
+                  <span
+                    class="block w-6 h-6 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-100"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto Pak Hasan Basri"
+                      class="w-full h-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span class="text-xs font-medium text-base-content"
+                  >Pak Hasan Basri</span
+                >
+              </div>
+              <div
+                class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-base-200 border border-base-300"
+              >
+                <span class="avatar shrink-0">
+                  <span
+                    class="block w-6 h-6 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-100"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto Cak Budi Santoso"
+                      class="w-full h-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span class="text-xs font-medium text-base-content"
+                  >Cak Budi Santoso</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
+        >
+          <a
+            href="/divisions/form.html"
+            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              />
+              <path
+                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              />
+            </svg>
+            Sunting
+          </a>
           <button
             type="button"
-            class="join-item btn btn-sm btn-outline border-base-300"
-            disabled
+            data-confirm-delete
+            data-item-name="DIV-01 — Bangunan & Renovasi"
+            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
           >
-            « Sblm
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-ghost border border-base-300 pointer-events-none tabular-nums text-xs"
-          >
-            Hal. 1 / 1
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-outline border-base-300"
-          >
-            Brkt »
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            Hapus
           </button>
         </div>
-        <div class="join hidden sm:inline-flex justify-end">
+      </article>
+
+      <!-- DIV-02 -->
+      <article
+        data-filter-item
+        class="ppbm-card overflow-hidden flex flex-col"
+      >
+        <div
+          class="relative aspect-[16/9] bg-base-200 border-b border-base-300 overflow-hidden"
+        >
+          {* Nette/Latte: ganti placeholder ini dengan <img src="/uploads/divisions/{$division->image}" alt="{$division->name}" class="w-full h-full object-cover" /> *}
+          <div
+            class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1.5 text-base-content/50 p-6 text-center"
+          >
+            <svg
+              class="w-7 h-7 opacity-70"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span class="text-[11px] font-medium"
+              >Gambar divisi (rasio 16:9)</span
+            >
+          </div>
+          <span
+            class="badge badge-sm bg-base-100/90 backdrop-blur border border-base-300 text-base-content font-mono font-semibold absolute top-3 left-3"
+          >
+            DIV-02
+          </span>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col gap-4">
+          <h2
+            class="text-lg font-bold tracking-tight text-base-content"
+          >
+            Kelistrikan & Penerangan
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Tugas Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Menjaga keandalan panel MCB, saklar, dan
+                    stopkontak.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Merawat penerangan halaman dan instalasi tata
+                    suara.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Lingkup Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span>Masjid Utama, teras, dan area parkir.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Jaringan distribusi listrik seluruh kompleks
+                    asrama.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-base-300 mt-auto">
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+            >
+              Koordinator Sub Bidang
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <div
+                class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-base-200 border border-base-300"
+              >
+                <span class="avatar shrink-0">
+                  <span
+                    class="block w-6 h-6 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-100"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto Mas Ahmad Fauzi"
+                      class="w-full h-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span class="text-xs font-medium text-base-content"
+                  >Mas Ahmad Fauzi</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
+        >
+          <a
+            href="/divisions/form.html"
+            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              />
+              <path
+                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              />
+            </svg>
+            Sunting
+          </a>
           <button
             type="button"
-            class="join-item btn btn-sm btn-outline border-base-300"
-            aria-label="Halaman sebelumnya"
-            disabled
+            data-confirm-delete
+            data-item-name="DIV-02 — Kelistrikan & Penerangan"
+            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
           >
-            «
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-primary tabular-nums"
-            aria-current="page"
-          >
-            1
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-outline border-base-300 tabular-nums"
-          >
-            2
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-outline border-base-300 tabular-nums"
-          >
-            3
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-outline border-base-300 hidden md:inline-flex pointer-events-none"
-          >
-            …
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-outline border-base-300 hidden md:inline-flex tabular-nums"
-          >
-            1
-          </button>
-          <button
-            type="button"
-            class="join-item btn btn-sm btn-outline border-base-300"
-            aria-label="Halaman berikutnya"
-          >
-            »
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            Hapus
           </button>
         </div>
+      </article>
+
+      <!-- DIV-03 -->
+      <article
+        data-filter-item
+        class="ppbm-card overflow-hidden flex flex-col"
+      >
+        <div
+          class="relative aspect-[16/9] bg-base-200 border-b border-base-300 overflow-hidden"
+        >
+          {* Nette/Latte: ganti placeholder ini dengan <img src="/uploads/divisions/{$division->image}" alt="{$division->name}" class="w-full h-full object-cover" /> *}
+          <div
+            class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1.5 text-base-content/50 p-6 text-center"
+          >
+            <svg
+              class="w-7 h-7 opacity-70"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span class="text-[11px] font-medium"
+              >Gambar divisi (rasio 16:9)</span
+            >
+          </div>
+          <span
+            class="badge badge-sm bg-base-100/90 backdrop-blur border border-base-300 text-base-content font-mono font-semibold absolute top-3 left-3"
+          >
+            DIV-03
+          </span>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col gap-4">
+          <h2
+            class="text-lg font-bold tracking-tight text-base-content"
+          >
+            Air & Sanitasi
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Tugas Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Memantau tandon, pompa air, dan kebocoran saluran
+                    pipa.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Menjaga fungsi kran wudhu dan kelancaran
+                    drainase.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Lingkup Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span>Menara tandon utara dan jalur pipa utama.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Tempat wudhu masjid serta kamar mandi asrama.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-base-300 mt-auto">
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+            >
+              Koordinator Sub Bidang
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <div
+                class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-base-200 border border-base-300"
+              >
+                <span class="avatar shrink-0">
+                  <span
+                    class="block w-6 h-6 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-100"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto Atok Fakhrudin"
+                      class="w-full h-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span class="text-xs font-medium text-base-content"
+                  >Atok Fakhrudin</span
+                >
+              </div>
+              <div
+                class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-base-200 border border-base-300"
+              >
+                <span class="avatar shrink-0">
+                  <span
+                    class="block w-6 h-6 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-100"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto Mas Ahmad Fauzi"
+                      class="w-full h-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span class="text-xs font-medium text-base-content"
+                  >Mas Ahmad Fauzi</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
+        >
+          <a
+            href="/divisions/form.html"
+            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              />
+              <path
+                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              />
+            </svg>
+            Sunting
+          </a>
+          <button
+            type="button"
+            data-confirm-delete
+            data-item-name="DIV-03 — Air & Sanitasi"
+            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            Hapus
+          </button>
+        </div>
+      </article>
+
+      <!-- DIV-04 -->
+      <article
+        data-filter-item
+        class="ppbm-card overflow-hidden flex flex-col"
+      >
+        <div
+          class="relative aspect-[16/9] bg-base-200 border-b border-base-300 overflow-hidden"
+        >
+          {* Nette/Latte: ganti placeholder ini dengan <img src="/uploads/divisions/{$division->image}" alt="{$division->name}" class="w-full h-full object-cover" /> *}
+          <div
+            class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1.5 text-base-content/50 p-6 text-center"
+          >
+            <svg
+              class="w-7 h-7 opacity-70"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span class="text-[11px] font-medium"
+              >Gambar divisi (rasio 16:9)</span
+            >
+          </div>
+          <span
+            class="badge badge-sm bg-base-100/90 backdrop-blur border border-base-300 text-base-content font-mono font-semibold absolute top-3 left-3"
+          >
+            DIV-04
+          </span>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col gap-4">
+          <h2
+            class="text-lg font-bold tracking-tight text-base-content"
+          >
+            Inventaris & Gudang
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Tugas Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Mencatat seluruh peralatan, perkakas, dan label
+                    kode ruang.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Mengatur sirkulasi peminjaman dan pengembalian alat
+                    kerja.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-1.5">
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+              >
+                Lingkup Divisi
+              </p>
+              <ul
+                class="space-y-1.5 text-xs text-base-content/80 leading-relaxed"
+              >
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span>Gudang utama peralatan Sarpras.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-secondary mt-1.5 shrink-0"
+                  ></span>
+                  <span
+                    >Seluruh aset perkakas lintas ruang & area.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-base-300 mt-auto">
+            <p
+              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+            >
+              Koordinator Sub Bidang
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <div
+                class="inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-base-200 border border-base-300"
+              >
+                <span class="avatar shrink-0">
+                  <span
+                    class="block w-6 h-6 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-100"
+                  >
+                    <img
+                      src="/avatar-placeholder.svg"
+                      alt="Foto Cak Budi Santoso"
+                      class="w-full h-full object-cover"
+                    />
+                  </span>
+                </span>
+                <span class="text-xs font-medium text-base-content"
+                  >Cak Budi Santoso</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
+        >
+          <a
+            href="/divisions/form.html"
+            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              />
+              <path
+                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              />
+            </svg>
+            Sunting
+          </a>
+          <button
+            type="button"
+            data-confirm-delete
+            data-item-name="DIV-04 — Inventaris & Gudang"
+            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
+          >
+            <svg
+              class="w-3.5 h-3.5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            Hapus
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Empty State Pencarian -->
+    <div
+      data-filter-empty
+      class="hidden ppbm-card py-10 px-6 text-center space-y-2.5"
+    >
+      <p class="text-sm text-base-content/70">
+        Tidak ada divisi yang sesuai dengan kata kunci pencarian.
+      </p>
+      <button
+        type="button"
+        data-filter-reset
+        class="btn btn-xs btn-outline border-base-300"
+      >
+        Atur ulang pencarian
+      </button>
+    </div>
+
+    <!-- Navigasi halaman statis responsif (mobile, tablet, desktop) -->
+    <div
+      class="ppbm-card px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+    >
+      <p
+        class="text-xs text-base-content/65 tabular-nums text-center sm:text-left"
+      >
+        Menampilkan 1–4 dari 4 divisi
+      </p>
+      <div class="join sm:hidden w-full grid grid-cols-3">
+        <button
+          type="button"
+          class="join-item btn btn-sm btn-outline border-base-300"
+          disabled
+        >
+          « Sblm
+        </button>
+        <button
+          type="button"
+          class="join-item btn btn-sm btn-ghost border border-base-300 pointer-events-none tabular-nums text-xs"
+        >
+          Hal. 1 / 1
+        </button>
+        <button
+          type="button"
+          class="join-item btn btn-sm btn-outline border-base-300"
+          disabled
+        >
+          Brkt »
+        </button>
+      </div>
+      <div class="join hidden sm:inline-flex justify-end">
+        <button
+          type="button"
+          class="join-item btn btn-sm btn-outline border-base-300"
+          aria-label="Halaman sebelumnya"
+          disabled
+        >
+          «
+        </button>
+        <button
+          type="button"
+          class="join-item btn btn-sm btn-primary tabular-nums"
+          aria-current="page"
+        >
+          1
+        </button>
+        <button
+          type="button"
+          class="join-item btn btn-sm btn-outline border-base-300"
+          aria-label="Halaman berikutnya"
+          disabled
+        >
+          »
+        </button>
       </div>
     </div>
   </section>

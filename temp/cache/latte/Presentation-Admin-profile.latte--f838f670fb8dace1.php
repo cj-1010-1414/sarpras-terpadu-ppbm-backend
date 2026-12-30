@@ -32,7 +32,7 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
 		extract($this->params);
 
 		if (!$this->getReferringTemplate() || $this->getReferenceType() === 'extends') {
-			foreach (array_intersect_key(['error' => '184'], $this->params) as $ʟ_v => $ʟ_l) {
+			foreach (array_intersect_key(['error' => '154'], $this->params) as $ʟ_v => $ʟ_l) {
 				trigger_error("Variable \$$ʟ_v overwritten in foreach on line $ʟ_l");
 			}
 		}
@@ -65,7 +65,7 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
     </div>
 
 ';
-		if (!$isComplete) /* pos 49:5 */ {
+		if (!$isComplete) /* pos 15:5 */ {
 			echo '      <div
         role="alert"
         class="alert bg-warning/10 border border-warning/35 text-base-content rounded-box flex flex-col lg:flex-row lg:items-center gap-3 p-4"
@@ -125,14 +125,29 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
         <div class="ppbm-card p-5 text-center space-y-4">
           <div class="avatar mx-auto">
             <div class="w-24 h-24 rounded-full ring-2 ring-primary/25 ring-offset-2 ring-offset-base-100 overflow-hidden bg-base-200">
-              <img id="profile-avatar-preview" src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 112:53 */;
-		echo '/assets/admin/avatar-placeholder.svg" alt="Pratinjau foto profil" />
-            </div>
+';
+		if ($userRow->avatar_path) /* pos 78:15 */ {
+			echo '                <img id="profile-avatar-preview" src="';
+			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 79:55 */;
+			echo '/';
+			echo LR\HtmlHelpers::escapeAttr($userRow->avatar_path) /* pos 79:67 */;
+			echo '" alt="Foto Profil">
+';
+		} else /* pos 80:15 */ {
+			echo '                <img id="profile-avatar-preview" src="';
+			echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 81:55 */;
+			echo '/assets/admin/avatar-placeholder.svg" alt="Pratinjau foto profil" />
+';
+		}
+		echo '            </div>
           </div>
           <div class="space-y-1">
-            <h2 class="font-bold text-lg text-base-content">Atok Fakhrudin</h2>
-            <p class="text-xs text-base-content/60 tabular-nums">08xx-xxxx-xxxx · ID #ADM-001</p>
+            <h2 class="font-bold text-lg text-base-content">';
+		echo LR\HtmlHelpers::escapeText($userRow->full_name) /* pos 86:61 */;
+		echo '</h2>
+            <p class="text-xs text-base-content/60 tabular-nums">';
+		echo LR\HtmlHelpers::escapeText($userRow->phone) /* pos 87:66 */;
+		echo '</p>
             <div class="flex flex-wrap justify-center gap-1.5 pt-1.5">
               <span class="badge badge-sm bg-accent/15 text-accent border-accent/30 font-semibold">Super Power Admin</span>
               <span class="badge badge-sm badge-success badge-outline">Akun Aktif</span>
@@ -166,9 +181,9 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
 
       <div class="lg:col-span-8 space-y-5">
 ';
-		$this->global->forms->begin($form = $this->global->uiControl['profileForm'], global: $this->global) /* pos 151:15 */;
+		$this->global->forms->begin($form = $this->global->uiControl['profileForm'], global: $this->global) /* pos 121:15 */;
 		echo '        <form';
-		echo $this->global->forms->renderFormBegin(['class' => null, 'data-demo-form' => null, 'data-demo-message' => null], false) /* pos 151:15 */;
+		echo $this->global->forms->renderFormBegin(['class' => null, 'data-demo-form' => null, 'data-demo-message' => null], false) /* pos 121:15 */;
 		echo ' class="ppbm-card p-5 sm:p-6 space-y-5" data-demo-form data-demo-message="Perubahan profil tervalidasi (hubungkan ke AdminPresenter Nette).">
           <div class="border-b border-base-300 pb-3">
             <h2 class="font-semibold text-base">Data Profil Wajib</h2>
@@ -176,8 +191,8 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
           </div>
 
 ';
-		if ($presenter['profileForm']->ownErrors) /* pos 158:11 */ {
-			$ownErrors = array_values($presenter['profileForm']->ownErrors) /* pos 159:13 */;
+		if ($presenter['profileForm']->ownErrors) /* pos 128:11 */ {
+			$ownErrors = array_values($presenter['profileForm']->ownErrors) /* pos 129:13 */;
 			echo '            <div
               role="alert"
               data-form-error
@@ -199,17 +214,17 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
                   Perubahan belum dapat disimpan
                 </p>
 ';
-			if (count($ownErrors) === 1) /* pos 180:17 */ {
+			if (count($ownErrors) === 1) /* pos 150:17 */ {
 				echo '                  <p class="text-xs text-base-content/80 mt-0.5 leading-relaxed">';
-				echo LR\HtmlHelpers::escapeText($ownErrors[0]) /* pos 181:82 */;
+				echo LR\HtmlHelpers::escapeText($ownErrors[0]) /* pos 151:82 */;
 				echo '</p>
 ';
-			} else /* pos 182:17 */ {
+			} else /* pos 152:17 */ {
 				echo '                  <ul class="mt-1.5 space-y-1 list-disc list-inside text-xs text-base-content/80 leading-relaxed">
 ';
-				foreach ($ownErrors as $error) /* pos 184:25 */ {
+				foreach ($ownErrors as $error) /* pos 154:25 */ {
 					echo '                    <li>';
-					echo LR\HtmlHelpers::escapeText($error) /* pos 184:58 */;
+					echo LR\HtmlHelpers::escapeText($error) /* pos 154:58 */;
 					echo '</li>
 ';
 
@@ -228,7 +243,7 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
             <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-lg border border-dashed border-base-300 bg-base-200/40">
               <div class="flex-1 min-w-0">
                 <input';
-		echo ($ʟ_elem = $this->global->forms->get('avatar')->getControlPart())->addAttributes(['id' => null, 'type' => null, 'accept' => null, 'class' => null, 'data-image-input' => null, 'data-max-bytes' => null, 'data-preview-target' => null, 'data-status-target' => null])->attributes() /* pos 196:19 */;
+		echo ($ʟ_elem = $this->global->forms->get('avatar')->getControlPart())->addAttributes(['id' => null, 'type' => null, 'accept' => null, 'class' => null, 'data-image-input' => null, 'data-max-bytes' => null, 'data-preview-target' => null, 'data-status-target' => null])->attributes() /* pos 166:19 */;
 		echo '
                   id="profile-avatar-input"
                   type="file"
@@ -250,9 +265,9 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
             <fieldset class="fieldset">
               <legend class="fieldset-legend text-xs font-semibold">Sapaan <span class="text-base-content/50 font-normal">(Opsional)</span></legend>
               <select';
-		echo ($ʟ_elem = $this->global->forms->get('way_of_address')->getControlPart())->addAttributes(['class' => null])->attributes() /* pos 216:23 */;
+		echo ($ʟ_elem = $this->global->forms->get('way_of_address')->getControlPart())->addAttributes(['class' => null])->attributes() /* pos 186:23 */;
 		echo ' class="select select-sm w-full border-base-300 bg-base-100">';
-		echo $ʟ_elem->getHtml() /* pos 216:23 */;
+		echo $ʟ_elem->getHtml() /* pos 186:23 */;
 		echo '</select>
               <p class="label text-[11px] text-base-content/55">Pilihan tersedia: Mas, Cak, Pak, Abah, atau Mr.</p>
             </fieldset>
@@ -260,8 +275,8 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
             <fieldset class="fieldset">
               <legend class="fieldset-legend text-xs font-semibold">Nama Panggilan <span class="text-error">*</span></legend>
               <input type="text"';
-		echo ($ʟ_elem = $this->global->forms->get('nickname')->getControlPart())->addAttributes(['type' => null, 'value' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 229:35 */;
-		echo ' value="" placeholder="Misal: Ian" class="input input-sm w-full border-base-300 bg-base-100" required />
+		echo ($ʟ_elem = $this->global->forms->get('nickname')->getControlPart())->addAttributes(['type' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 192:34 */;
+		echo ' placeholder="Misal: Ian" class="input input-sm w-full border-base-300 bg-base-100" required />
               <p class="label text-[11px] text-base-content/55">Ditampilkan pada tajuk sapaan dan label penulis ringkas.</p>
             </fieldset>
           </div>
@@ -269,14 +284,14 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
           <fieldset class="fieldset">
             <legend class="fieldset-legend text-xs font-semibold">Nama Lengkap <span class="text-error">*</span></legend>
             <input type="text"';
-		echo ($ʟ_elem = $this->global->forms->get('full_name')->getControlPart())->addAttributes(['type' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 236:32 */;
+		echo ($ʟ_elem = $this->global->forms->get('full_name')->getControlPart())->addAttributes(['type' => null, 'placeholder' => null, 'class' => null, 'required' => null])->attributes() /* pos 199:32 */;
 		echo ' placeholder="Misal: Ian Kasela" class="input input-sm w-full border-base-300 bg-base-100" required />
           </fieldset>
 
           <fieldset class="fieldset">
             <legend class="fieldset-legend text-xs font-semibold flex items-center gap-1.5">Nomor Telepon / WhatsApp <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></legend>
             <input type="tel"';
-		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->addAttributes(['type' => null, 'value' => null, 'class' => null, 'disabled' => null])->attributes() /* pos 241:31 */;
+		echo ($ʟ_elem = $this->global->forms->get('phone')->getControlPart())->addAttributes(['type' => null, 'value' => null, 'class' => null, 'disabled' => null])->attributes() /* pos 204:31 */;
 		echo ' value="08xx-xxxx-xxxx" class="input input-sm w-full border-base-300 bg-base-200 text-base-content/70 cursor-not-allowed tabular-nums" disabled />
             <p class="label text-[11px] text-base-content/60 whitespace-normal leading-relaxed">
               Nomor telepon dikunci karena digunakan sebagai identitas login sejak pendaftaran awal. Hubungi Super Admin untuk perubahan nomor.
@@ -286,11 +301,11 @@ final class Template_f838f670fb8dace1 extends Latte\Runtime\Template
           <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-base-300">
             <button type="reset" class="btn btn-sm btn-ghost">Atur Ulang</button>
             <button';
-		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->addAttributes(['type' => null, 'class' => null])->attributes() /* pos 249:21 */;
+		echo ($ʟ_elem = $this->global->forms->get('send')->getControlPart())->addAttributes(['type' => null, 'class' => null])->attributes() /* pos 212:21 */;
 		echo ' type="submit" class="btn btn-sm btn-primary px-5">Simpan Perubahan Profil</button>
           </div>
         ';
-		echo $this->global->forms->renderFormEnd(false) /* pos 151:15 */;
+		echo $this->global->forms->renderFormEnd(false) /* pos 121:15 */;
 		echo '</form>
 ';
 		$form = $this->global->forms->end() ?? $form;

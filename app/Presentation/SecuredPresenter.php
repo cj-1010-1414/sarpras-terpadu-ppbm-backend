@@ -6,10 +6,12 @@ namespace App\Presentation;
 
 use App\Model\UserFacade;
 use Nette\Application\UI\Presenter;
+use Nette\Database\Table\ActiveRow;
 
 abstract class SecuredPresenter extends Presenter
 {
     protected UserFacade $userFacade;
+    protected ?ActiveRow $currentAccount = null;
 
     public function injectUserFacade(UserFacade $userFacade): void
     {
@@ -33,11 +35,23 @@ abstract class SecuredPresenter extends Presenter
             $this->redirect('Sign:in');
         }
 
+        $this->currentAccount = $account;
+
         $isProfilePage = $this->getName() === 'Admin' && $this->getAction() === 'profile';
 
         if (!$this->userFacade->isProfileComplete($account) && !$isProfilePage) {
             $this->flashMessage('Silakan lengkapi profil Anda terlebih dahulu sebelum mengakses halaman lain.', 'warning');
             $this->redirect(':Admin:profile');
+        }
+    }
+
+    protected function beforeRender(): void
+    {
+        parent::beforeRender();
+
+        if ($this->currentAccount !== null) {
+            $this->template->currentUser = $this->currentAccount;
+            $this->template->currentUserRoleLabel = UserFacade::ROLE_OPTIONS[$this->currentAccount->role] ?? 'User';
         }
     }
 }

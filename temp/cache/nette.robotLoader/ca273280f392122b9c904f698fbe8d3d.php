@@ -40,12 +40,12 @@ return array (
     'App\\Presentation\\Admin\\AdminPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Admin/AdminPresenter.php',
-      1 => 1798217146,
+      1 => 1798643248,
     ),
     'App\\Presentation\\SecuredPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/SecuredPresenter.php',
-      1 => 1798215921,
+      1 => 1798644824,
     ),
     'App\\Presentation\\UserManagement\\UserManagementPresenter' => 
     array (
@@ -82,9 +82,9 @@ return array (
   array (
     'bool' => 3,
     'array' => 3,
-    'string' => 2,
-    'object' => 2,
-    'null' => 2,
+    'string' => 3,
+    'object' => 3,
+    'null' => 3,
     'App\\Presentation\\Admin\\AdminProfileTemplate' => 3,
     'App\\Presentation\\Admin\\AdminTemplate' => 3,
     'App\\Presentation\\AvatarPlaceholder\\Svg\\SvgPresenter' => 3,
@@ -111,6 +111,12 @@ return array (
     'App\\Presentation\\Admin\\AdminDivisionTemplate' => 3,
     'App\\Presentation\\AdminForms\\AdminFormsRoomAreaTemplate' => 3,
     'App\\Presentation\\AdminForms\\AdminFormsDivisionTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminKelolaProfilTemplate' => 1,
+    'App\\Presentation\\UserManagement\\UserManagementDefaultTemplate' => 3,
+    'App\\Presentation\\UserManagement\\UserManagementTemplate' => 3,
+    'App\\Presentation\\Home\\HomeDefaultTemplate' => 3,
+    'App\\Presentation\\Home\\HomeTemplate' => 3,
+    'App\\Presentation\\Sign\\SignOutTemplate' => 2,
   ),
   2 => 
   array (

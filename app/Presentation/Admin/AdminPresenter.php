@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presentation\Admin;
 
 use App\Model\AvatarStorage;
+use App\Model\UserFacade;
 use App\Presentation\SecuredPresenter;
 use Nette\Application\UI\Form;
 use Nette\Database\Table\ActiveRow;
@@ -66,9 +67,10 @@ final class AdminPresenter extends SecuredPresenter
             ->setDisabled()
             ->setDefaultValue($this->currentUserRow->phone);
 
-        $form->addText('way_of_address', 'Sapaan:')
+        $form->addSelect('way_of_address', 'Sapaan:', UserFacade::WAY_OF_ADDRESS_OPTIONS)
+            ->setPrompt('Belum ditentukan oleh super admin')
             ->setDisabled()
-            ->setDefaultValue($this->currentUserRow->way_of_address ?? 'Belum ditentukan oleh super admin');
+            ->setDefaultValue($this->currentUserRow->way_of_address);
 
         $form->addText('nickname', 'Nama Panggilan:')
             ->setRequired('Nama panggilan wajib diisi.')
