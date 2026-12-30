@@ -5,7 +5,7 @@ return array (
     'App\\Core\\RouterFactory' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Core/RouterFactory.php',
-      1 => 1798559716,
+      1 => 1798605071,
     ),
     'App\\Presentation\\Accessory\\LatteExtension' => 
     array (
@@ -83,13 +83,21 @@ return array (
     'App\\Presentation\\Admin\\AdminProfileTemplate' => 3,
     'App\\Presentation\\Admin\\AdminTemplate' => 3,
     'App\\Presentation\\AvatarPlaceholder\\Svg\\SvgPresenter' => 3,
-    'App\\Presentation\\Favicon\\Ico\\IcoPresenter' => 2,
+    'App\\Presentation\\Favicon\\Ico\\IcoPresenter' => 3,
     'App\\Presentation\\Admin\\AdminDefaultTemplate' => 3,
     'App\\Presentation\\Profile\\Html\\HtmlPresenter' => 2,
     'App\\Presentation\\Index\\Html\\HtmlPresenter' => 2,
     'App\\Presentation\\Notifications\\Html\\HtmlPresenter' => 3,
-    'App\\Presentation\\Admin\\AdminNotificationTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminNotificationTemplate' => 3,
     'App\\Presentation\\Admin\\AdminCommunityServiceReportTemplate' => 3,
+    'App\\Presentation\\Sign\\SignInTemplate' => 2,
+    'App\\Presentation\\Sign\\SignTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminNecessityReportTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminToolEquipmentTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminWorkProgramTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminRuangAreaTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminSubBidangTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminAdministratorRoleTemplate' => 2,
   ),
   2 => 
   array (

@@ -27,6 +27,12 @@ final class RouterFactory
         $router->addRoute('admin/profil', 'Admin:profile');
         $router->addRoute('admin/notifikasi', 'Admin:notification');
         $router->addRoute('admin/laporan-kerja-bakti', 'Admin:communityServiceReport');
+        $router->addRoute('admin/laporan-kebutuhan', 'Admin:necessityReport');
+        $router->addRoute('admin/peralatan-perlengkapan', 'Admin:toolEquipment');
+        $router->addRoute('admin/program-kerja', 'Admin:workProgram');
+        $router->addRoute('admin/ruang-area', 'Admin:ruangArea');
+        $router->addRoute('admin/sub-bidang', 'Admin:subBidang');
+        $router->addRoute('admin/pengurus-peran', 'Admin:administratorRole');
 
         $router->addRoute('<presenter>/<action>[/<id>]', 'Home:default');
 
