@@ -30,13 +30,15 @@ final class RouterFactory
         $router->addRoute('admin/laporan-kebutuhan', 'Admin:necessityReport');
         $router->addRoute('admin/peralatan-perlengkapan', 'Admin:toolEquipment');
         $router->addRoute('admin/program-kerja', 'Admin:workProgram');
-        $router->addRoute('admin/ruang-area', 'Admin:ruangArea');
-        $router->addRoute('admin/sub-bidang', 'Admin:subBidang');
+        $router->addRoute('admin/ruang-area', 'Admin:roomArea');
+        $router->addRoute('admin/sub-bidang', 'Admin:division');
         $router->addRoute('admin/pengurus-peran', 'Admin:administratorRole');
         // Admin Form Pages
         $router->addRoute('admin/laporan-kerja-bakti/tulis', 'AdminForms:communityServiceReport');
         $router->addRoute('admin/laporan-kebutuhan/tulis', 'AdminForms:necessityReport');
-        $router->addRoute('admin/peralatan-perlengkapan/tambahkan', 'AdminForms:toolEquipment');
+        $router->addRoute('admin/peralatan-perlengkapan/tambah', 'AdminForms:toolEquipment');
+        $router->addRoute('admin/ruang-area/tambah', 'AdminForms:roomArea');
+        $router->addRoute('admin/sub-bidang/tambah', 'AdminForms:division');
 
         $router->addRoute('<presenter>/<action>[/<id>]', 'Home:default');
 

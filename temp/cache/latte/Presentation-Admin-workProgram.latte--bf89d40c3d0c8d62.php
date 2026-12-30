@@ -67,9 +67,7 @@ final class Template_bf89d40c3d0c8d62 extends Latte\Runtime\Template
 		echo '
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
   <section class="space-y-5" data-filter-scope>
-    <div
-      class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3"
-    >
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
       <div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
           Program Kerja

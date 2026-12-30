@@ -5,7 +5,7 @@ return array (
     'App\\Core\\RouterFactory' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Core/RouterFactory.php',
-      1 => 1798626977,
+      1 => 1798633030,
     ),
     'App\\Presentation\\Accessory\\LatteExtension' => 
     array (
@@ -106,7 +106,11 @@ return array (
     'App\\Presentation\\AdminForms\\AdminFormsCommunityServiceReportTemplate' => 3,
     'App\\Presentation\\AdminForms\\AdminFormsTemplate' => 3,
     'App\\Presentation\\AdminForms\\AdminFormsNecessityReportTemplate' => 3,
-    'App\\Presentation\\AdminForms\\AdminFormsToolEquipmentTemplate' => 1,
+    'App\\Presentation\\AdminForms\\AdminFormsToolEquipmentTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminRoomAreaTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminDivisionTemplate' => 3,
+    'App\\Presentation\\AdminForms\\AdminFormsRoomAreaTemplate' => 3,
+    'App\\Presentation\\AdminForms\\AdminFormsDivisionTemplate' => 3,
   ),
   2 => 
   array (

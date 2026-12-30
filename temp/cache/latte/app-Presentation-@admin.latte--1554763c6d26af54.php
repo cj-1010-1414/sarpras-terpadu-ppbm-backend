@@ -259,21 +259,21 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
               <ul class="space-y-1">
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:ruangArea')) /* pos 185:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:roomArea')) /* pos 185:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:ruangArea') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 185:47 */;
-		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:ruangArea') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 185:148 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:roomArea') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 185:46 */;
+		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:roomArea') ? 'page' : null];
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 185:146 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg><span class="flex-1 truncate">Ruang &amp; Area</span>
                   </a>
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:subBidang')) /* pos 189:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:division')) /* pos 189:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:subBidang') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 189:47 */;
-		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:subBidang') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 189:148 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:division') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 189:46 */;
+		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:division') ? 'page' : null];
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 189:146 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"></rect><rect x="3" y="16" width="6" height="5" rx="1"></rect><rect x="15" y="16" width="6" height="5" rx="1"></rect><path d="M12 8v4"></path><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path></svg><span class="flex-1 truncate">Sub Bidang</span>
                   </a>
                 </li>
@@ -372,7 +372,9 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
         <div class="min-w-0">
           <h3 class="font-semibold text-base text-base-content">
 ';
-		$this->renderBlock('modalDeleteHeading', [], 'html') /* pos 272:13 */;
+		if ($this->hasBlock('modalDeleteHeading')) /* pos 272:13 */ {
+			$this->renderBlock('modalDeleteHeading', [], 'html') /* pos 273:15 */;
+		}
 		echo '          </h3>
           <p class="text-sm text-base-content/75 mt-1 leading-relaxed">
             Yakin ingin menghapus
@@ -399,19 +401,19 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
   </dialog>
 
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/mode.js', [], false)) /* pos 299:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/mode.js', [], false)) /* pos 301:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/admin.js', [], false)) /* pos 300:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/admin.js', [], false)) /* pos 302:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('front/netteForms.min.js', [], false)) /* pos 301:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('front/netteForms.min.js', [], false)) /* pos 303:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo "\n";
-		if ($this->hasBlock('script')) /* pos 302:3 */ {
-			$this->renderBlock('script', [], 'html') /* pos 303:5 */;
+		if ($this->hasBlock('script')) /* pos 304:3 */ {
+			$this->renderBlock('script', [], 'html') /* pos 305:5 */;
 		}
 		echo '</body>
 </html>
