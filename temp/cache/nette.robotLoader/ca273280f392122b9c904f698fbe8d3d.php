@@ -94,10 +94,10 @@ return array (
     'App\\Presentation\\Sign\\SignTemplate' => 2,
     'App\\Presentation\\Admin\\AdminNecessityReportTemplate' => 3,
     'App\\Presentation\\Admin\\AdminToolEquipmentTemplate' => 3,
-    'App\\Presentation\\Admin\\AdminWorkProgramTemplate' => 2,
-    'App\\Presentation\\Admin\\AdminRuangAreaTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminWorkProgramTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminRuangAreaTemplate' => 3,
     'App\\Presentation\\Admin\\AdminSubBidangTemplate' => 2,
-    'App\\Presentation\\Admin\\AdminAdministratorRoleTemplate' => 2,
+    'App\\Presentation\\Admin\\AdminAdministratorRoleTemplate' => 3,
   ),
   2 => 
   array (

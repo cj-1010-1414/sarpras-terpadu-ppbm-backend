@@ -22,7 +22,15 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dasbor — Portal Admin Sarpras PP. Baitul Mukhlasin Malang</title>
+  <title>';
+		if ($this->hasBlock('title')) /* pos 6:10 */ {
+			$this->renderBlock('title', [], function ($s, $type) {
+				$ʟ_fi = new LR\FilterInfo($type);
+				return LR\Helpers::convertTo($ʟ_fi, 'html/rcdata', $this->filters->filterContent('stripHtml', $ʟ_fi, $s));
+			}) /* pos 6:23 */;
+			echo ' | ';
+		}
+		echo ' Portal Admin Sarpras PP. Baitul Mukhlasin Malang</title>
   <meta name="description" content="Portal Administrasi Divisi Sarana dan Prasarana Pondok Pesantren Baitul Mukhlasin Malang." />
   <link rel="icon" type="image/png" href="';
 		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 8:43 */;
@@ -75,7 +83,13 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
           <div class="breadcrumbs text-xs sm:text-sm py-0 overflow-hidden">
             <ul>
               <li class="hidden sm:inline-flex text-base-content/60">Utama</li>
-              <li class="text-base-content font-medium">Dasbor</li>
+              <li class="text-base-content font-medium">';
+		if ($this->hasBlock('title')) /* pos 51:57 */ {
+			echo ' ';
+			$this->renderBlock('title', [], 'html') /* pos 51:71 */;
+			echo ' ';
+		}
+		echo '</li>
             </ul>
           </div>
         </div>
@@ -114,10 +128,16 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
                 <p class="font-semibold text-xs text-base-content">Atok Fakhrudin</p>
                 <p class="text-[11px] text-base-content/60">Super Power Admin · Pusat</p>
               </li>
-              <li><a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:profile')) /* pos 86:22 */;
-		echo '"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg> Profil Saya</a></li>
-              <li><a href="/admins/index.html"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg> Pengurus &amp; Peran</a></li>
+              <li>
+                <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:profile')) /* pos 87:20 */;
+		echo '"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg> Profil Saya</a>
+              </li>
+              <li>
+                <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:administratorRole')) /* pos 90:20 */;
+		echo '"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg> Pengurus &amp; Peran</a>
+              </li>
               <li class="border-t border-base-300 mt-1 pt-1">
                 <button type="button" data-modal-open="modal-logout" class="text-error hover:bg-error/10"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> Keluar</button>
               </li>
@@ -128,7 +148,7 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
 
       <!-- Area Kerja Halaman -->
 ';
-		$this->renderBlock('content', [], 'html') /* pos 97:7 */;
+		$this->renderBlock('content', [], 'html') /* pos 101:7 */;
 		echo '
       <!-- Footer Instansi -->
       <footer class="mt-auto border-t border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8 py-5 text-xs text-base-content/70">
@@ -173,11 +193,11 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
               <ul class="space-y-1">
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:')) /* pos 141:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:')) /* pos 145:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 141:38 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 145:38 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 141:130 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 145:130 */;
 		echo '>
                     <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
                     <span class="flex-1 truncate">Dasbor</span>
@@ -185,11 +205,11 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:notification')) /* pos 147:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:notification')) /* pos 151:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:notification') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 147:50 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:notification') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 151:50 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:notification') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 147:154 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 151:154 */;
 		echo '>
                     <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
                     <span class="flex-1 truncate">Notifikasi</span><span data-unread-count data-hide-zero class="badge badge-xs badge-error tabular-nums font-semibold">4</span>
@@ -203,41 +223,41 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
               <ul class="space-y-1">
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:communityServiceReport')) /* pos 159:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:communityServiceReport')) /* pos 163:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:communityServiceReport') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 159:60 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:communityServiceReport') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 163:60 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:communityServiceReport') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 159:174 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 163:174 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg><span class="flex-1 truncate">Laporan Kerja Bakti</span>
                   </a>
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:necessityReport')) /* pos 163:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:necessityReport')) /* pos 167:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:necessityReport') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 163:53 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:necessityReport') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 167:53 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:necessityReport') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 163:160 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 167:160 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M12 11v4"></path><path d="M10 13h4"></path></svg><span class="flex-1 truncate">Laporan Kebutuhan</span>
                   </a>
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:toolEquipment')) /* pos 167:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:toolEquipment')) /* pos 171:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:toolEquipment') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 167:51 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:toolEquipment') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 171:51 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:toolEquipment') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 167:156 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 171:156 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg><span class="flex-1 truncate">Peralatan &amp; Perlengkapan</span>
                   </a>
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:workProgram')) /* pos 171:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:workProgram')) /* pos 175:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:workProgram') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 171:49 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:workProgram') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 175:49 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:workProgram') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 171:152 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 175:152 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg><span class="flex-1 truncate">Program Kerja</span>
                   </a>
                 </li>
@@ -249,21 +269,21 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
               <ul class="space-y-1">
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:ruangArea')) /* pos 181:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:ruangArea')) /* pos 185:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:ruangArea') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 181:47 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:ruangArea') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 185:47 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:ruangArea') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 181:148 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 185:148 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg><span class="flex-1 truncate">Ruang &amp; Area</span>
                   </a>
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:subBidang')) /* pos 185:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:subBidang')) /* pos 189:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:subBidang') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 185:47 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:subBidang') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 189:47 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:subBidang') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 185:148 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 189:148 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"></rect><rect x="3" y="16" width="6" height="5" rx="1"></rect><rect x="15" y="16" width="6" height="5" rx="1"></rect><path d="M12 8v4"></path><path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path></svg><span class="flex-1 truncate">Sub Bidang</span>
                   </a>
                 </li>
@@ -275,21 +295,21 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
               <ul class="space-y-1">
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:profile')) /* pos 195:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:profile')) /* pos 199:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:profile') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 195:45 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:profile') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 199:45 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:profile') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 195:144 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 199:144 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span class="flex-1 truncate">Profil Saya</span>
                   </a>
                 </li>
                 <li>
                   <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:administratorRole')) /* pos 199:22 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:administratorRole')) /* pos 203:22 */;
 		echo '"';
-		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:administratorRole') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 199:55 */;
+		echo ($ʟ_tmp = array_filter(['ppbm-sidebar-link', $presenter->isLinkCurrent('Admin:administratorRole') ? 'ppbm-sidebar-link-active' : null])) ? ' class="' . LR\HtmlHelpers::escapeAttr(implode(" ", array_unique($ʟ_tmp))) . '"' : "" /* pos 203:55 */;
 		$ʟ_tmp = ['aria-current' => $presenter->isLinkCurrent('Admin:administratorRole') ? 'page' : null];
-		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 199:164 */;
+		echo Latte\Essential\Nodes\NAttrNode::attrs($ʟ_tmp, false, tag: 'a') /* pos 203:164 */;
 		echo '><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span class="flex-1 truncate">Daftar Pengurus &amp; Peran</span><span class="badge badge-xs bg-accent/15 text-accent border-accent/30 font-semibold">SA</span></a>
                 </li>
               </ul>
@@ -300,12 +320,12 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
         <!-- Ringkasan Akun & Tombol Keluar -->
         <div class="p-3 border-t border-base-300 space-y-2.5 bg-base-100">
           <a href="';
-		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:profile')) /* pos 208:14 */;
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:profile')) /* pos 212:14 */;
 		echo '" class="flex items-center gap-2.5 p-2 rounded-lg bg-base-200/70 hover:bg-base-200 border border-base-300 transition-colors">
             <div class="avatar shrink-0">
               <div class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden">
                 <img src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 211:27 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 215:27 */;
 		echo '/assets/admin/avatar-placeholder.svg" alt="Avatar pengguna" />
               </div>
             </div>
@@ -338,15 +358,15 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
   </dialog>
 
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/mode.js', [], false)) /* pos 242:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/mode.js', [], false)) /* pos 246:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/admin.js', [], false)) /* pos 243:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/admin.js', [], false)) /* pos 247:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('front/netteForms.min.js', [], false)) /* pos 244:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('front/netteForms.min.js', [], false)) /* pos 248:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
 </body>

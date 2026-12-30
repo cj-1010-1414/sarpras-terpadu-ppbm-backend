@@ -8,7 +8,7 @@ use Latte\Runtime as LR;
 final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
 {
 	public const Blocks = [
-		['content' => 'blockContent'],
+		['title' => 'blockTitle', 'content' => 'blockContent'],
 	];
 
 
@@ -21,11 +21,21 @@ final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
 			return;
 		}
 
-		$this->renderBlock('content', get_defined_vars()) /* pos 1:1 */;
+		$this->renderBlock('title', get_defined_vars()) /* pos 1:1 */;
+		echo "\n";
+		$this->renderBlock('content', get_defined_vars()) /* pos 5:1 */;
 	}
 
 
-	/** {block content} on line 1 */
+	/** {block title} on line 1 */
+	public function blockTitle(array $ʟ_args): void
+	{
+		echo '  Peralatan & Perlengkapan
+';
+	}
+
+
+	/** {block content} on line 5 */
 	public function blockContent(array $ʟ_args): void
 	{
 		echo '

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dasbor — Portal Admin Sarpras PP. Baitul Mukhlasin Malang</title>
+  <title>{ifset title}{include title|stripHtml} | {/ifset} Portal Admin Sarpras PP. Baitul Mukhlasin Malang</title>
   <meta name="description" content="Portal Administrasi Divisi Sarana dan Prasarana Pondok Pesantren Baitul Mukhlasin Malang." />
   <link rel="icon" type="image/png" href="{$basePath}/favicon.png" />
   <script>
@@ -48,7 +48,7 @@
           <div class="breadcrumbs text-xs sm:text-sm py-0 overflow-hidden">
             <ul>
               <li class="hidden sm:inline-flex text-base-content/60">Utama</li>
-              <li class="text-base-content font-medium">Dasbor</li>
+              <li class="text-base-content font-medium">{ifset title} {include title} {/ifset}</li>
             </ul>
           </div>
         </div>
@@ -83,8 +83,12 @@
                 <p class="font-semibold text-xs text-base-content">Atok Fakhrudin</p>
                 <p class="text-[11px] text-base-content/60">Super Power Admin · Pusat</p>
               </li>
-              <li><a n:href="Admin:profile"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> Profil Saya</a></li>
-              <li><a href="/admins/index.html"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Pengurus &amp; Peran</a></li>
+              <li>
+                <a n:href="Admin:profile"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> Profil Saya</a>
+              </li>
+              <li>
+                <a n:href="Admin:administratorRole"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Pengurus &amp; Peran</a>
+              </li>
               <li class="border-t border-base-300 mt-1 pt-1">
                 <button type="button" data-modal-open="modal-logout" class="text-error hover:bg-error/10"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Keluar</button>
               </li>

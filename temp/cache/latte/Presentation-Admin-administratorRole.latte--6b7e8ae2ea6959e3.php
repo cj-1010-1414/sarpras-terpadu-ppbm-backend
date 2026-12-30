@@ -8,7 +8,7 @@ use Latte\Runtime as LR;
 final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
 {
 	public const Blocks = [
-		['content' => 'blockContent'],
+		['title' => 'blockTitle', 'content' => 'blockContent'],
 	];
 
 
@@ -21,11 +21,21 @@ final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
 			return;
 		}
 
-		$this->renderBlock('content', get_defined_vars()) /* pos 1:1 */;
+		$this->renderBlock('title', get_defined_vars()) /* pos 1:1 */;
+		echo "\n";
+		$this->renderBlock('content', get_defined_vars()) /* pos 5:1 */;
 	}
 
 
-	/** {block content} on line 1 */
+	/** {block title} on line 1 */
+	public function blockTitle(array $ʟ_args): void
+	{
+		echo '  Daftar Pengurus & Peran
+';
+	}
+
+
+	/** {block content} on line 5 */
 	public function blockContent(array $ʟ_args): void
 	{
 		extract($this->params);
@@ -177,7 +187,7 @@ final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
                       class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
                     >
                       <img src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 147:33 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 151:33 */;
 		echo '/assets/admin/avatar-placeholder.svg" alt="Avatar" />
                     </div>
                   </div>
@@ -250,7 +260,7 @@ final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
                       class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
                     >
                       <img src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 221:33 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 225:33 */;
 		echo '/assets/admin/avatar-placeholder.svg" alt="Avatar" />
                     </div>
                   </div>
@@ -335,7 +345,7 @@ final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
                       class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
                     >
                       <img src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 310:33 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 314:33 */;
 		echo '/assets/admin/avatar-placeholder.svg" alt="Avatar" />
                     </div>
                   </div>
@@ -428,7 +438,7 @@ final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
                       class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
                     >
                       <img src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 409:33 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 413:33 */;
 		echo '/assets/admin/avatar-placeholder.svg" alt="Avatar" />
                     </div>
                   </div>
@@ -503,7 +513,7 @@ final class Template_6b7e8ae2ea6959e3 extends Latte\Runtime\Template
                       class="w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden"
                     >
                       <img src="';
-		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 485:33 */;
+		echo LR\HtmlHelpers::escapeAttr($basePath) /* pos 489:33 */;
 		echo '/assets/admin/avatar-placeholder.svg" alt="Avatar" />
                     </div>
                   </div>
