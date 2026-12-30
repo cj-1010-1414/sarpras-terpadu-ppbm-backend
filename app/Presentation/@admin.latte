@@ -25,7 +25,7 @@
   {asset? 'main.js'}
 </head>
 <body class="min-h-screen antialiased bg-base-200 text-base-content">
-  <!-- Notifikasi Toast Melayang Atas-Tengah (Tanpa Injeksi HTML) -->
+  {* Notifikasi Toast Melayang Atas-Tengah (Tanpa Injeksi HTML) *}
   <div id="ppbm-toast" class="toast toast-top toast-center z-50 hidden max-w-md w-full px-4" role="status" aria-live="polite">
     <div id="ppbm-toast-alert" class="alert border border-base-300 bg-base-100 text-base-content text-sm shadow-sm flex items-center gap-2 py-2.5 px-4">
       <span id="ppbm-toast-text" class="flex-1"></span>
@@ -33,13 +33,13 @@
     </div>
   </div>
 
-  <!-- Layout Utama Drawer Responsif (Markup Berdiri Sendiri di Setiap Halaman) -->
+  {* Layout Utama Drawer Responsif (Markup Berdiri Sendiri di Setiap Halaman) *}
   <div class="drawer lg:drawer-open min-h-screen">
     <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
 
-    <!-- Konten Utama -->
+    {* Konten Utama *}
     <div class="drawer-content flex flex-col min-h-screen min-w-0">
-      <!-- Top Navbar -->
+      {* Top Navbar *}
       <header class="navbar bg-base-100/95 backdrop-blur border-b border-base-300 sticky top-0 z-30 px-3 sm:px-5 lg:px-7 min-h-[60px]">
         <div class="flex-1 flex items-center gap-2 min-w-0">
           <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Buka menu navigasi">
@@ -53,19 +53,19 @@
           </div>
         </div>
         <div class="flex-none flex items-center gap-1.5 sm:gap-2">
-          <!-- Tombol Ganti Tema Terang / Gelap -->
+          {* Tombol Ganti Tema Terang / Gelap *}
           <button type="button" data-theme-toggle class="btn btn-ghost btn-sm btn-square border border-transparent hover:border-base-300" aria-label="Ubah tema warna" title="Beralih mode tema">
             <svg class="w-[18px] h-[18px] ppbm-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="w-[18px] h-[18px] ppbm-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
 
-          <!-- Tautan Notifikasi -->
+          {* Tautan Notifikasi *}
           <a n:href="Admin:notification" class="btn btn-ghost btn-sm btn-square relative border border-transparent hover:border-base-300" aria-label="Lihat notifikasi">
             <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span data-unread-count data-hide-zero class="badge badge-error badge-xs text-[10px] font-semibold absolute -top-0.5 -right-0.5 px-1 min-w-[16px] h-[16px] tabular-nums">4</span>
           </a>
 
-          <!-- Dropdown Akun Pengurus -->
+          {* Dropdown Akun Pengurus *}
           <div class="dropdown dropdown-end">
             <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-2 px-1.5 sm:px-2 border border-transparent hover:border-base-300">
               <div class="avatar">
@@ -97,10 +97,10 @@
         </div>
       </header>
 
-      <!-- Area Kerja Halaman -->
+      {* Area Kerja Halaman *}
       {include content}
 
-      <!-- Footer Instansi -->
+      {* Footer Instansi *}
       <footer class="mt-auto border-t border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8 py-5 text-xs text-base-content/70">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="space-y-1">
@@ -115,7 +115,7 @@
       </footer>
     </div>
 
-    <!-- Sidebar Navigasi Kiri (Markup Penuh Berdiri Sendiri) -->
+    {* Sidebar Navigasi Kiri (Markup Penuh Berdiri Sendiri) *}
     <div class="drawer-side z-40">
       <label for="admin-drawer" aria-label="Tutup navigasi" class="drawer-overlay"></label>
       <aside class="w-64 min-h-full bg-base-100 border-r border-base-300 flex flex-col justify-between">
@@ -228,7 +228,7 @@
     </div>
   </div>
 
-  <!-- Modal Konfirmasi Keluar -->
+  {* Modal Konfirmasi Keluar *}
   <dialog id="modal-logout" class="modal modal-bottom sm:modal-middle">
     <div class="modal-box ppbm-card max-w-sm shadow-lg">
       <h3 class="font-semibold text-base">Akhiri Sesi Portal?</h3>
@@ -243,8 +243,64 @@
     <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
   </dialog>
 
+  {* Modal Konfirmasi Hapus *}
+  <dialog
+    id="modal-confirm-delete"
+    class="modal modal-bottom sm:modal-middle"
+  >
+    <div class="modal-box ppbm-card shadow-lg max-w-md">
+      <div class="flex items-start gap-3">
+        <div
+          class="w-10 h-10 rounded-lg bg-error/15 text-error flex items-center justify-center shrink-0"
+        >
+          <svg
+            class="w-3.5 h-3.5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-semibold text-base text-base-content">
+            {include modalDeleteHeading}
+          </h3>
+          <p class="text-sm text-base-content/75 mt-1 leading-relaxed">
+            Yakin ingin menghapus
+            <strong id="confirm-delete-name" class="text-base-content"
+              >entri ini</strong
+            >? Tindakan ini tidak dapat dibatalkan setelah terhubung ke basis
+            data.
+          </p>
+        </div>
+      </div>
+      <div class="modal-action mt-5">
+        <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirm-delete-submit"
+          class="btn btn-sm btn-error"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+  </dialog>
+
   {asset 'admin/mode.js'}
   {asset 'admin/admin.js'}
   {asset 'front/netteForms.min.js'}
+  {ifset script}
+    {include script}
+  {/ifset}
 </body>
 </html>

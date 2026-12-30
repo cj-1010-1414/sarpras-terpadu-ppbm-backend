@@ -8,7 +8,7 @@ use Latte\Runtime as LR;
 final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
 {
 	public const Blocks = [
-		['title' => 'blockTitle', 'content' => 'blockContent'],
+		['title' => 'blockTitle', 'modalDeleteHeading' => 'blockModalDeleteHeading', 'content' => 'blockContent'],
 	];
 
 
@@ -23,7 +23,9 @@ final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
 
 		$this->renderBlock('title', get_defined_vars()) /* pos 1:1 */;
 		echo "\n";
-		$this->renderBlock('content', get_defined_vars()) /* pos 5:1 */;
+		$this->renderBlock('modalDeleteHeading', get_defined_vars()) /* pos 5:1 */;
+		echo "\n";
+		$this->renderBlock('content', get_defined_vars()) /* pos 9:1 */;
 	}
 
 
@@ -35,9 +37,21 @@ final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
 	}
 
 
-	/** {block content} on line 5 */
+	/** {block modalDeleteHeading} on line 5 */
+	public function blockModalDeleteHeading(array $ʟ_args): void
+	{
+		echo '  Konfirmasi Hapus Peralatan / Perlengkapan
+';
+	}
+
+
+	/** {block content} on line 9 */
 	public function blockContent(array $ʟ_args): void
 	{
+		extract($this->params);
+		extract($ʟ_args);
+		unset($ʟ_args);
+
 		echo '
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
   <section class="space-y-5" data-filter-scope>
@@ -53,10 +67,12 @@ final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
           penanggung jawab berbasis koordinator lokasi.
         </p>
       </div>
-      <a
-        href="/equipment/form.html"
+      <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('AdminForms:toolEquipment')) /* pos 26:9 */;
+		echo '"
         class="btn btn-sm btn-primary gap-1.5 shrink-0"
-        ><svg
+        >
+        <svg
           class="w-4 h-4 shrink-0"
           viewBox="0 0 24 24"
           fill="none"
@@ -67,7 +83,8 @@ final class Template_2b48e56d11bb2132 extends Latte\Runtime\Template
           <path d="M12 5v14"></path>
           <path d="M5 12h14"></path>
         </svg>
-        Tambah Peralatan</a>
+        Tambah Peralatan
+      </a>
     </div>
 
     <div

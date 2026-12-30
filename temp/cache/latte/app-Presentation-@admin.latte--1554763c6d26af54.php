@@ -60,7 +60,6 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
 		}echo '
 </head>
 <body class="min-h-screen antialiased bg-base-200 text-base-content">
-  <!-- Notifikasi Toast Melayang Atas-Tengah (Tanpa Injeksi HTML) -->
   <div id="ppbm-toast" class="toast toast-top toast-center z-50 hidden max-w-md w-full px-4" role="status" aria-live="polite">
     <div id="ppbm-toast-alert" class="alert border border-base-300 bg-base-100 text-base-content text-sm shadow-sm flex items-center gap-2 py-2.5 px-4">
       <span id="ppbm-toast-text" class="flex-1"></span>
@@ -68,13 +67,10 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
     </div>
   </div>
 
-  <!-- Layout Utama Drawer Responsif (Markup Berdiri Sendiri di Setiap Halaman) -->
   <div class="drawer lg:drawer-open min-h-screen">
     <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
 
-    <!-- Konten Utama -->
     <div class="drawer-content flex flex-col min-h-screen min-w-0">
-      <!-- Top Navbar -->
       <header class="navbar bg-base-100/95 backdrop-blur border-b border-base-300 sticky top-0 z-30 px-3 sm:px-5 lg:px-7 min-h-[60px]">
         <div class="flex-1 flex items-center gap-2 min-w-0">
           <label for="admin-drawer" class="btn btn-ghost btn-square btn-sm lg:hidden" aria-label="Buka menu navigasi">
@@ -94,13 +90,11 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
           </div>
         </div>
         <div class="flex-none flex items-center gap-1.5 sm:gap-2">
-          <!-- Tombol Ganti Tema Terang / Gelap -->
           <button type="button" data-theme-toggle class="btn btn-ghost btn-sm btn-square border border-transparent hover:border-base-300" aria-label="Ubah tema warna" title="Beralih mode tema">
             <svg class="w-[18px] h-[18px] ppbm-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
             <svg class="w-[18px] h-[18px] ppbm-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           </button>
 
-          <!-- Tautan Notifikasi -->
           <a href="';
 		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('Admin:notification')) /* pos 63:14 */;
 		echo '" class="btn btn-ghost btn-sm btn-square relative border border-transparent hover:border-base-300" aria-label="Lihat notifikasi">
@@ -108,7 +102,6 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
             <span data-unread-count data-hide-zero class="badge badge-error badge-xs text-[10px] font-semibold absolute -top-0.5 -right-0.5 px-1 min-w-[16px] h-[16px] tabular-nums">4</span>
           </a>
 
-          <!-- Dropdown Akun Pengurus -->
           <div class="dropdown dropdown-end">
             <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-2 px-1.5 sm:px-2 border border-transparent hover:border-base-300">
               <div class="avatar">
@@ -146,11 +139,9 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
         </div>
       </header>
 
-      <!-- Area Kerja Halaman -->
 ';
 		$this->renderBlock('content', [], 'html') /* pos 101:7 */;
 		echo '
-      <!-- Footer Instansi -->
       <footer class="mt-auto border-t border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8 py-5 text-xs text-base-content/70">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="space-y-1">
@@ -165,7 +156,6 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
       </footer>
     </div>
 
-    <!-- Sidebar Navigasi Kiri (Markup Penuh Berdiri Sendiri) -->
     <div class="drawer-side z-40">
       <label for="admin-drawer" aria-label="Tutup navigasi" class="drawer-overlay"></label>
       <aside class="w-64 min-h-full bg-base-100 border-r border-base-300 flex flex-col justify-between">
@@ -342,7 +332,6 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
     </div>
   </div>
 
-  <!-- Modal Konfirmasi Keluar -->
   <dialog id="modal-logout" class="modal modal-bottom sm:modal-middle">
     <div class="modal-box ppbm-card max-w-sm shadow-lg">
       <h3 class="font-semibold text-base">Akhiri Sesi Portal?</h3>
@@ -357,19 +346,74 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
     <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
   </dialog>
 
+  <dialog
+    id="modal-confirm-delete"
+    class="modal modal-bottom sm:modal-middle"
+  >
+    <div class="modal-box ppbm-card shadow-lg max-w-md">
+      <div class="flex items-start gap-3">
+        <div
+          class="w-10 h-10 rounded-lg bg-error/15 text-error flex items-center justify-center shrink-0"
+        >
+          <svg
+            class="w-3.5 h-3.5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-semibold text-base text-base-content">
+';
+		$this->renderBlock('modalDeleteHeading', [], 'html') /* pos 272:13 */;
+		echo '          </h3>
+          <p class="text-sm text-base-content/75 mt-1 leading-relaxed">
+            Yakin ingin menghapus
+            <strong id="confirm-delete-name" class="text-base-content"
+              >entri ini</strong>? Tindakan ini tidak dapat dibatalkan setelah terhubung ke basis
+            data.
+          </p>
+        </div>
+      </div>
+      <div class="modal-action mt-5">
+        <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirm-delete-submit"
+          class="btn btn-sm btn-error"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+  </dialog>
+
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/mode.js', [], false)) /* pos 246:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/mode.js', [], false)) /* pos 299:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/admin.js', [], false)) /* pos 247:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/admin.js', [], false)) /* pos 300:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('front/netteForms.min.js', [], false)) /* pos 248:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('front/netteForms.min.js', [], false)) /* pos 301:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
-		}echo '
-</body>
+		}echo "\n";
+		if ($this->hasBlock('script')) /* pos 302:3 */ {
+			$this->renderBlock('script', [], 'html') /* pos 303:5 */;
+		}
+		echo '</body>
 </html>
 ';
 	}

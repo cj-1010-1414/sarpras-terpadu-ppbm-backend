@@ -8,7 +8,7 @@ use Latte\Runtime as LR;
 final class Template_bf89d40c3d0c8d62 extends Latte\Runtime\Template
 {
 	public const Blocks = [
-		['title' => 'blockTitle', 'content' => 'blockContent'],
+		['title' => 'blockTitle', 'script' => 'blockScript', 'modalDeleteHeading' => 'blockModalDeleteHeading', 'content' => 'blockContent'],
 	];
 
 
@@ -23,7 +23,11 @@ final class Template_bf89d40c3d0c8d62 extends Latte\Runtime\Template
 
 		$this->renderBlock('title', get_defined_vars()) /* pos 1:1 */;
 		echo "\n";
-		$this->renderBlock('content', get_defined_vars()) /* pos 5:1 */;
+		$this->renderBlock('script', get_defined_vars()) /* pos 5:1 */;
+		echo "\n";
+		$this->renderBlock('modalDeleteHeading', get_defined_vars()) /* pos 9:1 */;
+		echo "\n";
+		$this->renderBlock('content', get_defined_vars()) /* pos 13:1 */;
 	}
 
 
@@ -35,7 +39,29 @@ final class Template_bf89d40c3d0c8d62 extends Latte\Runtime\Template
 	}
 
 
-	/** {block content} on line 5 */
+	/** {block script} on line 5 */
+	public function blockScript(array $ʟ_args): void
+	{
+		extract($this->params);
+		extract($ʟ_args);
+		unset($ʟ_args);
+
+		echo '  ';
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/work-program.js', [], false)) /* pos 6:3 */ {
+			echo $this->global->assets->renderAsset($ʟ_tmp);
+		}echo "\n";
+	}
+
+
+	/** {block modalDeleteHeading} on line 9 */
+	public function blockModalDeleteHeading(array $ʟ_args): void
+	{
+		echo '  Konfirmasi Hapus Program Kerja
+';
+	}
+
+
+	/** {block content} on line 13 */
 	public function blockContent(array $ʟ_args): void
 	{
 		echo '
@@ -663,6 +689,232 @@ final class Template_bf89d40c3d0c8d62 extends Latte\Runtime\Template
     </div>
   </section>
 </main>
+
+<dialog id="modal-work-program" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box ppbm-card max-w-2xl shadow-lg p-0 overflow-hidden">
+    <div
+      class="px-5 py-4 border-b border-base-300 flex items-center justify-between gap-2"
+    >
+      <h3 data-wp-modal-title class="font-bold text-base">
+        Tambah Program Kerja Baru
+      </h3>
+      <button
+        type="button"
+        class="btn btn-sm btn-ghost btn-square"
+        data-modal-close
+        aria-label="Tutup modal"
+      >
+        ✕
+      </button>
+    </div>
+    <form class="p-5 space-y-4 max-h-[75vh] overflow-y-auto ppbm-scroll">
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend text-xs font-semibold">
+          Nama Program Kerja <span class="text-error">*</span>
+        </legend>
+        <input
+          id="wp-name"
+          type="text"
+          name="name"
+          placeholder="Contoh: Rehabilitasi Atap Selasar Timur"
+          class="input input-sm w-full border-base-300 bg-base-100"
+          required
+        />
+      </fieldset>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Bidang Aktivitas <span class="text-error">*</span>
+          </legend>
+          <select
+            id="wp-bidang"
+            name="bidang"
+            class="select select-sm w-full border-base-300 bg-base-100"
+            required
+          >
+            <option value="Pembangunan & Renovasi">
+              Pembangunan &amp; Renovasi
+            </option>
+            <option value="Kelistrikan & Penerangan">
+              Kelistrikan &amp; Penerangan
+            </option>
+            <option value="Air & Sanitasi">Air &amp; Sanitasi</option>
+            <option value="Kebersihan & Lingkungan">
+              Kebersihan &amp; Lingkungan
+            </option>
+            <option value="Pemeliharaan Inventaris">
+              Pemeliharaan Inventaris
+            </option>
+            <option value="Logistik & Pengadaan">
+              Logistik &amp; Pengadaan
+            </option>
+          </select>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Sifat Program <span class="text-error">*</span>
+          </legend>
+          <select
+            id="wp-sifat"
+            name="sifat"
+            class="select select-sm w-full border-base-300 bg-base-100"
+            required
+          >
+            <option value="Rutin">Rutin</option>
+            <option value="Pemeliharaan">Pemeliharaan</option>
+            <option value="Pengembangan">Pengembangan</option>
+            <option value="Insidental">Insidental</option>
+          </select>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Skala Kegiatan <span class="text-error">*</span>
+          </legend>
+          <select
+            id="wp-skala"
+            name="skala"
+            class="select select-sm w-full border-base-300 bg-base-100"
+            required
+          >
+            <option value="Kecil">Kecil</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Besar">Besar</option>
+          </select>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Status Kegiatan <span class="text-error">*</span>
+          </legend>
+          <select
+            id="wp-status"
+            name="status"
+            class="select select-sm w-full border-base-300 bg-base-100"
+            required
+          >
+            <option value="Direncanakan">Direncanakan</option>
+            <option value="Berjalan">Berjalan</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Tertunda">Tertunda</option>
+          </select>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Divisi Penanggung Jawab
+          </legend>
+          <select
+            id="wp-divisi"
+            name="division_id"
+            class="select select-sm w-full border-base-300 bg-base-100"
+          >
+            <option value="DIV-01">Bangunan &amp; Renovasi</option>
+            <option value="DIV-02">Kelistrikan &amp; Penerangan</option>
+            <option value="DIV-03">Air &amp; Sanitasi</option>
+            <option value="DIV-04">Inventaris &amp; Gudang</option>
+          </select>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Ruang / Area Terkait
+          </legend>
+          <select
+            id="wp-ruang"
+            name="room_id"
+            class="select select-sm w-full border-base-300 bg-base-100"
+          >
+            <option value="R-01">Masjid Utama</option>
+            <option value="R-02">Gedung Asrama Putra</option>
+            <option value="R-03">Aula Serbaguna</option>
+            <option value="R-04">Gudang Sarpras</option>
+          </select>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Tanggal Mulai
+          </legend>
+          <input
+            id="wp-start"
+            type="date"
+            name="start_date"
+            class="input input-sm w-full border-base-300 bg-base-100 tabular-nums"
+          />
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Target Selesai
+          </legend>
+          <input
+            id="wp-end"
+            type="date"
+            name="end_date"
+            class="input input-sm w-full border-base-300 bg-base-100 tabular-nums"
+          />
+        </fieldset>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Estimasi Anggaran (Rp)
+          </legend>
+          <input
+            id="wp-budget"
+            type="number"
+            name="budget"
+            min="0"
+            step="10000"
+            placeholder="0"
+            class="input input-sm w-full border-base-300 bg-base-100 tabular-nums"
+          />
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend
+            class="fieldset-legend text-xs font-semibold flex justify-between w-full"
+          >
+            <span>Progres Capaian</span>
+            <strong id="wp-progress-value" class="text-primary tabular-nums"
+              >0%</strong>
+          </legend>
+          <input
+            id="wp-progress"
+            type="range"
+            name="progress"
+            min="0"
+            max="100"
+            value="0"
+            class="range range-xs range-primary mt-2"
+          />
+        </fieldset>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend text-xs font-semibold">
+          Uraian &amp; Target Capaian
+        </legend>
+        <textarea
+          id="wp-desc"
+          name="description"
+          rows="3"
+          placeholder="Jelaskan rincian kegiatan, indikator selesai, dan pihak terkait…"
+          class="textarea w-full border-base-300 bg-base-100 text-sm"
+        ></textarea>
+      </fieldset>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-base-300">
+        <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+          Batal
+        </button>
+        <button type="submit" class="btn btn-sm btn-primary px-5">
+          Simpan Program Kerja
+        </button>
+      </div>
+    </form>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+</dialog>
 ';
 	}
 }

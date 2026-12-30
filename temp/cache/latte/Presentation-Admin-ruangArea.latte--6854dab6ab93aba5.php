@@ -8,7 +8,7 @@ use Latte\Runtime as LR;
 final class Template_6854dab6ab93aba5 extends Latte\Runtime\Template
 {
 	public const Blocks = [
-		['title' => 'blockTitle', 'content' => 'blockContent'],
+		['title' => 'blockTitle', 'modalDeleteHeading' => 'blockModalDeleteHeading', 'content' => 'blockContent'],
 	];
 
 
@@ -23,7 +23,9 @@ final class Template_6854dab6ab93aba5 extends Latte\Runtime\Template
 
 		$this->renderBlock('title', get_defined_vars()) /* pos 1:1 */;
 		echo "\n";
-		$this->renderBlock('content', get_defined_vars()) /* pos 5:1 */;
+		$this->renderBlock('modalDeleteHeading', get_defined_vars()) /* pos 5:1 */;
+		echo "\n";
+		$this->renderBlock('content', get_defined_vars()) /* pos 9:1 */;
 	}
 
 
@@ -35,7 +37,15 @@ final class Template_6854dab6ab93aba5 extends Latte\Runtime\Template
 	}
 
 
-	/** {block content} on line 5 */
+	/** {block modalDeleteHeading} on line 5 */
+	public function blockModalDeleteHeading(array $ʟ_args): void
+	{
+		echo '  Konfirmasi Hapus Ruang / Area
+';
+	}
+
+
+	/** {block content} on line 9 */
 	public function blockContent(array $ʟ_args): void
 	{
 		echo '

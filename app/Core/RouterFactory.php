@@ -36,6 +36,7 @@ final class RouterFactory
         // Admin Form Pages
         $router->addRoute('admin/laporan-kerja-bakti/tulis', 'AdminForms:communityServiceReport');
         $router->addRoute('admin/laporan-kebutuhan/tulis', 'AdminForms:necessityReport');
+        $router->addRoute('admin/peralatan-perlengkapan/tambahkan', 'AdminForms:toolEquipment');
 
         $router->addRoute('<presenter>/<action>[/<id>]', 'Home:default');
 
