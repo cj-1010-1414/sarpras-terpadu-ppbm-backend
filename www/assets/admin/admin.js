@@ -411,6 +411,14 @@ function initBlogPreviewModal() {
   });
 }
 
+function initFormErrorScroll() {
+  const errorBox = document.querySelector("[data-form-error]");
+
+  if (errorBox) {
+    errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initToastClose();
   initDrawerUx();
@@ -422,4 +430,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initAdminRoleModal();
   initCoordinatorLockToggle();
   initBlogPreviewModal();
+  initFormErrorScroll();
 });

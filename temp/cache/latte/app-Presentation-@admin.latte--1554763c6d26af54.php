@@ -50,7 +50,7 @@ final class Template_1554763c6d26af54 extends Latte\Runtime\Template
   </script>
 
   ';
-		if ($ʟ_tmp = $this->global->assets->resolve('admin/main-CcolA7c8.css', [], false)) /* pos 23:3 */ {
+		if ($ʟ_tmp = $this->global->assets->resolve('admin/style.css', [], false)) /* pos 23:3 */ {
 			echo $this->global->assets->renderAsset($ʟ_tmp);
 		}echo '
 

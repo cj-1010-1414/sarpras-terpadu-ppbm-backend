@@ -4,11 +4,11 @@
 
 {block content}
 
-<div n:if="$presenter['profileForm']->ownErrors">
-    <p n:foreach="$presenter['profileForm']->ownErrors as $error">{$error}</p>
-</div>
-
 {*
+{if $presenter['profileForm']->ownErrors}
+  <p n:foreach="$presenter['profileForm']->ownErrors as $error">{$error}</p>
+{/if}
+
 <form n:name="profileForm"> <!-- wes -->
     <div>
         <img n:if="$userRow->avatar_path" src="{$basePath}/{$userRow->avatar_path}" alt="Foto Profil">
@@ -153,6 +153,40 @@
             <h2 class="font-semibold text-base">Data Profil Wajib</h2>
             <p class="text-xs text-base-content/60">Tanda <span class="text-error">*</span> menandakan kolom wajib diisi.</p>
           </div>
+
+          {* Server Error Information *}
+          {if $presenter['profileForm']->ownErrors}
+            {var $ownErrors = array_values($presenter['profileForm']->ownErrors)}
+            <div
+              role="alert"
+              data-form-error
+              class="alert bg-error/10 border border-error/35 text-base-content rounded-lg flex items-start gap-3 p-3.5 text-sm"
+            >
+              <span
+                class="w-8 h-8 rounded-lg bg-error/15 text-error border border-error/30 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+              </span>
+
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold text-xs sm:text-sm text-base-content leading-snug">
+                  Perubahan belum dapat disimpan
+                </p>
+                {if count($ownErrors) === 1}
+                  <p class="text-xs text-base-content/80 mt-0.5 leading-relaxed">{$ownErrors[0]}</p>
+                {else}
+                  <ul class="mt-1.5 space-y-1 list-disc list-inside text-xs text-base-content/80 leading-relaxed">
+                    <li n:foreach="$ownErrors as $error">{$error}</li>
+                  </ul>
+                {/if}
+              </div>
+            </div>
+          {/if}
 
           <fieldset class="fieldset">
             <legend class="fieldset-legend text-xs font-semibold">Foto Profil / Avatar <span class="text-error">*</span></legend>
