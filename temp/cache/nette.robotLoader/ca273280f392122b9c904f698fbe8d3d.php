@@ -5,7 +5,7 @@ return array (
     'App\\Core\\RouterFactory' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Core/RouterFactory.php',
-      1 => 1798605071,
+      1 => 1798610777,
     ),
     'App\\Presentation\\Accessory\\LatteExtension' => 
     array (
@@ -52,6 +52,11 @@ return array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/UserManagement/UserManagementPresenter.php',
       1 => 1798216463,
     ),
+    'App\\Presentation\\AdminForms\\AdminFormsPresenter' => 
+    array (
+      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/AdminForms/AdminFormsPresenter.php',
+      1 => 1798610316,
+    ),
     'App\\Bootstrap' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Bootstrap.php',
@@ -76,10 +81,10 @@ return array (
   1 => 
   array (
     'bool' => 3,
-    'array' => 2,
-    'string' => 1,
-    'object' => 1,
-    'null' => 1,
+    'array' => 3,
+    'string' => 2,
+    'object' => 2,
+    'null' => 2,
     'App\\Presentation\\Admin\\AdminProfileTemplate' => 3,
     'App\\Presentation\\Admin\\AdminTemplate' => 3,
     'App\\Presentation\\AvatarPlaceholder\\Svg\\SvgPresenter' => 3,
@@ -98,6 +103,9 @@ return array (
     'App\\Presentation\\Admin\\AdminRuangAreaTemplate' => 3,
     'App\\Presentation\\Admin\\AdminSubBidangTemplate' => 2,
     'App\\Presentation\\Admin\\AdminAdministratorRoleTemplate' => 3,
+    'App\\Presentation\\AdminForms\\AdminFormsCommunityServiceReportTemplate' => 3,
+    'App\\Presentation\\AdminForms\\AdminFormsTemplate' => 3,
+    'App\\Presentation\\AdminForms\\AdminFormsNecessityReportTemplate' => 1,
   ),
   2 => 
   array (

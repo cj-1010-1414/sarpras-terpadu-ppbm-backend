@@ -33,6 +33,9 @@ final class RouterFactory
         $router->addRoute('admin/ruang-area', 'Admin:ruangArea');
         $router->addRoute('admin/sub-bidang', 'Admin:subBidang');
         $router->addRoute('admin/pengurus-peran', 'Admin:administratorRole');
+        // Admin Form Pages
+        $router->addRoute('admin/laporan-kerja-bakti/tulis', 'AdminForms:communityServiceReport');
+        $router->addRoute('admin/laporan-kebutuhan/tulis', 'AdminForms:necessityReport');
 
         $router->addRoute('<presenter>/<action>[/<id>]', 'Home:default');
 

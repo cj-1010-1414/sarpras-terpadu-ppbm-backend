@@ -58,8 +58,12 @@ final class Template_5fdce375f6d69bb9 extends Latte\Runtime\Template
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <a href="/blog/form.html" class="btn btn-sm btn-primary gap-1.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> Tulis Laporan Harian</a>
-        <a href="/necessity/form.html" class="btn btn-sm btn-outline border-base-300 bg-base-100 gap-1.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> Lapor Kebutuhan</a>
+        <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('AdminForms:communityServiceReport')) /* pos 22:12 */;
+		echo '" class="btn btn-sm btn-primary gap-1.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> Tulis Laporan Harian</a>
+        <a href="';
+		echo LR\HtmlHelpers::escapeAttr($this->global->uiControl->link('AdminForms:necessityReport')) /* pos 23:12 */;
+		echo '" class="btn btn-sm btn-outline border-base-300 bg-base-100 gap-1.5"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> Lapor Kebutuhan</a>
       </div>
     </div>
 
