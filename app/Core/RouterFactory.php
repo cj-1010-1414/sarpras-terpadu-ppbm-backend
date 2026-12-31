@@ -40,7 +40,12 @@ final class RouterFactory
         $router->addRoute('admin/ruang-area/tambah', 'AdminForms:roomArea');
         $router->addRoute('admin/sub-bidang/tambah', 'AdminForms:division');
 
-        $router->addRoute('<presenter>/<action>[/<id>]', 'Home:default');
+        // Front Pages
+        $router->addRoute('', 'Front:default');
+        $router->addRoute('struktur-kepengurusan', 'Front:organizationalStructure');
+
+        // Catch All Routes
+        $router->addRoute('<presenter>/<action>[/<id>]', 'Front:default');
 
         return $router;
     }

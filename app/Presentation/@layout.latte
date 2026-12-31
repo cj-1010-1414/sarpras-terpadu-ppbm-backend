@@ -14,12 +14,12 @@
   </head>
 
   <body class="bg-base-100 text-base-content min-h-screen">
-  	<!-- Floating Top-Center Toast Container -->
+  	{* Floating Top-Center Toast Container *}
   	<div
   	  n:foreach="$flashes as $flash"
   		n:class="'flash toast toast-top toast-center z-50 w-full max-w-md whitespace-normal pointer-events-none', $flash->type"
   	>
-      <!-- Informational Toast (auto-dismiss after 5 seconds) -->
+      {* Informational Toast (auto-dismiss after 5 seconds) *}
       <div
         role="status"
         aria-live="polite"
@@ -76,19 +76,19 @@
       </div>
   	</div>
 
-  	<!-- NAVBAR -->
+  	{* NAVBAR *}
     <header
       class="sticky top-0 z-40 bg-base-100/95 backdrop-blur border-b border-base-300"
     >
       <div class="navbar max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 gap-2">
-        <!-- START: Logo & Brand -->
+        {* START: Logo & Brand *}
         <div class="navbar-start gap-2 w-auto shrink-0">
           <a
             href="/"
             class="flex items-center gap-2.5 rounded-field px-1 py-1 hover:bg-base-200 transition-colors"
           >
             <img
-              src="{$basePath}/assets/logo-ppbm-ColsEFsA.png"
+              src="{$basePath}/assets/logo-ppbm.png"
               alt="Logo Pondok Pesantren Baitul Mukhlasin"
               class="size-9 sm:size-10 object-contain shrink-0"
             />
@@ -105,7 +105,7 @@
           </a>
         </div>
 
-        <!-- CENTER: Desktop Navigation (>= lg) -->
+        {* CENTER: Desktop Navigation (>= lg) *}
         <nav
           aria-label="Navigasi utama"
           class="navbar-center hidden lg:flex flex-1 justify-center items-center gap-1"
@@ -126,7 +126,7 @@
             Kebutuhan
           </a>
 
-          <!-- Dropdown: Inventaris -->
+          {* Dropdown: Inventaris *}
           <div class="dropdown">
             <div
               tabindex="0"
@@ -163,7 +163,7 @@
             </ul>
           </div>
 
-          <!-- Dropdown: Lainnya -->
+          {* Dropdown: Lainnya *}
           <div class="dropdown dropdown-end">
             <div
               tabindex="0"
@@ -195,7 +195,7 @@
                 </a>
               </li>
               <li>
-                <a href="/pages/struktur-kepengurusan/">
+                <a n:href="Front:organizationalStructure">
                   Struktur Kepengurusan
                 </a>
               </li>
@@ -211,11 +211,11 @@
           </div>
         </nav>
 
-        <!-- END: Theme Choice, Notifications, Masuk, Profile / Mobile Menu -->
+        {* END: Theme Choice, Notifications, Masuk, Profile / Mobile Menu *}
         <div
           class="navbar-end gap-1 sm:gap-1.5 flex-1 lg:flex-none w-auto justify-end shrink-0"
         >
-          <!-- Theme Selector Dropdown (Light / Dark) -->
+          {* Theme Selector Dropdown (Light / Dark) *}
           <div class="dropdown dropdown-end">
             <div
               tabindex="0"
@@ -224,7 +224,7 @@
               aria-label="Pilih tema tampilan"
               title="Pilih tema"
             >
-              <!-- Sun icon (shown in light mode) -->
+              {* Sun icon (shown in light mode) *}
               <svg
                 id="theme-icon-light"
                 xmlns="http://www.w3.org/2000/svg"
@@ -241,7 +241,7 @@
                   d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
                 />
               </svg>
-              <!-- Moon icon (shown in dark mode) -->
+              {* Moon icon (shown in dark mode) *}
               <svg
                 id="theme-icon-dark"
                 xmlns="http://www.w3.org/2000/svg"
@@ -349,7 +349,7 @@
             </ul>
           </div>
 
-          <!-- Notifications Drawer Trigger -->
+          {* Notifications Drawer Trigger *}
           <label
             for="drawer-notification"
             class="btn btn-ghost btn-circle btn-sm sm:btn-md"
@@ -382,7 +382,7 @@
           </label>
 
           {if !$user->isLoggedIn()}
-            <!-- Desktop Internal Login Link (>= lg) -->
+            {* Desktop Internal Login Link (>= lg) *}
             <a
               n:href="Sign:in"
               title="Khusus pengurus internal Sarpras Pusat"
@@ -417,7 +417,7 @@
             </a>
           {/if}
 
-          <!-- Desktop Profile Dropdown (>= lg) -->
+          {* Desktop Profile Dropdown (>= lg) *}
           {if $user->isLoggedIn()}
             <div class="dropdown dropdown-end hidden lg:block ml-1">
               <div
@@ -451,7 +451,7 @@
             </div>
           {/if}
 
-          <!-- Mobile & Tablet Menu Drawer Trigger (< lg) -->
+          {* Mobile & Tablet Menu Drawer Trigger (< lg) *}
           <label
             for="drawer-menu"
             class="btn btn-ghost btn-circle btn-sm sm:btn-md lg:hidden"
@@ -478,7 +478,7 @@
       </div>
     </header>
 
-    <!-- MOBILE / TABLET MENU DRAWER -->
+    {* MOBILE / TABLET MENU DRAWER *}
     <div class="drawer drawer-end relative">
       <input id="drawer-menu" type="checkbox" class="drawer-toggle" />
       <div class="drawer-content"></div>
@@ -491,7 +491,7 @@
         <aside
           class="bg-base-100 border-l border-base-300 min-h-full w-80 max-w-[88vw] flex flex-col"
         >
-          <!-- Drawer Header & Profile -->
+          {* Drawer Header & Profile *}
           <div
             class="flex items-center justify-between gap-3 px-5 py-4 border-b border-base-200"
           >
@@ -533,7 +533,7 @@
             </label>
           </div>
 
-          <!-- Drawer Navigation Links -->
+          {* Drawer Navigation Links *}
           <ul class="menu w-full p-3 gap-0.5 flex-1 overflow-y-auto">
             <li>
               <a href="/pages/home/">Depan</a>
@@ -559,7 +559,7 @@
               <a href="/pages/proker-kegiatan/">Program Kerja dan Kegiatan</a>
             </li>
             <li>
-              <a href="/pages/struktur-kepengurusan/">Struktur Kepengurusan</a>
+              <a n:href="Front:organizationalStructure">Struktur Kepengurusan</a>
             </li>
             <li class="menu-title mt-3 text-xs">Layanan</li>
             <li>
@@ -570,7 +570,7 @@
             </li>
           </ul>
 
-          <!-- Internal Functionary Access Link -->
+          {* Internal Functionary Access Link *}
           <div class="px-4 py-3 border-t border-base-200 bg-base-100">
             <a
               n:href="Sign:in"
@@ -612,7 +612,7 @@
             </a>
           </div>
 
-          <!-- Drawer Footer: Theme Toggle -->
+          {* Drawer Footer: Theme Toggle *}
           <div class="p-4 border-t border-base-200 bg-base-200/60">
             <div class="text-xs font-medium text-base-content/70 mb-2">
               Mode Tampilan
@@ -640,7 +640,7 @@
       </div>
     </div>
 
-    <!-- NOTIFICATION DRAWER -->
+    {* NOTIFICATION DRAWER *}
     <div class="drawer drawer-end relative">
       <input id="drawer-notification" type="checkbox" class="drawer-toggle" />
       <div class="drawer-content"></div>
@@ -653,7 +653,7 @@
         <aside
           class="bg-base-100 border-l border-base-300 h-full w-full max-w-sm sm:w-96 flex flex-col"
         >
-          <!-- Header -->
+          {* Header *}
           <div class="px-5 py-4 border-b border-base-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -700,12 +700,12 @@
             </div>
           </div>
 
-          <!-- Notification List -->
+          {* Notification List *}
           <ul
             id="notification-list"
             class="flex-1 overflow-y-auto divide-y divide-base-200"
           >
-            <!-- Unread 1 -->
+            {* Unread 1 *}
             <li
               data-notification-item
               data-read="false"
@@ -756,7 +756,7 @@
               </div>
             </li>
 
-            <!-- Unread 2 -->
+            {* Unread 2 *}
             <li
               data-notification-item
               data-read="false"
@@ -805,7 +805,7 @@
               </div>
             </li>
 
-            <!-- Unread 3 -->
+            {* Unread 3 *}
             <li
               data-notification-item
               data-read="false"
@@ -854,7 +854,7 @@
               </div>
             </li>
 
-            <!-- Read 1 -->
+            {* Read 1 *}
             <li
               data-notification-item
               data-read="true"
@@ -901,7 +901,7 @@
               </div>
             </li>
 
-            <!-- Read 2 -->
+            {* Read 2 *}
             <li
               data-notification-item
               data-read="true"
@@ -951,7 +951,7 @@
             </li>
           </ul>
 
-          <!-- Footer Link -->
+          {* Footer Link *}
           <div class="p-3 border-t border-base-200 bg-base-200/50">
             <a
               href="/pages/laporan-kebutuhan-lapangan/"
@@ -966,17 +966,17 @@
 
   	{include content}
 
-  	<!-- FOOTER -->
+  	{* FOOTER *}
     <footer
       class="relative overflow-hidden bg-base-200 border-t border-base-300 text-base-content"
     >
-      <!-- Top Semantic Accent Stripe -->
+      {* Top Semantic Accent Stripe *}
       <div
         class="h-1 w-full bg-linear-to-r from-primary via-secondary to-accent"
         aria-hidden="true"
       ></div>
 
-      <!-- Subtle Decorative Watermark -->
+      {* Subtle Decorative Watermark *}
       <svg
         class="pointer-events-none absolute -right-24 -bottom-24 size-80 text-base-content/5"
         viewBox="0 0 200 200"
@@ -1006,21 +1006,21 @@
         />
       </svg>
 
-      <!-- Upper Footer Grid -->
+      {* Upper Footer Grid *}
       <div
         class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12"
       >
         <div
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10"
         >
-          <!-- Column 1: Brand & Motto -->
+          {* Column 1: Brand & Motto *}
           <div class="sm:col-span-2 lg:col-span-4 space-y-4">
             <a href="/pages/home/" class="inline-flex items-center gap-3 group">
               <div
                 class="size-11 rounded-box bg-base-100 border border-base-300 p-1.5 shadow-xs shrink-0 flex items-center justify-center"
               >
                 <img
-                  src="{$basePath}/assets/logo-ppbm-ColsEFsA.png"
+                  src="{$basePath}/assets/logo-ppbm.png"
                   alt="Logo Sarpras PP. Baitul Mukhlasin"
                   class="size-full object-contain"
                 />
@@ -1049,7 +1049,7 @@
             </p>
           </div>
 
-          <!-- Column 2: Informasi -->
+          {* Column 2: Informasi *}
           <nav aria-label="Informasi" class="lg:col-span-2 space-y-3">
             <h2
               class="text-xs font-bold uppercase tracking-wider text-base-content/60"
@@ -1100,7 +1100,7 @@
             </ul>
           </nav>
 
-          <!-- Column 3: Inventaris & Layanan -->
+          {* Column 3: Inventaris & Layanan *}
           <nav
             aria-label="Inventaris dan Layanan"
             class="lg:col-span-3 space-y-3"
@@ -1146,11 +1146,11 @@
             </ul>
           </nav>
 
-          <!-- Column 4: Alamat & Media Sosial -->
+          {* Column 4: Alamat & Media Sosial *}
           <div
             class="sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6"
           >
-            <!-- Alamat -->
+            {* Alamat *}
             <div class="space-y-3">
               <h2
                 class="text-xs font-bold uppercase tracking-wider text-base-content/60"
@@ -1187,7 +1187,7 @@
               </div>
             </div>
 
-            <!-- Media Sosial -->
+            {* Media Sosial *}
             <div class="space-y-3">
               <h2
                 class="text-xs font-bold uppercase tracking-wider text-base-content/60"
@@ -1271,7 +1271,7 @@
         </div>
       </div>
 
-      <!-- Bottom Copyright Bar -->
+      {* Bottom Copyright Bar *}
       <div class="relative bg-base-300 border-t border-base-content/10">
         <div
           class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-base-content/70"
@@ -1319,7 +1319,7 @@
                 </span>
               </a>
             {/if}
-            <!--
+            {*
             <span class="text-base-content/30" aria-hidden="true">•</span>
             <a
               href="/pages/daftar/"
@@ -1327,7 +1327,7 @@
             >
               Daftar
             </a>
-            -->
+            *}
             <span class="text-base-content/30" aria-hidden="true">|</span>
             <a
               href="#"

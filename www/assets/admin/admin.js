@@ -226,14 +226,30 @@ function initFilters() {
 function initImageUploads() {
   document.querySelectorAll("[data-image-input]").forEach((input) => {
     if (!(input instanceof HTMLInputElement)) return;
+
+    const maxBytes = Number(input.getAttribute("data-max-bytes") || 0);
+    const previewSel = input.getAttribute("data-preview-target");
+    const placeholderSel = input.getAttribute("data-placeholder-target");
+    const statusSel = input.getAttribute("data-status-target");
+    const preview = previewSel ? document.querySelector(previewSel) : null;
+    const placeholder = placeholderSel
+      ? document.querySelector(placeholderSel)
+      : null;
+    const status = statusSel ? document.querySelector(statusSel) : null;
+
+    const initialPreviewSrc =
+      preview instanceof HTMLImageElement ? preview.getAttribute("src") : null;
+    const initialPreviewHidden = preview
+      ? preview.classList.contains("hidden")
+      : false;
+    const initialPlaceholderHidden = placeholder
+      ? placeholder.classList.contains("hidden")
+      : false;
+    const initialStatusHtml = status ? status.innerHTML : "";
+    const initialStatusClass = status ? status.className : "";
+
     input.addEventListener("change", () => {
       const file = input.files?.[0];
-      const maxBytes = Number(input.getAttribute("data-max-bytes") || 0);
-      const previewSel = input.getAttribute("data-preview-target");
-      const statusSel = input.getAttribute("data-status-target");
-      const preview = previewSel ? document.querySelector(previewSel) : null;
-      const status = statusSel ? document.querySelector(statusSel) : null;
-
       if (!file) return;
 
       if (!file.type.startsWith("image/")) {
@@ -250,7 +266,7 @@ function initImageUploads() {
       if (maxBytes > 0 && file.size > maxBytes) {
         const maxKb = Math.round(maxBytes / 1024);
         if (status) {
-          status.textContent = `Ukuran file ${sizeKb} KB melebihi batas ${maxKb} KB. Kompres terlebih dahulu atau aktifkan resize server PHP.`;
+          status.textContent = `Ukuran file ${sizeKb} KB melebihi batas ${maxKb} KB. Kompres terlebih dahulu.`;
           status.className = "text-xs text-error mt-1.5 font-medium";
         }
         showToast(
@@ -267,9 +283,27 @@ function initImageUploads() {
         reader.onload = (ev) => {
           if (typeof ev.target?.result === "string") {
             preview.src = ev.target.result;
+            preview.classList.remove("hidden");
+            placeholder?.classList.add("hidden");
           }
         };
         reader.readAsDataURL(file);
+      }
+    });
+
+    input.form?.addEventListener("reset", () => {
+      if (preview instanceof HTMLImageElement) {
+        if (initialPreviewSrc !== null) {
+          preview.setAttribute("src", initialPreviewSrc);
+        } else {
+          preview.removeAttribute("src");
+        }
+        preview.classList.toggle("hidden", initialPreviewHidden);
+      }
+      placeholder?.classList.toggle("hidden", initialPlaceholderHidden);
+      if (status) {
+        status.innerHTML = initialStatusHtml;
+        status.className = initialStatusClass;
       }
     });
   });

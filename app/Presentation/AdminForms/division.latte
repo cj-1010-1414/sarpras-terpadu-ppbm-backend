@@ -2,13 +2,17 @@
   Tambah Sub Bidang
 {/block}
 
+{block script}
+  {asset 'admin/divisionForm.js'}
+{/block}
+
 {block content}
 
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
   <section class="space-y-5">
     <div>
       <a
-        href="/divisions/index.html"
+        n:href="Admin:division"
         class="btn btn-xs btn-ghost px-0 gap-1 text-base-content/65 hover:text-primary mb-1"
       >
         <svg
@@ -22,10 +26,10 @@
         >
           <path d="m15 18-6-6 6-6" />
         </svg>
-        Kembali ke Divisi
+        Kembali ke Sub Bidang
       </a>
       <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
-        Formulir Divisi
+        Formulir Sub Bidang
       </h1>
       <p class="text-sm text-base-content/70 mt-0.5">
         Lengkapi identitas, daftar tugas, ruang lingkup, koordinator sub
@@ -42,7 +46,7 @@
           <!-- Identitas Dasar -->
           <div class="ppbm-card p-5 sm:p-6 space-y-4">
             <div class="border-b border-base-300 pb-3">
-              <h2 class="font-semibold text-base">Identitas Divisi</h2>
+              <h2 class="font-semibold text-base">Identitas Sub Bidang</h2>
               <p class="text-xs text-base-content/60">
                 Tanda <span class="text-error">*</span> menandakan kolom
                 wajib diisi.
@@ -52,7 +56,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <fieldset class="fieldset">
                 <legend class="fieldset-legend text-xs font-semibold">
-                  Kode Divisi <span class="text-error">*</span>
+                  Kode Sub Bidang <span class="text-error">*</span>
                 </legend>
                 <input
                   type="text"
@@ -65,7 +69,7 @@
 
               <fieldset class="fieldset sm:col-span-2">
                 <legend class="fieldset-legend text-xs font-semibold">
-                  Nama Divisi <span class="text-error">*</span>
+                  Nama Sub Bidang <span class="text-error">*</span>
                 </legend>
                 <input
                   type="text"
@@ -82,7 +86,7 @@
           <div class="ppbm-card p-5 sm:p-6 space-y-6">
             <div class="border-b border-base-300 pb-3">
               <h2 class="font-semibold text-base">
-                Tugas & Lingkup Divisi
+                Tugas & Lingkup Sub Bidang
               </h2>
               <p class="text-xs text-base-content/60">
                 Ditampilkan sebagai daftar terstruktur. Tekan tombol
@@ -90,7 +94,7 @@
               </p>
             </div>
 
-            <!-- 3. Tugas Divisi -->
+            <!-- 3. Tugas Sub Bidang -->
             <fieldset
               class="fieldset space-y-2.5"
               data-repeater
@@ -100,7 +104,7 @@
                 class="fieldset-legend w-full flex items-center justify-between gap-2 text-xs font-semibold"
               >
                 <span
-                  >Tugas Divisi <span class="text-error">*</span></span
+                  >Tugas Sub Bidang <span class="text-error">*</span></span
                 >
                 <span
                   class="text-[11px] font-normal text-base-content/55 tabular-nums"
@@ -208,7 +212,7 @@
 
             <div class="border-t border-base-300"></div>
 
-            <!-- 4. Lingkup Divisi -->
+            <!-- 4. Lingkup Sub Bidang -->
             <fieldset
               class="fieldset space-y-2.5"
               data-repeater
@@ -218,7 +222,7 @@
                 class="fieldset-legend w-full flex items-center justify-between gap-2 text-xs font-semibold"
               >
                 <span
-                  >Lingkup Divisi
+                  >Lingkup Sub Bidang
                   <span class="text-error">*</span></span
                 >
                 <span
@@ -327,13 +331,13 @@
           </div>
         </div>
 
-        <!-- Kolom Kanan: Gambar Divisi & Koordinator Sub Bidang -->
+        <!-- Kolom Kanan: Gambar Sub Bidang & Koordinator Sub Bidang -->
         <div class="lg:col-span-5 space-y-5">
-          <!-- 6. Gambar Divisi -->
+          <!-- 6. Gambar Sub Bidang -->
           <div class="ppbm-card p-5 sm:p-6 space-y-4">
             <div class="border-b border-base-300 pb-3">
               <h2 class="font-semibold text-base">
-                Gambar Divisi <span class="text-error">*</span>
+                Gambar Sub Bidang <span class="text-error">*</span>
               </h2>
               <p class="text-xs text-base-content/60">
                 Ditampilkan berukuran besar di halaman depan portal.
@@ -386,7 +390,7 @@
 
             <fieldset class="fieldset">
               <legend class="fieldset-legend text-xs font-semibold">
-                Unggah Foto Divisi
+                Unggah Foto Sub Bidang
               </legend>
               <!-- Tambahkan required saat mode tambah; hapus saat mode sunting bila gambar sudah tersimpan -->
               <input
@@ -623,7 +627,7 @@
           Atur Ulang
         </button>
         <button type="submit" class="btn btn-sm btn-primary px-5">
-          Simpan Divisi
+          Simpan Sub Bidang
         </button>
       </div>
     </form>
