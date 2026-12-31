@@ -12,12 +12,12 @@
     {asset? 'main.js'}
   </head>
   <body class="bg-base-200/60 text-base-content min-h-screen">
-    <!-- Floating Top-Center Toast Container -->
+    {* Floating Top-Center Toast Container, Server Error *}
   	<div
   	  n:foreach="$flashes as $flash"
    		n:class="'flash toast toast-top toast-center z-50 w-full max-w-md whitespace-normal pointer-events-none', $flash->type"
   	>
-      <!-- Informational Toast (auto-dismiss after 5 seconds) -->
+      {* Informational Toast (auto-dismiss after 5 seconds) *}
       <div
         role="status"
         aria-live="polite"
@@ -74,10 +74,73 @@
       </div>
   	</div>
 
+   {* Floating Top-Center Toast Stack for netteForms.min.js *}
+   <div
+     id="nette-error-toast"
+     style="display: none;"
+     class="toast toast-top toast-center z-50 w-full max-w-md whitespace-normal pointer-events-none"
+   ></div>
+
+    {* Blueprint cloned once per error message *}
+    <template id="nette-error-toast-template">
+      <div
+        role="alert"
+        aria-live="assertive"
+        data-nette-card
+        style="opacity: 0; transform: translateY(-0.5rem);"
+        class="pointer-events-auto whitespace-normal rounded-field bg-base-100 border border-info/30 shadow-lg overflow-hidden transition-all duration-300 ease-out"
+      >
+        <div
+          class="bg-info/10 px-3.5 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm text-base-content/85"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-4 text-info shrink-0 mt-0.5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
+            />
+          </svg>
+
+          <p data-nette-message class="leading-relaxed flex-1 min-w-0"></p>
+
+          <button
+            type="button"
+            data-nette-close
+            aria-label="Tutup pemberitahuan"
+            class="btn btn-ghost btn-xs btn-circle shrink-0 -mr-1 -mt-0.5 text-base-content/60 hover:text-base-content"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="size-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18 18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </template>
+
     <main
       class="min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12"
     >
-      <!-- Top Back Navigation -->
+      {* Top Back Navigation *}
       <div
         class="w-full max-w-lg lg:max-w-5xl mx-auto mb-4 flex items-center justify-between gap-3"
       >
@@ -110,15 +173,15 @@
         </span>
       </div>
 
-      <!-- Branded Split Registration Card -->
+      {* Branded Split Registration Card *}
       <div
         class="w-full max-w-lg lg:max-w-5xl mx-auto rounded-box bg-base-100 border border-base-300 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12"
       >
-        <!-- LEFT PANEL: Brand Identity -->
+        {* LEFT PANEL: Brand Identity *}
         <aside
           class="lg:col-span-5 relative overflow-hidden bg-primary text-primary-content p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8"
         >
-          <!-- Subtle Decorative Pattern -->
+          {* Subtle Decorative Pattern *}
           <svg
             class="pointer-events-none absolute -right-16 -bottom-16 size-64 text-primary-content/10"
             viewBox="0 0 200 200"
@@ -148,7 +211,7 @@
             />
           </svg>
 
-          <!-- Logo & Wordmark -->
+          {* Logo & Wordmark *}
           <div class="relative flex items-center gap-3.5">
             <div
               class="size-12 sm:size-14 rounded-box bg-base-100 p-2 shadow-sm shrink-0 flex items-center justify-center"
@@ -173,7 +236,7 @@
             </div>
           </div>
 
-          <!-- Motto & System Highlights (Desktop) -->
+          {* Motto & System Highlights (Desktop) *}
           <div class="relative hidden lg:block space-y-7">
             <div class="border-l-4 border-accent pl-4 space-y-1.5">
               <blockquote class="text-xl font-extrabold italic tracking-tight">
@@ -278,7 +341,7 @@
             </ul>
           </div>
 
-          <!-- Footer Tagline (Desktop) -->
+          {* Footer Tagline (Desktop) *}
           <div
             class="relative hidden lg:flex items-center justify-between pt-5 border-t border-primary-content/15 text-xs text-primary-content/75"
           >
@@ -287,11 +350,11 @@
           </div>
         </aside>
 
-        <!-- RIGHT PANEL: Form -->
+        {* RIGHT PANEL: Form *}
         {include content}
       </div>
 
-      <!-- Bottom Attribution -->
+      {* Bottom Attribution *}
       <p
         class="w-full max-w-lg lg:max-w-5xl mx-auto mt-6 text-center text-xs text-base-content/55"
       >
@@ -299,7 +362,8 @@
       </p>
     </main>
 
-    {asset 'front/toast-dismiss.js'}
+    {asset 'front/toastDismiss.js'}
     {asset 'front/netteForms.min.js'}
+    {asset 'auth/errorDialog.js'}
   </body>
 </html>

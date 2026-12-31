@@ -62,16 +62,16 @@ final class SignPresenter extends Presenter
             ->addText("phone", "Phone number (Indonesia):")
             ->setHtmlType("tel")
             ->setHtmlAttribute("placeholder", "081234567890 or +6281234567890")
-            ->setRequired("Please enter your phone number.")
+            ->setRequired("Mohon masukan nomer HP.")
             ->addRule(
                 $form::Pattern,
-                "Enter a valid Indonesian mobile number (e.g. 0812... or +62812...).",
+                "Masukan nomer HP Indonesia yang benar (misal 0812... atau +62812...).",
                 self::ID_PHONE_PATTERN,
             );
 
         $form
             ->addPassword("password", "Password:")
-            ->setRequired("Please enter a password.")
+            ->setRequired("Mohon masukan password.")
             ->addRule(
                 $form::MinLength,
                 "Password must be at least %d characters.",
@@ -80,8 +80,8 @@ final class SignPresenter extends Presenter
 
         $form
             ->addPassword("passwordConfirm", "Confirm password:")
-            ->setRequired("Please confirm your password.")
-            ->addRule($form::Equal, "Passwords do not match.", $form["password"])
+            ->setRequired("Mohon masukan password ulangan.")
+            ->addRule($form::Equal, "Password ulangan tidak sama.", $form["password"])
             ->setOmitted();
 
         $form->addSubmit("send", "Register");
@@ -95,7 +95,7 @@ final class SignPresenter extends Presenter
         try {
             $this->userFacade->register($data->phone, $data->password);
             $this->flashMessage(
-                "Registration submitted. Please wait for a super admin to approve your account before signing in.",
+                "Pendaftaran berhasil. Mohon menunggu admin untuk menyetujui pendaftaran anda sebelum bisa masuk.",
                 "success",
             );
             $this->redirect("in");
@@ -112,11 +112,11 @@ final class SignPresenter extends Presenter
             ->addText("phone", "Phone number (Indonesia):")
             ->setHtmlType("tel")
             ->setHtmlAttribute("placeholder", "081234567890 or +6281234567890")
-            ->setRequired("Please enter your phone number.");
+            ->setRequired("Mohon masukan nomer HP.");
 
         $form
             ->addPassword("password", "Password:")
-            ->setRequired("Please enter your password.");
+            ->setRequired("Mohon masukan password.");
 
         $form->addCheckbox("remember", "Keep me signed in");
         $form->addSubmit("send", "Sign in");
