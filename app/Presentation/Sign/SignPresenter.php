@@ -12,8 +12,9 @@ use Nette\Security\AuthenticationException;
 
 final class SignPresenter extends Presenter
 {
-    // Allows spaces/dashes in 08..., 628..., or +628... (escaped \- works in HTML5 v-flag & PHP)
-    private const ID_PHONE_PATTERN = "(\+62|62|0)[ \-]*8[1-9][0-9 \-]{6,14}";
+    // Prefix (+62, 62, or 0) is now optional; users can enter 812... directly next to the +62 badge.
+    // Escaped \- works in both HTML5 v-flag regex and PHP PCRE.
+    private const ID_PHONE_PATTERN = "((?:\+62|62|0)[ \-]*)?8[1-9][0-9 \-]{6,14}";
 
     public function __construct(private UserFacade $userFacade)
     {
@@ -29,14 +30,14 @@ final class SignPresenter extends Presenter
     public function actionIn(): void
     {
         if ($this->getUser()->isLoggedIn()) {
-            $this->redirect("Home:");
+            $this->redirect("Front:");
         }
     }
 
     public function actionUp(): void
     {
         if ($this->getUser()->isLoggedIn()) {
-            $this->redirect("Home:");
+            $this->redirect("Front:");
         }
     }
 
@@ -50,7 +51,7 @@ final class SignPresenter extends Presenter
     public function actionForgotPassword(): void
     {
         if ($this->getUser()->isLoggedIn()) {
-            $this->redirect('Home:');
+            $this->redirect('Front:');
         }
     }
 
@@ -61,11 +62,11 @@ final class SignPresenter extends Presenter
         $form
             ->addText("phone", "Phone number (Indonesia):")
             ->setHtmlType("tel")
-            ->setHtmlAttribute("placeholder", "081234567890 or +6281234567890")
+            ->setHtmlAttribute("placeholder", "81234567890")
             ->setRequired("Mohon masukan nomer HP.")
             ->addRule(
                 $form::Pattern,
-                "Masukan nomer HP Indonesia yang benar (misal 0812... atau +62812...).",
+                "Masukkan nomor HP Indonesia yang valid (contoh: 81234567890).",
                 self::ID_PHONE_PATTERN,
             );
 
@@ -93,7 +94,8 @@ final class SignPresenter extends Presenter
     private function signUpFormSucceeded(Form $form, \stdClass $data): void
     {
         try {
-            $this->userFacade->register($data->phone, $data->password);
+            $phone = $this->normalizePhoneInput($data->phone);
+            $this->userFacade->register($phone, $data->password);
             $this->flashMessage(
                 "Pendaftaran berhasil. Mohon menunggu admin untuk menyetujui pendaftaran anda sebelum bisa masuk.",
                 "success",
@@ -111,7 +113,7 @@ final class SignPresenter extends Presenter
         $form
             ->addText("phone", "Phone number (Indonesia):")
             ->setHtmlType("tel")
-            ->setHtmlAttribute("placeholder", "081234567890 or +6281234567890")
+            ->setHtmlAttribute("placeholder", "81234567890")
             ->setRequired("Mohon masukan nomer HP.");
 
         $form
@@ -128,8 +130,9 @@ final class SignPresenter extends Presenter
     private function signInFormSucceeded(Form $form, \stdClass $data): void
     {
         try {
+            $phone = $this->normalizePhoneInput($data->phone);
             $this->getUser()->setExpiration($data->remember ? "14 days" : "2 hours");
-            $this->getUser()->login($data->phone, $data->password);
+            $this->getUser()->login($phone, $data->password);
             $this->redirect("Admin:");
         } catch (AuthenticationException $e) {
             $form->addError($e->getMessage());
@@ -142,11 +145,11 @@ final class SignPresenter extends Presenter
 
         $form->addText('phone', 'Nomor HP:')
             ->setHtmlType('tel')
-            ->setHtmlAttribute('placeholder', '081234567890')
+            ->setHtmlAttribute('placeholder', '81234567890')
             ->setRequired('Mohon masukkan nomor HP Anda.')
             ->addRule(
                 $form::Pattern,
-                'Masukkan nomor HP Indonesia yang valid (contoh: 0812... atau +62812...).',
+                'Masukkan nomor HP Indonesia yang valid (contoh: 81234567890).',
                 self::ID_PHONE_PATTERN,
             );
 
@@ -159,7 +162,8 @@ final class SignPresenter extends Presenter
     private function forgotPasswordFormSucceeded(Form $form, \stdClass $data): void
     {
         try {
-            $this->userFacade->requestPasswordReset($data->phone);
+            $phone = $this->normalizePhoneInput($data->phone);
+            $this->userFacade->requestPasswordReset($phone);
             $this->flashMessage(
                 'Jika nomor HP tersebut terdaftar dan aktif, permintaan reset password telah dikirim ke super admin.',
                 'success',
@@ -168,5 +172,29 @@ final class SignPresenter extends Presenter
         } catch (\InvalidArgumentException $e) {
             $form->addError($e->getMessage());
         }
+    }
+
+    /**
+     * Converts 812..., 0812..., 62812..., or +62812... into canonical +62812... before passing to UserFacade.
+     */
+    private function normalizePhoneInput(string $phone): string
+    {
+        $clean = preg_replace('/[ \-]+/', '', trim($phone)) ?? '';
+
+        if (str_starts_with($clean, '+62')) {
+            return $clean;
+        }
+        if (str_starts_with($clean, '62')) {
+            return '+' . $clean;
+        }
+        if (str_starts_with($clean, '0')) {
+            return '+62' . substr($clean, 1);
+        }
+        if (str_starts_with($clean, '8')) {
+            return '+62' . $clean;
+        }
+
+        // Leave unrecognized formats untouched so UserFacade rejects them normally
+        return $phone;
     }
 }

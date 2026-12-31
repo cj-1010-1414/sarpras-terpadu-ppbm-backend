@@ -101,6 +101,7 @@ return array (
     'App\\Presentation\\Sign\\SignTemplate' => 3,
     'App\\Presentation\\Sign\\SignInTemplate' => 3,
     'App\\Presentation\\Sign\\SignUpTemplate' => 3,
+    'App\\Presentation\\Sign\\SignForgotPasswordTemplate' => 1,
   ),
   2 => 
   array (
