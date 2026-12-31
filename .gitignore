@@ -16,8 +16,10 @@ node_modules/
 !.env.example
 
 # --- User-uploaded files (don't commit test images or overwrite live uploads) ---
-/www/uploads/avatars/*
-!/www/uploads/avatars/.gitkeep
+/www/uploads/**
+!/www/uploads/**/
+!/www/uploads/**/.htaccess
+!/www/uploads/**/.gitkeep
 
 # --- OS & editor files ---
 .DS_Store
