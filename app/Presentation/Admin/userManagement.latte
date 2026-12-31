@@ -4,63 +4,444 @@
 
 {block content}
 
-{* User Approval*}
-<h1>Pending Registrations</h1>
+<main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
+  <section class="space-y-6">
+    <!-- Header Halaman & Ringkasan Singkat -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          Kelola Akun &amp; Peran
+        </h1>
+        <p class="text-sm text-base-content/70 mt-0.5">
+          Tinjau pendaftaran akun baru serta atur sapaan dan peran
+          pengurus Sarpras PP. Baitul Mukhlasin Malang.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span
+          class="ppbm-card px-3 py-1.5 inline-flex items-center gap-2 text-xs"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-warning shrink-0"
+            aria-hidden="true"
+          ></span>
+          <span class="text-base-content/65">Menunggu:</span>
+          <strong class="font-semibold text-base-content tabular-nums"
+            >2</strong
+          >
+        </span>
+        <span
+          class="ppbm-card px-3 py-1.5 inline-flex items-center gap-2 text-xs"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-primary shrink-0"
+            aria-hidden="true"
+          ></span>
+          <span class="text-base-content/65">Terdaftar:</span>
+          <strong class="font-semibold text-base-content tabular-nums"
+            >5</strong
+          >
+        </span>
+      </div>
+    </div>
 
-{if count($pendingUsers) === 0}
-    <p>No pending accounts right now.</p>
-{else}
-    <table>
-        <thead>
-            <tr>
-                <th>Phone</th>
-                <th>Registered At</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            {foreach $pendingUsers as $u}
-                <tr>
-                    <td>{$u->phone}</td>
-                    <td>{$u->created_at|date:'Y-m-d H:i'}</td>
-                    <td>
-                        {form "actionForm-{$u->id}"}
-                            <button n:name="approve">Approve</button>
-                            <button n:name="reject">Reject</button>
-                        {/form}
-                    </td>
+    <!-- =====================================================
+         Bagian 1: Pendaftaran Menunggu Persetujuan
+         ===================================================== -->
+    <div class="ppbm-card overflow-hidden">
+      <div
+        class="p-4 sm:p-5 border-b border-base-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      >
+        <div class="flex items-start gap-3">
+          <span
+            class="w-9 h-9 rounded-lg bg-warning/15 text-warning border border-warning/30 flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-[18px] h-[18px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-base leading-snug">
+              Pendaftaran Menunggu Persetujuan
+            </h2>
+            <p class="text-xs text-base-content/60 mt-0.5">
+              Verifikasi nomor HP pendaftar baru sebelum mereka dapat
+              masuk ke portal.
+            </p>
+          </div>
+        </div>
+        <span
+          class="badge badge-sm bg-warning/15 text-warning border-warning/35 font-semibold shrink-0 tabular-nums self-start sm:self-center"
+        >
+          2 menunggu
+        </span>
+      </div>
+
+      {if count($pendingUsers) === 0}
+        <div class="p-8 text-center space-y-2">
+          <span
+            class="w-10 h-10 mx-auto rounded-lg bg-success/10 text-success border border-success/25 flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-5 h-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <p class="text-sm font-medium text-base-content">
+            Tidak ada akun yang menunggu persetujuan
+          </p>
+          <p class="text-xs text-base-content/60">
+            Pendaftaran nomor HP baru akan muncul di sini untuk ditinjau.
+          </p>
+        </div>
+      {else}
+        <div class="overflow-x-auto">
+          <table class="table table-sm">
+            <thead>
+              <tr
+                class="text-[11px] uppercase tracking-wider text-base-content/60 bg-base-200/70"
+              >
+                <th>Nomor HP</th>
+                <th>Tanggal Daftar</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {foreach $pendingUsers as $u}
+                <tr class="hover:bg-base-200/35">
+                  <td
+                    class="font-mono text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap"
+                  >
+                    {$u->phone}
+                  </td>
+                  <td
+                    class="text-xs text-base-content/70 tabular-nums whitespace-nowrap"
+                  >
+                    {$u->created_at|date:'Y-m-d H:i'}
+                  </td>
+                  <td class="text-right whitespace-nowrap">
+                    <form n:name="actionForm-{$u->id}" class="inline-flex items-center justify-end gap-1.5">
+                      <button
+                        type="submit"
+                        n:name="approve"
+                        class="btn btn-sm btn-primary gap-1"
+                      >
+                        <svg
+                          class="w-3.5 h-3.5 shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.25"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        Setujui
+                      </button>
+                      <button
+                        type="submit"
+                        n:name="reject"
+                        class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error gap-1"
+                      >
+                        <svg
+                          class="w-3.5 h-3.5 shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                        Tolak
+                      </button>
+                    </form>
+                  </td>
                 </tr>
-            {/foreach}
-        </tbody>
-    </table>
-{/if}
+              {/foreach}
+            </tbody>
+          </table>
+        </div>
+      {/if}
+    </div>
 
-{* User Management *}
-<table>
-    <thead>
-        <tr>
-            <th>HP</th>
-            <th>Nama</th>
-            <th>Sapaan & Role</th>
-        </tr>
-    </thead>
-    <tbody>
-        {foreach $users as $u}
-            <tr>
-                <td>{$u->phone}</td>
-                <td>{$u->full_name ?? '—'} ({$u->nickname ?? '—'})</td>
-                <td>
-                    {form "manageUserForm-{$u->id}"}
-                        <select n:name="way_of_address"></select>
-                        {if isset($form['role'])}
-                            <select n:name="role"></select>
-                        {else}
-                            <span>{$u->role}{if $u->can_appoint_super_admin} (Utama){/if}</span>
-                        {/if}
-                        <button n:name="save">Simpan</button>
-                    {/form}
-                </td>
+    <!-- =====================================================
+         Bagian 2: Pengaturan Sapaan & Peran Pengurus
+         ===================================================== -->
+    <div class="ppbm-card overflow-hidden" data-filter-scope>
+      <div
+        class="p-4 sm:p-5 border-b border-base-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      >
+        <div class="flex items-start gap-3">
+          <span
+            class="w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg
+              class="w-[18px] h-[18px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-base leading-snug">
+              Pengaturan Sapaan &amp; Peran
+            </h2>
+            <p class="text-xs text-base-content/60 mt-0.5">
+              Ubah sapaan dan tingkat peran per akun, lalu klik
+              <strong>Simpan</strong> pada baris yang diubah.
+            </p>
+          </div>
+        </div>
+        <p
+          class="text-xs text-base-content/60 tabular-nums shrink-0 self-start sm:self-center"
+        >
+          <span
+            data-filter-count
+            class="font-semibold text-base-content"
+            >5</span
+          >
+          akun ditampilkan
+        </p>
+      </div>
+
+      <!-- Bar Pencarian & Filter Peran -->
+      <div
+        class="p-4 bg-base-200/40 border-b border-base-300 grid grid-cols-1 sm:grid-cols-3 gap-3"
+      >
+        <label
+          class="input input-sm border-base-300 bg-base-100 flex items-center gap-2 sm:col-span-2"
+        >
+          <svg
+            class="w-4 h-4 shrink-0 opacity-60"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            data-filter-search
+            placeholder="Cari nomor HP, nama lengkap, atau nama panggilan…"
+            class="grow"
+          />
+        </label>
+        <select
+          data-filter-select
+          data-filter-key="role"
+          aria-label="Filter berdasarkan peran"
+          class="select select-sm border-base-300 bg-base-100"
+        >
+          <option value="all">Semua Peran</option>
+          <option value="super_admin">Super Admin</option>
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+      </div>
+
+      <!-- Tabel Akun Terdaftar -->
+      <div class="overflow-x-auto">
+        <table class="table table-sm">
+          <thead>
+            <tr
+              class="text-[11px] uppercase tracking-wider text-base-content/60 bg-base-200/70"
+            >
+              <th>HP</th>
+              <th>Nama</th>
+              <th>Sapaan &amp; Peran</th>
             </tr>
-        {/foreach}
-    </tbody>
-</table>
+          </thead>
+          <tbody>
+            {foreach $users as $u}
+              <tr
+                data-filter-item
+                data-role="{$u->role}"
+                data-search-text="{$u->phone} {$u->full_name ?? '—'} {$u->nickname ?? '—'} {$u->way_of_address} {$u->role} {$u->can_appoint_super_admin ?? 'Utama'}"
+                class="hover:bg-base-200/35"
+              >
+                <td class="font-mono text-xs tabular-nums whitespace-nowrap">
+                  {$u->phone}
+                </td>
+                <td class="whitespace-nowrap">
+                  <div class="flex items-center gap-2.5">
+                    <span class="avatar shrink-0">
+                      <span
+                        class="block w-8 h-8 rounded-full ring-1 ring-base-300 overflow-hidden bg-base-200"
+                      >
+                        {if $u->avatar_path}
+                          <img src="{$basePath}/{$u->avatar_path}" alt="Foto profil {$u->full_name}">
+                        {else}
+                          <img
+                            src="{$basePath}/assets/admin/avatar-placeholder.svg"
+                            alt="avatar placaholder"
+                            class="w-full h-full object-cover"
+                          />
+                        {/if}
+                      </span>
+                    </span>
+                    <div class="leading-tight">
+                      <p class="text-sm font-medium text-base-content">
+                        {$u->full_name ?? '—'}
+                        <span
+                          class="text-xs font-normal text-base-content/60"
+                          >({$u->nickname ?? '—'})</span
+                        >
+                      </p>
+                      {if !$u->nickname}
+                        <p class="text-[11px] text-warning font-medium">
+                          Profil belum dilengkapi
+                        </p>
+                      {/if}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]">
+                    <form
+                      n:name="manageUserForm-{$u->id}"
+                      class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-[240px]"
+                    >
+                      <select
+                        n:name="way_of_address"
+                        aria-label="Sapaan {$u->full_name ?? '—'}"
+                        class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-36 shrink-0"
+                      ></select>
+
+                      {if isset($form['role'])}
+                        <select
+                          n:name="role"
+                          aria-label="Peran {$u->full_name ?? '—'}"
+                          class="select select-sm border-base-300 bg-base-100 text-xs w-full sm:w-44 shrink-0"
+                        ></select>
+                      {else}
+                        <span
+                          class="inline-flex items-center justify-center sm:justify-start gap-1.5 h-8 px-2.5 rounded-lg bg-accent/15 text-accent border border-accent/30 text-xs font-semibold whitespace-nowrap w-full sm:w-44 shrink-0"
+                        >
+                          <svg
+                            class="w-3.5 h-3.5 shrink-0"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect
+                              x="3"
+                              y="11"
+                              width="18"
+                              height="11"
+                              rx="2"
+                            />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                          </svg>
+                          <span>{$u->role}</span>
+                          {*
+                          <span class="badge badge-xs bg-accent text-accent-content border-0 font-bold">
+                            {if $u->can_appoint_super_admin}Utama{/if}
+                          </span>
+                          *}
+                        </span>
+                      {/if}
+
+                      <button
+                        type="submit"
+                        n:name="save"
+                        class="btn btn-sm btn-primary px-4 shrink-0"
+                      >
+                        Simpan
+                      </button>
+                    </form>
+                    {var $canDelete = $u->id !== $actorId
+                      && !(bool) $u->can_appoint_super_admin
+                      && ($actorIsRoot || $u->role !== 'super_admin')}
+
+                    {if $canDelete}
+                      {var $deleteFormName = "deleteUserForm-{$u->id}"}
+                      <form n:name="$deleteFormName" class="shrink-0">
+                        <button
+                          type="submit"
+                          n:name="delete"
+                          onclick="return confirm('Yakin ingin menghapus akun ini?')"
+                          class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error w-full sm:w-auto gap-1 shrink-0"
+                        >
+                          <svg
+                            class="w-3.5 h-3.5 shrink-0"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M3 6h18" />
+                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                          </svg>
+                          Hapus
+                        </button>
+                      </form>
+                    {/if}
+                  </div>
+                </td>
+              </tr>
+            {/foreach}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State Hasil Pencarian / Filter -->
+      <div
+        data-filter-empty
+        class="hidden p-8 text-center space-y-2.5 border-t border-base-300"
+      >
+        <p class="text-sm text-base-content/70">
+          Tidak ada akun pengurus yang sesuai dengan pencarian atau
+          filter.
+        </p>
+        <button
+          type="button"
+          data-filter-reset
+          class="btn btn-xs btn-outline border-base-300"
+        >
+          Atur ulang filter
+        </button>
+      </div>
+    </div>
+  </section>
+</main>

@@ -235,6 +235,30 @@
                 <li>
                   <a n:href="Admin:administratorRole" n:class="ppbm-sidebar-link, $presenter->isLinkCurrent('Admin:administratorRole') ? ppbm-sidebar-link-active" n:attr="aria-current: $presenter->isLinkCurrent('Admin:administratorRole') ? page"><svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="flex-1 truncate">Daftar Pengurus &amp; Peran</span><span class="badge badge-xs bg-accent/15 text-accent border-accent/30 font-semibold">SA</span></a>
                 </li>
+                <li>
+                  <a
+                    n:href="Admin:userManagement"
+                    n:class="ppbm-sidebar-link, $presenter->isLinkCurrent('Admin:userManagement') ? ppbm-sidebar-link-active"
+                    n:attr="aria-current: $presenter->isLinkCurrent('Admin:userManagement') ? page"
+                  >
+                    <svg
+                      class="w-[18px] h-[18px] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <span class="flex-1 truncate">Kelola Akun</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </nav>

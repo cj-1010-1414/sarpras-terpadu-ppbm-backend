@@ -329,4 +329,41 @@ final class UserFacade implements Authenticator
                 ->update(['role' => $newRole]);
         });
     }
+
+    public function deleteUser(int $targetId, int $actorId): ?string
+    {
+        $actor = $this->getAccessState($actorId);
+        if (!$actor || $actor->role !== 'super_admin') {
+            throw new \RuntimeException('Akses ditolak. Khusus super admin.');
+        }
+
+        $target = $this->getAccessState($targetId);
+        if (!$target) {
+            throw new \RuntimeException('Akun tidak ditemukan.');
+        }
+
+        if ((int) $target->id === (int) $actor->id) {
+            throw new \RuntimeException('Anda tidak dapat menghapus akun sendiri.');
+        }
+
+        if ((bool) $target->can_appoint_super_admin) {
+            throw new \RuntimeException('Akun super admin utama tidak dapat dihapus.');
+        }
+
+        if (!(bool) $actor->can_appoint_super_admin && $target->role === 'super_admin') {
+            throw new \RuntimeException('Hanya super admin utama yang dapat menghapus super admin lain.');
+        }
+
+        $avatarPath = $target->avatar_path;
+
+        try {
+            $target->delete();
+        } catch (\Nette\Database\ForeignKeyConstraintViolationException) {
+            throw new \RuntimeException(
+                'Akun tidak dapat dihapus karena masih terhubung dengan data lain.'
+            );
+        }
+
+        return $avatarPath;
+    }
 }

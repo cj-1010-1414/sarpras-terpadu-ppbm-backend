@@ -177,7 +177,7 @@ final class AdminPresenter extends SecuredPresenter
                     (int) $this->getUser()->getId(),
                 );
                 $this->flashMessage(
-                    $ok ? 'User approved.' : 'User is no longer pending.',
+                    $ok ? 'Pendaftar diterima.' : 'User is no longer pending.',
                     $ok ? 'success' : 'warning',
                 );
                 $this->redirect('this');
@@ -197,7 +197,7 @@ final class AdminPresenter extends SecuredPresenter
                     (int) $this->getUser()->getId(),
                 );
                 $this->flashMessage(
-                    $ok ? 'User rejected.' : 'User is no longer pending.',
+                    $ok ? 'Pendaftar ditolak.' : 'User is no longer pending.',
                     $ok ? 'info' : 'warning',
                 );
                 $this->redirect('this');
@@ -240,7 +240,7 @@ final class AdminPresenter extends SecuredPresenter
             }
 
             $form->addSelect('way_of_address', 'Sapaan', UserFacade::WAY_OF_ADDRESS_OPTIONS)
-                ->setPrompt('— Belum ditentukan —')
+                ->setPrompt('—')
                 ->setDefaultValue($target->way_of_address);
 
             $canEditRole = $target->id !== (int) $this->getUser()->getId()
@@ -275,6 +275,52 @@ final class AdminPresenter extends SecuredPresenter
 
                     $this->flashMessage('Data akun berhasil diperbarui.', 'success');
                 } catch (\RuntimeException | \InvalidArgumentException $e) {
+                    $this->flashMessage($e->getMessage(), 'error');
+                }
+
+                $this->redirect('this');
+            };
+
+            return $form;
+        });
+    }
+
+    protected function createComponentDeleteUserForm(): Multiplier
+    {
+        $this->requireSuperAdmin();
+
+        return new Multiplier(function (string $userId): Form {
+            $form = new Form();
+
+            $form->addSubmit('delete', 'Hapus')->onClick[] = function () use ($userId): void {
+                $this->requireSuperAdmin();
+
+                if (!ctype_digit($userId)) {
+                    $this->error('ID pengguna tidak valid.');
+                }
+
+                try {
+                    $avatarPath = $this->userFacade->deleteUser(
+                        (int) $userId,
+                        (int) $this->getUser()->getId(),
+                    );
+
+                    // Clean up the deleted user's uploaded avatar file (adjust path if your folder differs)
+                    if ($avatarPath) {
+                        $avatarsDir = realpath(__DIR__ . '/../../../www/uploads/avatars');
+                        $filePath = realpath(__DIR__ . '/../../../www/' . ltrim($avatarPath, '/'));
+                        if (
+                            $avatarsDir
+                            && $filePath
+                            && str_starts_with($filePath, $avatarsDir . DIRECTORY_SEPARATOR)
+                            && is_file($filePath)
+                        ) {
+                            @unlink($filePath);
+                        }
+                    }
+
+                    $this->flashMessage('Akun berhasil dihapus.', 'success');
+                } catch (\RuntimeException $e) {
                     $this->flashMessage($e->getMessage(), 'error');
                 }
 
