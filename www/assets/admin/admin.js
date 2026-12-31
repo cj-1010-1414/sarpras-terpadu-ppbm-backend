@@ -453,6 +453,28 @@ function initFormErrorScroll() {
   }
 }
 
+function removeFlashToast(el) {
+  const container = el.closest(".toast");
+  el.remove();
+  if (container && container.children.length === 0) {
+    container.remove();
+  }
+}
+
+function initFlashToasts() {
+  document.querySelectorAll("[data-flash-toast]").forEach((el) => {
+    const timer = window.setTimeout(() => removeFlashToast(el), 3500);
+
+    const closeBtn = el.querySelector("[data-flash-close]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        window.clearTimeout(timer);
+        removeFlashToast(el);
+      });
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initToastClose();
   initDrawerUx();
@@ -465,4 +487,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initCoordinatorLockToggle();
   initBlogPreviewModal();
   initFormErrorScroll();
+  initFlashToasts();
 });

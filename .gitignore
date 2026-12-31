@@ -1,1 +1,29 @@
-node_modules
+# --- Nette generated cache, sessions, and logs ---
+/temp/*
+!/temp/.gitkeep
+/log/*
+!/log/.gitkeep
+
+# --- Dependencies (reinstall with composer install / npm install) ---
+/vendor/
+/node_modules/
+node_modules/
+
+# --- Secrets & local environment config ---
+/config/local.neon
+.env
+.env.*
+!.env.example
+
+# --- User-uploaded files (don't commit test images or overwrite live uploads) ---
+/www/uploads/avatars/*
+!/www/uploads/avatars/.gitkeep
+
+# --- OS & editor files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.bak

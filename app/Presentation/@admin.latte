@@ -25,8 +25,42 @@
   {asset? 'main.js'}
 </head>
 <body class="min-h-screen antialiased bg-base-200 text-base-content">
-  {* Notifikasi Toast Melayang Atas-Tengah (Tanpa Injeksi HTML) *}
-  <div id="ppbm-toast" class="toast toast-top toast-center z-50 hidden max-w-md w-full px-4" role="status" aria-live="polite">
+  {* Server flash messages from PHP redirects (visible immediately, stacked inside one container) *}
+  <div
+    n:if="$flashes"
+    class="toast toast-top toast-center z-50 max-w-md w-full px-4"
+  >
+    {foreach $flashes as $flash}
+      {var $alertClasses = match ($flash->type) {
+        'success' => 'alert-success border-success/40',
+        'error' => 'alert-error border-error/40',
+        'warning' => 'alert-warning border-warning/40',
+        default => 'bg-base-100 text-base-content border-base-300',
+      }}
+      <div
+        data-flash-toast
+        role="{$flash->type === 'error' || $flash->type === 'warning' ? 'alert' : 'status'}"
+        aria-live="{$flash->type === 'error' || $flash->type === 'warning' ? 'assertive' : 'polite'}"
+        class="alert border text-sm shadow-sm flex items-center gap-2 py-2.5 px-4 {$alertClasses}"
+      >
+        <span class="flex-1">{$flash->message}</span>
+        <button
+          type="button"
+          class="btn btn-xs btn-ghost btn-square"
+          data-flash-close
+          aria-label="Tutup notifikasi"
+        >✕</button>
+      </div>
+    {/foreach}
+  </div>
+
+  {* Client-side JS toast (kept outside n:foreach so showToast() always has a target) *}
+  <div
+    id="ppbm-toast"
+    class="toast toast-top toast-center z-50 hidden max-w-md w-full px-4"
+    role="status"
+    aria-live="polite"
+  >
     <div id="ppbm-toast-alert" class="alert border border-base-300 bg-base-100 text-base-content text-sm shadow-sm flex items-center gap-2 py-2.5 px-4">
       <span id="ppbm-toast-text" class="flex-1"></span>
       <button type="button" class="btn btn-xs btn-ghost btn-square" data-toast-close aria-label="Tutup notifikasi">✕</button>

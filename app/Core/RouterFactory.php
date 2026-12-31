@@ -23,7 +23,7 @@ final class RouterFactory
 
         // Admin Pages
         $router->addRoute('admin', 'Admin:default');
-        $router->addRoute('admin/kelola-akun', 'UserManagement:default');
+        $router->addRoute('admin/kelola-akun', 'Admin:userManagement');
         $router->addRoute('admin/profil', 'Admin:profile');
         $router->addRoute('admin/notifikasi', 'Admin:notification');
         $router->addRoute('admin/laporan-kerja-bakti', 'Admin:communityServiceReport');

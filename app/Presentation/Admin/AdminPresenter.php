@@ -8,6 +8,7 @@ use App\Model\AvatarStorage;
 use App\Model\UserFacade;
 use App\Presentation\SecuredPresenter;
 use Nette\Application\UI\Form;
+use Nette\Application\UI\Multiplier;
 use Nette\Database\Table\ActiveRow;
 
 final class AdminPresenter extends SecuredPresenter
@@ -126,5 +127,161 @@ final class AdminPresenter extends SecuredPresenter
 
         $this->flashMessage('Profil berhasil diperbarui.', 'success');
         $this->redirect('this');
+    }
+
+    /**
+     * Checks live DB role instead of the login session snapshot.
+     * Reuses $this->currentAccount from SecuredPresenter::startup() to avoid duplicate queries.
+     */
+    private function requireSuperAdmin(): ActiveRow
+    {
+        $actor = $this->currentAccount
+            ?? $this->userFacade->getAccessState((int) $this->getUser()->getId());
+
+        if (!$actor || $actor->role !== 'super_admin') {
+            $this->error('Akses ditolak. Khusus super admin.', 403);
+        }
+
+        return $actor;
+    }
+
+    // -------------------------------------------------------------------------
+    // User Management
+    // -------------------------------------------------------------------------
+
+    protected function createComponentActionForm(): Multiplier
+    {
+        // Guard here too so a non-super-admin cannot trigger ?do=actionForm-... from another Admin action
+        $this->requireSuperAdmin();
+
+        return new Multiplier(function (string $userId): Form {
+            $form = new Form();
+
+            $form->onError[] = function (Form $f): void {
+                foreach ($f->getErrors() as $error) {
+                    $this->flashMessage($error, 'error');
+                }
+            };
+
+            $form->addSubmit('approve', 'Approve')->onClick[] = function () use (
+                $userId,
+            ): void {
+                $this->requireSuperAdmin();
+
+                if (!ctype_digit($userId)) {
+                    $this->error('Invalid user ID.');
+                }
+
+                $ok = $this->userFacade->approveUser(
+                    (int) $userId,
+                    (int) $this->getUser()->getId(),
+                );
+                $this->flashMessage(
+                    $ok ? 'User approved.' : 'User is no longer pending.',
+                    $ok ? 'success' : 'warning',
+                );
+                $this->redirect('this');
+            };
+
+            $form->addSubmit('reject', 'Reject')->onClick[] = function () use (
+                $userId,
+            ): void {
+                $this->requireSuperAdmin();
+
+                if (!ctype_digit($userId)) {
+                    $this->error('Invalid user ID.');
+                }
+
+                $ok = $this->userFacade->rejectUser(
+                    (int) $userId,
+                    (int) $this->getUser()->getId(),
+                );
+                $this->flashMessage(
+                    $ok ? 'User rejected.' : 'User is no longer pending.',
+                    $ok ? 'info' : 'warning',
+                );
+                $this->redirect('this');
+            };
+
+            return $form;
+        });
+    }
+
+    public function actionUserManagement(): void
+    {
+        $this->requireSuperAdmin();
+    }
+
+    public function renderUserManagement(): void
+    {
+        $actor = $this->requireSuperAdmin();
+
+        $this->template->pendingUsers = $this->userFacade->getPendingUsers();
+        $this->template->users = $this->userFacade->getApprovedUsers();
+        $this->template->actorIsRoot = (bool) $actor->can_appoint_super_admin;
+        $this->template->actorId = (int) $this->getUser()->getId();
+    }
+
+    protected function createComponentManageUserForm(): Multiplier
+    {
+        $actor = $this->requireSuperAdmin();
+        $actorIsRoot = (bool) $actor->can_appoint_super_admin;
+
+        return new Multiplier(function (string $userId) use ($actorIsRoot): Form {
+            $form = new Form();
+
+            if (!ctype_digit($userId)) {
+                return $form;
+            }
+
+            $target = $this->userFacade->getAccessState((int) $userId);
+            if (!$target) {
+                return $form;
+            }
+
+            $form->addSelect('way_of_address', 'Sapaan', UserFacade::WAY_OF_ADDRESS_OPTIONS)
+                ->setPrompt('— Belum ditentukan —')
+                ->setDefaultValue($target->way_of_address);
+
+            $canEditRole = $target->id !== (int) $this->getUser()->getId()
+                && !(bool) $target->can_appoint_super_admin
+                && ($actorIsRoot || $target->role !== 'super_admin');
+
+            if ($canEditRole) {
+                $roleChoices = $actorIsRoot
+                    ? UserFacade::ROLE_OPTIONS
+                    : array_filter(
+                        UserFacade::ROLE_OPTIONS,
+                        fn(string $key): bool => $key !== 'super_admin',
+                        ARRAY_FILTER_USE_KEY,
+                    );
+
+                $form->addSelect('role', 'Role', $roleChoices)
+                    ->setDefaultValue($target->role);
+            }
+
+            $form->addSubmit('save', 'Simpan');
+
+            $form->onSuccess[] = function (Form $f, \stdClass $data) use ($target, $canEditRole): void {
+                $this->requireSuperAdmin();
+
+                try {
+                    $actorId = (int) $this->getUser()->getId();
+                    $this->userFacade->updateWayOfAddress((int) $target->id, $data->way_of_address, $actorId);
+
+                    if ($canEditRole && isset($data->role)) {
+                        $this->userFacade->updateUserRole((int) $target->id, $data->role, $actorId);
+                    }
+
+                    $this->flashMessage('Data akun berhasil diperbarui.', 'success');
+                } catch (\RuntimeException | \InvalidArgumentException $e) {
+                    $this->flashMessage($e->getMessage(), 'error');
+                }
+
+                $this->redirect('this');
+            };
+
+            return $form;
+        });
     }
 }

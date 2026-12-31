@@ -5,7 +5,7 @@ return array (
     'App\\Core\\RouterFactory' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Core/RouterFactory.php',
-      1 => 1798695801,
+      1 => 1798717663,
     ),
     'App\\Presentation\\Accessory\\LatteExtension' => 
     array (
@@ -25,27 +25,17 @@ return array (
     'App\\Presentation\\Sign\\SignPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Sign/SignPresenter.php',
-      1 => 1798698974,
-    ),
-    'App\\Presentation\\UserApproval\\UserApprovalPresenter' => 
-    array (
-      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/UserApproval/UserApprovalPresenter.php',
-      1 => 1798216896,
+      1 => 1798701500,
     ),
     'App\\Presentation\\Admin\\AdminPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/Admin/AdminPresenter.php',
-      1 => 1798643248,
+      1 => 1798717902,
     ),
     'App\\Presentation\\SecuredPresenter' => 
     array (
       0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/SecuredPresenter.php',
       1 => 1798644824,
-    ),
-    'App\\Presentation\\UserManagement\\UserManagementPresenter' => 
-    array (
-      0 => '/home/cj/Projects/sarpras-terpadu-ppbm-backend/app/Presentation/UserManagement/UserManagementPresenter.php',
-      1 => 1798216463,
     ),
     'App\\Presentation\\AdminForms\\AdminFormsPresenter' => 
     array (
@@ -81,27 +71,24 @@ return array (
   1 => 
   array (
     'bool' => 3,
-    'array' => 2,
-    'string' => 1,
-    'object' => 1,
-    'null' => 1,
-    'App\\Presentation\\Admin\\AdminDivisionTemplate' => 3,
+    'array' => 3,
+    'string' => 2,
+    'object' => 2,
+    'null' => 2,
+    'App\\Presentation\\Admin\\AdminUserManagementTemplate' => 3,
     'App\\Presentation\\Admin\\AdminTemplate' => 3,
-    'App\\Presentation\\AvatarPlaceholder\\Svg\\SvgPresenter' => 3,
-    'App\\Presentation\\AdminForms\\AdminFormsDivisionTemplate' => 3,
-    'App\\Presentation\\AdminForms\\AdminFormsTemplate' => 3,
-    'App\\Presentation\\Admin\\AdminProfileTemplate' => 1,
+    'App\\Presentation\\Admin\\AdminAdministratorRoleTemplate' => 1,
+    'App\\Presentation\\UserApproval\\UserApprovalPresenter' => 3,
+    'App\\Presentation\\Admin\\AdminDefaultTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminNotificationTemplate' => 1,
+    'App\\Presentation\\Favicon\\Ico\\IcoPresenter' => 3,
+    'App\\Presentation\\Sign\\SignInTemplate' => 3,
+    'App\\Presentation\\Sign\\SignTemplate' => 3,
     'App\\Presentation\\Front\\FrontDefaultTemplate' => 3,
     'App\\Presentation\\Front\\FrontTemplate' => 3,
-    'App\\Presentation\\UserManagement\\UserManagementDefaultTemplate' => 1,
-    'App\\Presentation\\UserManagement\\UserManagementTemplate' => 1,
-    'App\\Presentation\\UserApproval\\UserApprovalDefaultTemplate' => 1,
-    'App\\Presentation\\UserApproval\\UserApprovalTemplate' => 1,
-    'App\\Presentation\\Sign\\SignOutTemplate' => 1,
-    'App\\Presentation\\Sign\\SignTemplate' => 3,
-    'App\\Presentation\\Sign\\SignInTemplate' => 3,
+    'App\\Presentation\\Admin\\AdminProfileTemplate' => 3,
+    'App\\Presentation\\Sign\\SignOutTemplate' => 2,
     'App\\Presentation\\Sign\\SignUpTemplate' => 3,
-    'App\\Presentation\\Sign\\SignForgotPasswordTemplate' => 1,
   ),
   2 => 
   array (
