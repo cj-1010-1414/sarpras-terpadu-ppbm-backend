@@ -2,6 +2,10 @@
   Daftar Pengurus & Peran
 {/block}
 
+{block script}
+  {asset 'admin/administratorRole.js'}
+{/block}
+
 {block modalDeleteHeading}
   Konfirmasi Hapus Akun Pengurus
 {/block}
@@ -698,3 +702,251 @@
     </div>
   </section>
 </main>
+
+<dialog id="modal-role-editor" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box ppbm-card max-w-2xl shadow-lg p-0 overflow-hidden">
+    <div class="px-5 py-4 border-b border-base-300 flex items-center justify-between gap-3">
+      <div>
+        <h3 class="font-bold text-base">
+          Atur Peran &amp; Otoritas Pengurus
+        </h3>
+        <p class="text-xs text-base-content/65 mt-0.5">
+          <strong data-role-admin-name class="text-base-content">Nama Pengurus</strong>
+          · <span data-role-admin-phone class="tabular-nums">-</span>
+        </p>
+      </div>
+      <button
+        type="button"
+        class="btn btn-sm btn-ghost btn-square"
+        data-modal-close
+        aria-label="Tutup modal"
+      >
+        ✕
+      </button>
+    </div>
+    <form class="p-5 space-y-5 max-h-[75vh] overflow-y-auto ppbm-scroll">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Tingkat Otoritas (Dua Tingkat)
+          </legend>
+          <select
+            id="role-tier"
+            name="tier"
+            class="select select-sm w-full border-base-300 bg-base-100"
+          >
+            <option value="admin">Admin Berbasis Modul</option>
+            <option value="spa">Super Power Admin (Akses Penuh)</option>
+          </select>
+          <p class="label text-[11px] text-base-content/55">
+            Ditunjuk oleh:
+            <strong data-role-appointed-by class="text-base-content/80"
+              >Super Power Admin Utama</strong
+            >
+          </p>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend text-xs font-semibold">
+            Status Akun
+          </legend>
+          <select
+            id="role-status"
+            name="status"
+            class="select select-sm w-full border-base-300 bg-base-100"
+          >
+            <option value="aktif">Aktif</option>
+            <option value="menunggu">Menunggu Persetujuan</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </fieldset>
+      </div>
+
+      <div class="space-y-2.5">
+        <p
+          class="text-xs font-bold uppercase tracking-wider text-base-content/60"
+        >
+          Izin 7 Modul Utama
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              data-module-perm
+              value="blog"
+            />
+            <span
+              ><strong>Laporan Harian</strong><br /><span
+                class="text-[11px] text-base-content/55"
+                >Blog Writing (author locked)</span
+              ></span
+            >
+          </label>
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              data-module-perm
+              value="necessity"
+            />
+            <span
+              ><strong>Laporan Kebutuhan</strong><br /><span
+                class="text-[11px] text-base-content/55"
+                >Necessity Report</span
+              ></span
+            >
+          </label>
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              data-module-perm
+              value="equipment"
+            />
+            <span
+              ><strong>Peralatan &amp; Perkakas</strong><br /><span
+                class="text-[11px] text-base-content/55"
+                >Equipment &amp; Tools</span
+              ></span
+            >
+          </label>
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              data-module-perm
+              value="work-programs"
+            />
+            <span
+              ><strong>Program Kerja</strong><br /><span
+                class="text-[11px] text-base-content/55"
+                >Work Program</span
+              ></span
+            >
+          </label>
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              data-module-perm
+              value="rooms"
+            />
+            <span
+              ><strong>Ruang &amp; Area</strong><br /><span
+                class="text-[11px] text-base-content/55"
+                >Rooms &amp; Area</span
+              ></span
+            >
+          </label>
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              data-module-perm
+              value="divisions"
+            />
+            <span
+              ><strong>Divisi</strong><br /><span
+                class="text-[11px] text-base-content/55"
+                >Divisions</span
+              ></span
+            >
+          </label>
+          <label
+            class="ppbm-subcard p-2.5 flex items-center gap-2.5 cursor-pointer text-xs sm:col-span-2 border-accent/40 bg-accent/5"
+          >
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-accent"
+              data-module-perm
+              value="admins"
+            />
+            <span
+              ><strong>Manajemen Pengurus &amp; Peran</strong><br /><span
+                class="text-[11px] text-base-content/60"
+                >Persetujuan akun baru &amp; pengaturan izin (umumnya khusus
+                Super Power Admin)</span
+              ></span
+            >
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <p
+          class="text-xs font-bold uppercase tracking-wider text-base-content/60"
+        >
+          Penugasan Koordinator Ruang / Area
+        </p>
+        <p class="text-[11px] text-base-content/60">
+          Jika dipilih, form Peralatan &amp; Perkakas untuk pengurus ini
+          akan mengunci lokasi ke ruang tanggung jawabnya.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <label
+            class="flex items-center gap-2 p-2 rounded border border-base-300 cursor-pointer"
+            ><input
+              type="checkbox"
+              class="checkbox checkbox-xs checkbox-secondary"
+              data-room-coord
+              value="R-01"
+            />
+            Masjid Utama</label
+          >
+          <label
+            class="flex items-center gap-2 p-2 rounded border border-base-300 cursor-pointer"
+            ><input
+              type="checkbox"
+              class="checkbox checkbox-xs checkbox-secondary"
+              data-room-coord
+              value="R-02"
+            />
+            Gedung Asrama Putra</label
+          >
+          <label
+            class="flex items-center gap-2 p-2 rounded border border-base-300 cursor-pointer"
+            ><input
+              type="checkbox"
+              class="checkbox checkbox-xs checkbox-secondary"
+              data-room-coord
+              value="R-03"
+            />
+            Aula Serbaguna</label
+          >
+          <label
+            class="flex items-center gap-2 p-2 rounded border border-base-300 cursor-pointer"
+            ><input
+              type="checkbox"
+              class="checkbox checkbox-xs checkbox-secondary"
+              data-room-coord
+              value="R-04"
+            />
+            Gudang Sarpras</label
+          >
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-base-300">
+        <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+          Batal
+        </button>
+        <button type="submit" class="btn btn-sm btn-primary px-5">
+          Simpan Pengaturan Peran
+        </button>
+      </div>
+    </form>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+</dialog>
