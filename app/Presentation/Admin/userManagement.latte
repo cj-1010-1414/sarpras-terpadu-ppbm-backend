@@ -2,6 +2,10 @@
   Kelola Akun
 {/block}
 
+{block script}
+  <script type="module" n:asset="adminForms/userManagement.js" />
+{/block}
+
 {block content}
 
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
@@ -393,10 +397,20 @@
                     {if $canDelete}
                       {var $deleteFormName = "deleteUserForm-{$u->id}"}
                       <form n:name="$deleteFormName" class="shrink-0">
+                        {* Real Nette submit button (carries _do and CSRF token automatically) *}
                         <button
-                          type="submit"
                           n:name="delete"
-                          onclick="return confirm('Yakin ingin menghapus akun ini?')"
+                          data-delete-submit
+                          class="hidden"
+                          aria-hidden="true"
+                          tabindex="-1"
+                        ></button>
+
+                        {* Visible button that opens the single shared modal *}
+                        <button
+                          type="button"
+                          data-delete-user
+                          data-user-name="{$u->full_name ?: ($u->nickname ?: $u->phone)}"
                           class="btn btn-sm btn-outline border-error/40 text-error hover:bg-error hover:text-error-content hover:border-error w-full sm:w-auto gap-1 shrink-0"
                         >
                           <svg
@@ -445,3 +459,50 @@
     </div>
   </section>
 </main>
+
+{* Modal Delete Admin (single instance shared by all rows) *}
+<dialog id="modal-delete-user" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box ppbm-card shadow-lg max-w-md">
+    <div class="flex items-start gap-3">
+      <div
+        class="w-10 h-10 rounded-lg bg-error/15 text-error flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
+        <svg
+          class="w-5 h-5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h3 class="font-semibold text-base text-base-content">
+          Konfirmasi Hapus Akun Pengurus
+        </h3>
+        <p class="text-sm text-base-content/75 mt-1 leading-relaxed">
+          Yakin ingin menghapus
+          <strong id="delete-user-name" class="text-base-content"
+            >akun ini</strong
+          >? Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+    </div>
+
+    <div class="modal-action mt-5">
+      <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+        Batal
+      </button>
+      <button type="button" id="delete-user-confirm" class="btn btn-sm btn-error">
+        Ya, Hapus
+      </button>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+</dialog>

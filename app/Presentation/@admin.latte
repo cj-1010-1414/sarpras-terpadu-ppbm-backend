@@ -359,9 +359,9 @@
     <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
   </dialog>
 
-  {asset 'admin/mode.js'}
-  {asset 'admin/admin.js'}
   {asset 'front/netteForms.min.js'}
+  {asset 'admin/mode.js'}
+  <script type="module" n:asset="admin/admin.js" />
   {ifset script}
     {include script}
   {/ifset}
