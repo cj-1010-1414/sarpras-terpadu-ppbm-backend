@@ -1,3 +1,4 @@
+// Popup dialog atur peran admin
 function initAdminRoleModal() {
   const dialog = document.getElementById("modal-role-editor");
   if (!(dialog instanceof HTMLDialogElement)) return;

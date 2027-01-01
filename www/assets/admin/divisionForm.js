@@ -1,3 +1,4 @@
+// Untuk mengulang field textarea
 function initRepeaters() {
   document.querySelectorAll("[data-repeater]").forEach((group) => {
     const list = group.querySelector("[data-repeater-list]");
@@ -67,6 +68,7 @@ function initRepeaters() {
   });
 }
 
+// Menghitung koordinator yang dipilih
 function initCoordinatorPicker() {
   document.querySelectorAll("[data-coord-picker]").forEach((picker) => {
     const searchInput = picker.querySelector("[data-coord-search]");

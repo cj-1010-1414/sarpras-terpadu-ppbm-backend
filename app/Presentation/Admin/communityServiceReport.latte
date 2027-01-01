@@ -2,6 +2,10 @@
   Laporan Kerja Bakti
 {/block}
 
+{block script}
+  {asset 'admin/communityServiceReport.js'}
+{/block}
+
 {block modalDeleteHeading}
   Konfirmasi Hapus Laporan Kerja Bakti
 {/block}
@@ -617,3 +621,49 @@
     </div>
   </section>
 </main>
+
+<dialog id="modal-blog-preview" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box ppbm-card max-w-lg shadow-lg">
+    <div
+      class="flex items-start justify-between gap-2 border-b border-base-300 pb-3"
+    >
+      <div>
+        <span
+          data-bp-div
+          class="badge badge-xs badge-primary badge-outline mb-1.5"
+          >Divisi</span
+        >
+        <h3 data-bp-title class="font-bold text-base leading-snug">
+          Judul Laporan
+        </h3>
+        <p
+          data-bp-meta
+          class="text-[11px] text-base-content/60 mt-1 tabular-nums"
+        >
+          Metadata
+        </p>
+      </div>
+      <button
+        type="button"
+        class="btn btn-xs btn-ghost btn-square"
+        data-modal-close
+      >
+        ✕
+      </button>
+    </div>
+    <p
+      data-bp-body
+      class="text-sm text-base-content/80 mt-4 leading-relaxed"
+    ></p>
+    <div class="modal-action mt-5">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline border-base-300"
+        data-modal-close
+      >
+        Tutup
+      </button>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+</dialog>
