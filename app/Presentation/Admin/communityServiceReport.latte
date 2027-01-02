@@ -3,7 +3,7 @@
 {/block}
 
 {block script}
-  {asset 'admin/communityServiceReport.js'}
+  <script type="module" n:asset="admin/communityServiceReport.js"></script>
 {/block}
 
 {block modalDeleteHeading}
@@ -13,7 +13,7 @@
 {block content}
 
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
-  <section class="space-y-5" data-filter-scope>
+  <section class="space-y-5">
     <div
       class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3"
     >
@@ -26,24 +26,26 @@
           dan foto lapangan pengurus Sarpras PP. Baitul Mukhlasin.
         </p>
       </div>
-      <a
-        n:href="AdminForms:communityServiceReport"
-        class="btn btn-sm btn-primary gap-1.5 shrink-0"
-      >
-        <svg
-          class="w-4 h-4 shrink-0"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
+      {if $canWrite}
+        <a
+          n:href="AdminForms:communityServiceReport"
+          class="btn btn-sm btn-primary gap-1.5 shrink-0"
         >
-          <path d="M12 5v14" />
-          <path d="M5 12h14" />
-        </svg>
-        Tulis Laporan Baru
-      </a>
+          <svg
+            class="w-4 h-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          Tulis Laporan Baru
+        </a>
+      {/if}
     </div>
 
     <div
@@ -66,14 +68,17 @@
       </span>
       <p class="text-base-content/80">
         <strong class="text-base-content">Penguncian Per Titik:</strong>
-        Semua pengurus dapat membuat laporan baru dan menambahkan titik,
-        tetapi hanya penulis masing-masing titik yang dapat menyunting
-        atau mengubah isiannya.
+        Semua pengurus yang memiliki izin menulis dapat membuat laporan
+        baru dan menambahkan titik, tetapi hanya penulis masing-masing
+        titik yang dapat menyunting atau mengubah isiannya.
       </p>
     </div>
 
-    <!-- Bar Pencarian -->
-    <div
+    <!-- Bar Pencarian (server-side GET) -->
+    <form
+      method="get"
+      action="{link this, page => null, q => null}"
+      role="search"
       class="ppbm-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3"
     >
       <label
@@ -93,995 +98,491 @@
         </svg>
         <input
           type="search"
-          data-filter-search
+          name="q"
+          value="{$q}"
           placeholder="Cari tanggal, nama titik, uraian pekerjaan, atau penulis titik…"
           class="grow"
         />
       </label>
-      <p
-        class="text-xs text-base-content/60 tabular-nums shrink-0 text-right"
-      >
-        <span data-filter-count class="font-semibold text-base-content"
-          >3</span
-        >
-        laporan ditemukan
-      </p>
-    </div>
+      <div class="flex items-center justify-end gap-2 shrink-0">
+        {if $q !== ''}
+          <a
+            n:href="this, page => null, q => null"
+            class="btn btn-xs btn-ghost"
+          >
+            Atur ulang
+          </a>
+        {/if}
+        <button type="submit" class="btn btn-xs btn-outline border-base-300">
+          Cari
+        </button>
+        <p class="text-xs text-base-content/60 tabular-nums shrink-0 text-right">
+          <span class="font-semibold text-base-content">{$totalReports}</span>
+          laporan ditemukan
+        </p>
+      </div>
+    </form>
 
     <!-- Daftar Kartu Laporan Kerja Bakti -->
-    <div class="space-y-5">
-      <!-- Laporan 1: 3 titik (2 milik Anda, 1 terkunci milik rekan) & 3 foto -->
-      <article
-        data-filter-item
-        data-search-text="rabu 30 desember 2026 masjid pengecoran tembok tahap dua lapangan pemotongan rumput mck utara perawatan toilet atok fakhrudin mas ahmad fauzi"
-        class="ppbm-card overflow-hidden"
-      >
-        <!-- Header Tanggal & Jumlah Titik -->
-        <div
-          class="px-5 py-4 border-b border-base-300 bg-base-200/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
-        >
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span
-              class="w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <svg
-                class="w-[18px] h-[18px] shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4" />
-                <path d="M8 2v4" />
-                <path d="M3 10h18" />
-              </svg>
-            </span>
-            <div>
-              <h2
-                class="text-base sm:text-lg font-bold tracking-tight text-base-content"
-              >
-                Rabu, 30 Desember 2026
-              </h2>
-              <p class="text-xs text-base-content/60 tabular-nums">
-                Diupdate: Rabu, 30 Desember 2026, jam 20.00
-              </p>
-            </div>
-          </div>
-          <span
-            class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-semibold self-start sm:self-center shrink-0 tabular-nums"
-          >
-            3 titik
-          </span>
-        </div>
-
-        <div class="p-5 space-y-5">
-          <!-- Kalimat Pembuka + Daftar Bernomor (<ol>) -->
-          <div class="space-y-3">
-            <p class="text-sm font-medium text-base-content/85">
-              Telah berlangsung kerja bakti di tiga titik:
-            </p>
-
-            <ol
-              class="space-y-2.5"
-              aria-label="Daftar titik kerja bakti"
-            >
-              <!-- Titik 1: Milik Anda (dapat disunting) -->
-              <li class="ppbm-subcard px-4 py-3 flex items-start gap-3">
-                <span
-                  class="w-6 h-6 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-primary flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
-                  aria-hidden="true"
-                  >1</span
-                >
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div
-                    class="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <h3 class="text-sm font-semibold text-base-content">
-                      Masjid
-                    </h3>
-                    <span
-                      class="inline-flex items-center gap-1.5 text-[11px] text-base-content/65"
-                    >
-                      <span
-                        >Penulis:
-                        <strong class="font-medium text-base-content"
-                          >Atok Fakhrudin</strong
-                        ></span
-                      >
-                      <span
-                        class="badge badge-xs bg-primary/15 text-primary border-primary/25 font-medium"
-                        >Anda</span
-                      >
-                    </span>
-                  </div>
-                  <p
-                    class="text-sm text-base-content/75 leading-relaxed"
-                  >
-                    Pengecoran tembok tahap dua
-                  </p>
-                </div>
-              </li>
-
-              <!-- Titik 2: Milik rekan lain (nonaktif / terkunci) -->
-              <li
-                aria-disabled="true"
-                class="rounded-lg border border-dashed border-base-300 bg-base-200/65 px-4 py-3 flex items-start gap-3"
-              >
-                <span
-                  class="w-6 h-6 rounded-full bg-base-100 border border-base-300 text-xs font-semibold text-base-content/55 flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
-                  aria-hidden="true"
-                  >2</span
-                >
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div
-                    class="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <h3
-                      class="text-sm font-semibold text-base-content/65"
-                    >
-                      Lapangan
-                    </h3>
-                    <span
-                      class="tooltip tooltip-left inline-flex items-center gap-1.5"
-                      data-tip="Terkunci: hanya Mas Ahmad Fauzi yang dapat menyunting titik ini"
-                    >
-                      <span
-                        class="badge badge-xs badge-ghost gap-1 font-medium"
-                      >
-                        <svg
-                          class="w-3 h-3 shrink-0"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <rect
-                            x="3"
-                            y="11"
-                            width="18"
-                            height="11"
-                            rx="2"
-                          />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                        Mas Ahmad Fauzi · Terkunci
-                      </span>
-                    </span>
-                  </div>
-                  <p
-                    class="text-sm text-base-content/60 leading-relaxed"
-                  >
-                    Pemotongan rumput
-                  </p>
-                </div>
-              </li>
-
-              <!-- Titik 3: Milik Anda (dapat disunting) -->
-              <li class="ppbm-subcard px-4 py-3 flex items-start gap-3">
-                <span
-                  class="w-6 h-6 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-primary flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
-                  aria-hidden="true"
-                  >3</span
-                >
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div
-                    class="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <h3 class="text-sm font-semibold text-base-content">
-                      MCK Utara
-                    </h3>
-                    <span
-                      class="inline-flex items-center gap-1.5 text-[11px] text-base-content/65"
-                    >
-                      <span
-                        >Penulis:
-                        <strong class="font-medium text-base-content"
-                          >Atok Fakhrudin</strong
-                        ></span
-                      >
-                      <span
-                        class="badge badge-xs bg-primary/15 text-primary border-primary/25 font-medium"
-                        >Anda</span
-                      >
-                    </span>
-                  </div>
-                  <p
-                    class="text-sm text-base-content/75 leading-relaxed"
-                  >
-                    Perawatan toilet
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Galeri Foto Dokumentasi (3 foto) -->
-          <div class="space-y-2 pt-3 border-t border-base-300">
-            <p
-              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
-            >
-              Dokumentasi Foto (3)
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              <!-- Ganti isi div ini dengan <img src="/uploads/blog/..." alt="Foto kerja bakti" class="w-full h-full object-cover" /> saat wiring backend -->
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 1</span>
-                </div>
-              </div>
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 2</span>
-                </div>
-              </div>
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 3</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bar Aksi Kartu -->
-        <div
-          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
-        >
-          <a
-            n:href="AdminForms:communityServiceReport"
-            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
-          >
-            <svg
-              class="w-3.5 h-3.5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-              />
-              <path
-                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-              />
-            </svg>
-            Sunting
-          </a>
-          <button
-            type="button"
-            data-confirm-delete
-            data-item-name="Laporan Kerja Bakti — Rabu, 30 Desember 2026"
-            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
-          >
-            <svg
-              class="w-3.5 h-3.5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 6h18" />
-              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-            </svg>
-            Hapus
-          </button>
-        </div>
-      </article>
-
-      <!-- Laporan 2: 2 titik (1 milik Anda, 1 terkunci) & 5 foto -->
-      <article
-        data-filter-item
-        data-search-text="sabtu 26 desember 2026 gudang sarpras penataan ulang rak perkakas halaman parkir pembersihan saluran drainase cak budi santoso atok fakhrudin"
-        class="ppbm-card overflow-hidden"
-      >
-        <div
-          class="px-5 py-4 border-b border-base-300 bg-base-200/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
-        >
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span
-              class="w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <svg
-                class="w-[18px] h-[18px] shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4" />
-                <path d="M8 2v4" />
-                <path d="M3 10h18" />
-              </svg>
-            </span>
-            <div>
-              <h2
-                class="text-base sm:text-lg font-bold tracking-tight text-base-content"
-              >
-                Sabtu, 26 Desember 2026
-              </h2>
-              <p class="text-xs text-base-content/60 tabular-nums">
-                Diupdate: Sabtu, 26 Desember 2026, jam 17.30
-              </p>
-            </div>
-          </div>
-          <span
-            class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-semibold self-start sm:self-center shrink-0 tabular-nums"
-          >
-            2 titik
-          </span>
-        </div>
-
-        <div class="p-5 space-y-5">
-          <div class="space-y-3">
-            <p class="text-sm font-medium text-base-content/85">
-              Telah berlangsung kerja bakti di dua titik:
-            </p>
-
-            <ol
-              class="space-y-2.5"
-              aria-label="Daftar titik kerja bakti"
-            >
-              <!-- Titik 1: Milik rekan lain (nonaktif / terkunci) -->
-              <li
-                aria-disabled="true"
-                class="rounded-lg border border-dashed border-base-300 bg-base-200/65 px-4 py-3 flex items-start gap-3"
-              >
-                <span
-                  class="w-6 h-6 rounded-full bg-base-100 border border-base-300 text-xs font-semibold text-base-content/55 flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
-                  aria-hidden="true"
-                  >1</span
-                >
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div
-                    class="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <h3
-                      class="text-sm font-semibold text-base-content/65"
-                    >
-                      Gudang Sarpras
-                    </h3>
-                    <span
-                      class="tooltip tooltip-left inline-flex items-center gap-1.5"
-                      data-tip="Terkunci: hanya Cak Budi Santoso yang dapat menyunting titik ini"
-                    >
-                      <span
-                        class="badge badge-xs badge-ghost gap-1 font-medium"
-                      >
-                        <svg
-                          class="w-3 h-3 shrink-0"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <rect
-                            x="3"
-                            y="11"
-                            width="18"
-                            height="11"
-                            rx="2"
-                          />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                        Cak Budi Santoso · Terkunci
-                      </span>
-                    </span>
-                  </div>
-                  <p
-                    class="text-sm text-base-content/60 leading-relaxed"
-                  >
-                    Penataan ulang rak perkakas dan pelabelan alat kerja
-                  </p>
-                </div>
-              </li>
-
-              <!-- Titik 2: Milik Anda (dapat disunting) -->
-              <li class="ppbm-subcard px-4 py-3 flex items-start gap-3">
-                <span
-                  class="w-6 h-6 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-primary flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
-                  aria-hidden="true"
-                  >2</span
-                >
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div
-                    class="flex flex-wrap items-center justify-between gap-2"
-                  >
-                    <h3 class="text-sm font-semibold text-base-content">
-                      Halaman Parkir
-                    </h3>
-                    <span
-                      class="inline-flex items-center gap-1.5 text-[11px] text-base-content/65"
-                    >
-                      <span
-                        >Penulis:
-                        <strong class="font-medium text-base-content"
-                          >Atok Fakhrudin</strong
-                        ></span
-                      >
-                      <span
-                        class="badge badge-xs bg-primary/15 text-primary border-primary/25 font-medium"
-                        >Anda</span
-                      >
-                    </span>
-                  </div>
-                  <p
-                    class="text-sm text-base-content/75 leading-relaxed"
-                  >
-                    Pembersihan saluran drainase dan pengerukan endapan
-                    pasir
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Galeri Foto Dokumentasi (5 foto) -->
-          <div class="space-y-2 pt-3 border-t border-base-300">
-            <p
-              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
-            >
-              Dokumentasi Foto (5)
-            </p>
+    {if $reports}
+      <div class="space-y-5">
+        {foreach $reports as $report}
+          <article class="ppbm-card overflow-hidden">
+            <!-- Header Tanggal & Jumlah Titik -->
             <div
-              class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"
+              class="px-5 py-4 border-b border-base-300 bg-base-200/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
             >
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 1</span>
-                </div>
-              </div>
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 2</span>
-                </div>
-              </div>
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 3</span>
-                </div>
-              </div>
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 4</span>
-                </div>
-              </div>
-              <div
-                class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-              >
-                <div
-                  class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-                >
-                  <svg
-                    class="w-5 h-5 opacity-70"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="9" cy="9" r="2" />
-                    <path
-                      d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
-                    />
-                  </svg>
-                  <span class="text-[10px] font-medium">Foto 5</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
-        >
-          <a
-            n:href="AdminForms:communityServiceReport"
-            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
-          >
-            <svg
-              class="w-3.5 h-3.5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-              />
-              <path
-                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-              />
-            </svg>
-            Sunting
-          </a>
-          <button
-            type="button"
-            data-confirm-delete
-            data-item-name="Laporan Kerja Bakti — Sabtu, 26 Desember 2026"
-            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
-          >
-            <svg
-              class="w-3.5 h-3.5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 6h18" />
-              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-            </svg>
-            Hapus
-          </button>
-        </div>
-      </article>
-
-      <!-- Laporan 3: 1 titik (milik rekan, terkunci) & 1 foto -->
-      <article
-        data-filter-item
-        data-search-text="rabu 23 desember 2026 menara tandon utara pengecekan dan penambalan sambungan pipa pvc pak hasan basri"
-        class="ppbm-card overflow-hidden"
-      >
-        <div
-          class="px-5 py-4 border-b border-base-300 bg-base-200/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
-        >
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span
-              class="w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <svg
-                class="w-[18px] h-[18px] shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4" />
-                <path d="M8 2v4" />
-                <path d="M3 10h18" />
-              </svg>
-            </span>
-            <div>
-              <h2
-                class="text-base sm:text-lg font-bold tracking-tight text-base-content"
-              >
-                Rabu, 23 Desember 2026
-              </h2>
-              <p class="text-xs text-base-content/60 tabular-nums">
-                Diupdate: Kamis, 24 Desember 2026, jam 08.15
-              </p>
-            </div>
-          </div>
-          <span
-            class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-semibold self-start sm:self-center shrink-0 tabular-nums"
-          >
-            1 titik
-          </span>
-        </div>
-
-        <div class="p-5 space-y-5">
-          <div class="space-y-3">
-            <p class="text-sm font-medium text-base-content/85">
-              Telah berlangsung kerja bakti di satu titik:
-            </p>
-
-            <ol
-              class="space-y-2.5"
-              aria-label="Daftar titik kerja bakti"
-            >
-              <li
-                aria-disabled="true"
-                class="rounded-lg border border-dashed border-base-300 bg-base-200/65 px-4 py-3 flex items-start gap-3"
-              >
+              <div class="flex flex-wrap items-center gap-2.5">
                 <span
-                  class="w-6 h-6 rounded-full bg-base-100 border border-base-300 text-xs font-semibold text-base-content/55 flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
+                  class="w-9 h-9 rounded-lg bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0"
                   aria-hidden="true"
-                  >1</span
                 >
-                <div class="flex-1 min-w-0 space-y-1">
-                  <div
-                    class="flex flex-wrap items-center justify-between gap-2"
+                  <svg
+                    class="w-[18px] h-[18px] shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
                   >
-                    <h3
-                      class="text-sm font-semibold text-base-content/65"
-                    >
-                      Menara Tandon Utara
-                    </h3>
-                    <span
-                      class="tooltip tooltip-left inline-flex items-center gap-1.5"
-                      data-tip="Terkunci: hanya Pak Hasan Basri yang dapat menyunting titik ini"
-                    >
-                      <span
-                        class="badge badge-xs badge-ghost gap-1 font-medium"
-                      >
-                        <svg
-                          class="w-3 h-3 shrink-0"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                        >
-                          <rect
-                            x="3"
-                            y="11"
-                            width="18"
-                            height="11"
-                            rx="2"
-                          />
-                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                        Pak Hasan Basri · Terkunci
-                      </span>
-                    </span>
-                  </div>
-                  <p
-                    class="text-sm text-base-content/60 leading-relaxed"
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4" />
+                    <path d="M8 2v4" />
+                    <path d="M3 10h18" />
+                  </svg>
+                </span>
+                <div>
+                  <h2
+                    class="text-base sm:text-lg font-bold tracking-tight text-base-content"
                   >
-                    Pengecekan dan penambalan sambungan pipa PVC 2 inci
+                    {$report->activityDateLabel}
+                  </h2>
+                  <p class="text-xs text-base-content/60 tabular-nums">
+                    Diupdate: {$report->updatedAtLabel}
                   </p>
                 </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- Galeri Foto Dokumentasi (1 foto) -->
-          <div class="space-y-2 pt-3 border-t border-base-300">
-            <p
-              class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
-            >
-              Dokumentasi Foto (1)
-            </p>
-            <div
-              class="max-w-xs aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
-            >
-              <div
-                class="ppbm-grid-bg w-full h-full flex flex-col items-center justify-center gap-1 text-base-content/50 p-2 text-center"
-              >
-                <svg
-                  class="w-5 h-5 opacity-70"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <circle cx="9" cy="9" r="2" />
-                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                </svg>
-                <span class="text-[10px] font-medium">Foto 1</span>
               </div>
+              <span
+                class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-semibold self-start sm:self-center shrink-0 tabular-nums"
+              >
+                {$report->spotCount} titik
+              </span>
             </div>
-          </div>
-        </div>
 
-        <div
-          class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
-        >
+            <div class="p-5 space-y-5">
+              <!-- Kalimat Pembuka + Daftar Bernomor (<ol>) -->
+              <div class="space-y-3">
+                <p class="text-sm font-medium text-base-content/85">
+                  Telah berlangsung kerja bakti di {$report->spotCountWord} titik:
+                </p>
+
+                <ol
+                  class="space-y-2.5"
+                  aria-label="Daftar titik kerja bakti"
+                >
+                  {foreach $report->spots as $spot}
+                    {if $spot->isEditable}
+                      <li class="ppbm-subcard px-4 py-3 flex items-start gap-3">
+                        <span
+                          class="w-6 h-6 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-primary flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
+                          aria-hidden="true"
+                          >{$iterator->counter}</span
+                        >
+                        <div class="flex-1 min-w-0 space-y-1">
+                          <div
+                            class="flex flex-wrap items-center justify-between gap-2"
+                          >
+                            <h3 class="text-sm font-semibold text-base-content">
+                              {$spot->title}
+                            </h3>
+                            <span
+                              class="inline-flex items-center gap-1.5 text-[11px] text-base-content/65"
+                            >
+                              <span
+                                >Penulis:
+                                <strong class="font-medium text-base-content"
+                                  >{$spot->authorLabel}</strong
+                                ></span
+                              >
+                              {if $spot->isOwner}
+                                <span
+                                  class="badge badge-xs bg-primary/15 text-primary border-primary/25 font-medium"
+                                  >Anda</span
+                                >
+                              {/if}
+                            </span>
+                          </div>
+                          <p
+                            class="text-sm text-base-content/75 leading-relaxed"
+                          >
+                            {$spot->description}
+                          </p>
+                        </div>
+                      </li>
+                    {else}
+                      <li
+                        aria-disabled="true"
+                        class="rounded-lg border border-dashed border-base-300 bg-base-200/65 px-4 py-3 flex items-start gap-3"
+                      >
+                        <span
+                          class="w-6 h-6 rounded-full bg-base-100 border border-base-300 text-xs font-semibold text-base-content/55 flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
+                          aria-hidden="true"
+                          >{$iterator->counter}</span
+                        >
+                        <div class="flex-1 min-w-0 space-y-1">
+                          <div
+                            class="flex flex-wrap items-center justify-between gap-2"
+                          >
+                            <h3
+                              class="text-sm font-semibold text-base-content/65"
+                            >
+                              {$spot->title}
+                            </h3>
+                            <span
+                              class="tooltip tooltip-left inline-flex items-center gap-1.5"
+                              data-tip="Terkunci: hanya {$spot->authorLabel} yang dapat menyunting titik ini"
+                            >
+                              <span
+                                class="badge badge-xs badge-ghost gap-1 font-medium"
+                              >
+                                <svg
+                                  class="w-3 h-3 shrink-0"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <rect
+                                    x="3"
+                                    y="11"
+                                    width="18"
+                                    height="11"
+                                    rx="2"
+                                  />
+                                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
+                                {$spot->authorLabel} · Terkunci
+                              </span>
+                            </span>
+                          </div>
+                          <p
+                            class="text-sm text-base-content/60 leading-relaxed"
+                          >
+                            {$spot->description}
+                          </p>
+                        </div>
+                      </li>
+                    {/if}
+                  {/foreach}
+                </ol>
+              </div>
+
+              <!-- Galeri Foto Dokumentasi -->
+              {var $photoCount = count($report->photos)}
+              {if $photoCount > 0}
+                <div class="space-y-2 pt-3 border-t border-base-300">
+                  <p
+                    class="text-[11px] font-bold uppercase tracking-wider text-base-content/55"
+                  >
+                    Dokumentasi Foto ({$photoCount})
+                  </p>
+                  {if $photoCount === 1}
+                    {var $singlePhoto = $report->photos[0]}
+                    <div
+                      class="max-w-xs aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
+                    >
+                      <img
+                        src="{$basePath}/{$singlePhoto->filePath}"
+                        alt="Foto kerja bakti {$report->activityDateLabel}"
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                  {else}
+                    {var $gridCols = $photoCount >= 5 ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5' : 'grid-cols-2 sm:grid-cols-3'}
+                    <div class="grid {$gridCols} gap-2.5">
+                      {foreach $report->photos as $photo}
+                        <div
+                          class="aspect-[4/3] rounded-lg border border-base-300 bg-base-200 overflow-hidden"
+                        >
+                          <img
+                            src="{$basePath}/{$photo->filePath}"
+                            alt="Foto kerja bakti {$report->activityDateLabel} ({$iterator->counter})"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                          />
+                        </div>
+                      {/foreach}
+                    </div>
+                  {/if}
+                </div>
+              {/if}
+            </div>
+
+            <!-- Bar Aksi Kartu -->
+            {if $canWrite}
+              <div
+                class="px-5 py-3 bg-base-200/50 border-t border-base-300 flex items-center justify-end gap-1.5"
+              >
+                <a
+                  n:href="AdminForms:communityServiceReport, id => $report->id"
+                  class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
+                >
+                  <svg
+                    class="w-3.5 h-3.5 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                    />
+                    <path
+                      d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                    />
+                  </svg>
+                  Sunting
+                </a>
+
+                {if $report->canDelete}
+                  {var $deleteFormName = "deleteCommunityServiceReportForm-{$report->id}"}
+                  <form n:name="$deleteFormName" class="shrink-0">
+                    <button
+                      n:name="delete"
+                      data-delete-csr-submit
+                      class="hidden"
+                      aria-hidden="true"
+                      tabindex="-1"
+                    ></button>
+                    <button
+                      type="button"
+                      data-delete-csr
+                      data-item-name="Laporan Kerja Bakti — {$report->activityDateLabel}"
+                      class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
+                    >
+                      <svg
+                        class="w-3.5 h-3.5 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                      </svg>
+                      Hapus
+                    </button>
+                  </form>
+                {/if}
+              </div>
+            {/if}
+          </article>
+        {/foreach}
+      </div>
+    {else}
+      <!-- Empty State -->
+      <div class="ppbm-card py-10 px-6 text-center space-y-2.5">
+        {if $q !== ''}
+          <p class="text-sm text-base-content/70">
+            Tidak ada Laporan Kerja Bakti yang sesuai dengan kata kunci
+            <strong class="text-base-content">{$q}</strong>.
+          </p>
           <a
-            n:href="AdminForms:communityServiceReport"
-            class="btn btn-xs btn-outline border-base-300 bg-base-100 gap-1.5"
+            n:href="this, page => null, q => null"
+            class="btn btn-xs btn-outline border-base-300"
           >
-            <svg
-              class="w-3.5 h-3.5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-              />
-              <path
-                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
-              />
-            </svg>
-            Sunting
+            Atur ulang pencarian
           </a>
-          <button
-            type="button"
-            data-confirm-delete
-            data-item-name="Laporan Kerja Bakti — Rabu, 23 Desember 2026"
-            class="btn btn-xs btn-ghost text-error hover:bg-error/10 gap-1.5"
-          >
-            <svg
-              class="w-3.5 h-3.5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+        {else}
+          <p class="text-sm text-base-content/70">
+            Belum ada Laporan Kerja Bakti yang diterbitkan.
+          </p>
+          {if $canWrite}
+            <a
+              n:href="AdminForms:communityServiceReport"
+              class="btn btn-xs btn-primary"
             >
-              <path d="M3 6h18" />
-              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-            </svg>
-            Hapus
-          </button>
+              Tulis Laporan Pertama
+            </a>
+          {/if}
+        {/if}
+      </div>
+    {/if}
+
+    <!-- Navigasi halaman responsif (mobile, tablet, desktop) -->
+    {if $totalReports > 0 && $totalPages > 1}
+      <div
+        class="ppbm-card px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      >
+        <p
+          class="text-xs text-base-content/65 tabular-nums text-center sm:text-left"
+        >
+          Menampilkan {$rangeStart}–{$rangeEnd} dari {$totalReports} Laporan Kerja Bakti
+        </p>
+
+        {* Mobile *}
+        <div class="join sm:hidden w-full grid grid-cols-3">
+          {if $page <= 1}
+            <span
+              aria-disabled="true"
+              class="join-item btn btn-sm btn-outline border-base-300 btn-disabled"
+            >
+              « Sblm
+            </span>
+          {else}
+            <a
+              n:href="this, page => $page - 1, q => $q !== '' ? $q : null"
+              class="join-item btn btn-sm btn-outline border-base-300"
+            >
+              « Sblm
+            </a>
+          {/if}
+          <span
+            class="join-item btn btn-sm btn-ghost border border-base-300 pointer-events-none tabular-nums text-xs"
+          >
+            Hal. {$page} / {$totalPages}
+          </span>
+          {if $page >= $totalPages}
+            <span
+              aria-disabled="true"
+              class="join-item btn btn-sm btn-outline border-base-300 btn-disabled"
+            >
+              Brkt »
+            </span>
+          {else}
+            <a
+              n:href="this, page => $page + 1, q => $q !== '' ? $q : null"
+              class="join-item btn btn-sm btn-outline border-base-300"
+            >
+              Brkt »
+            </a>
+          {/if}
         </div>
-      </article>
-    </div>
 
-    <!-- Empty State Pencarian -->
-    <div
-      data-filter-empty
-      class="hidden ppbm-card py-10 px-6 text-center space-y-2.5"
-    >
-      <p class="text-sm text-base-content/70">
-        Tidak ada Laporan Kerja Bakti yang sesuai dengan kata kunci
-        pencarian.
-      </p>
-      <button
-        type="button"
-        data-filter-reset
-        class="btn btn-xs btn-outline border-base-300"
-      >
-        Atur ulang pencarian
-      </button>
-    </div>
+        {* Tablet & Desktop *}
+        <div class="join hidden sm:inline-flex justify-end">
+          {if $page <= 1}
+            <span
+              aria-disabled="true"
+              aria-label="Halaman sebelumnya"
+              class="join-item btn btn-sm btn-outline border-base-300 btn-disabled"
+            >
+              «
+            </span>
+          {else}
+            <a
+              n:href="this, page => $page - 1, q => $q !== '' ? $q : null"
+              aria-label="Halaman sebelumnya"
+              class="join-item btn btn-sm btn-outline border-base-300"
+            >
+              «
+            </a>
+          {/if}
 
-    <!-- Navigasi halaman statis responsif (mobile, tablet, desktop) -->
-    <div
-      class="ppbm-card px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-    >
-      <p
-        class="text-xs text-base-content/65 tabular-nums text-center sm:text-left"
-      >
-        Menampilkan 1–3 dari 18 Laporan Kerja Bakti
-      </p>
-      <div class="join sm:hidden w-full grid grid-cols-3">
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300"
-          disabled
-        >
-          « Sblm
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-ghost border border-base-300 pointer-events-none tabular-nums text-xs"
-        >
-          Hal. 1 / 6
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300"
-        >
-          Brkt »
-        </button>
+          {foreach $paginationPages as $p}
+            {if $p === null}
+              <span
+                class="join-item btn btn-sm btn-outline border-base-300 pointer-events-none"
+                aria-hidden="true"
+              >
+                …
+              </span>
+            {elseif $p === $page}
+              <span
+                aria-current="page"
+                class="join-item btn btn-sm btn-primary tabular-nums"
+              >
+                {$p}
+              </span>
+            {else}
+              <a
+                n:href="this, page => $p, q => $q !== '' ? $q : null"
+                class="join-item btn btn-sm btn-outline border-base-300 tabular-nums"
+              >
+                {$p}
+              </a>
+            {/if}
+          {/foreach}
+
+          {if $page >= $totalPages}
+            <span
+              aria-disabled="true"
+              aria-label="Halaman berikutnya"
+              class="join-item btn btn-sm btn-outline border-base-300 btn-disabled"
+            >
+              »
+            </span>
+          {else}
+            <a
+              n:href="this, page => $page + 1, q => $q !== '' ? $q : null"
+              aria-label="Halaman berikutnya"
+              class="join-item btn btn-sm btn-outline border-base-300"
+            >
+              »
+            </a>
+          {/if}
+        </div>
       </div>
-      <div class="join hidden sm:inline-flex justify-end">
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300"
-          aria-label="Halaman sebelumnya"
-          disabled
-        >
-          «
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-primary tabular-nums"
-          aria-current="page"
-        >
-          1
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300 tabular-nums"
-        >
-          2
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300 tabular-nums"
-        >
-          3
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300 hidden md:inline-flex pointer-events-none"
-        >
-          …
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300 hidden md:inline-flex tabular-nums"
-        >
-          6
-        </button>
-        <button
-          type="button"
-          class="join-item btn btn-sm btn-outline border-base-300"
-          aria-label="Halaman berikutnya"
-        >
-          »
-        </button>
-      </div>
-    </div>
+    {/if}
   </section>
 </main>
+
+{* Modal Hapus Laporan (satu instance dipakai bersama semua kartu) *}
+<dialog id="modal-delete-csr" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box ppbm-card shadow-lg max-w-md">
+    <div class="flex items-start gap-3">
+      <div
+        class="w-10 h-10 rounded-lg bg-error/15 text-error flex items-center justify-center shrink-0"
+        aria-hidden="true"
+      >
+        <svg
+          class="w-5 h-5 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <h3 class="font-semibold text-base text-base-content">
+          Konfirmasi Hapus Laporan Kerja Bakti
+        </h3>
+        <p class="text-sm text-base-content/75 mt-1 leading-relaxed">
+          Yakin ingin menghapus
+          <strong id="delete-csr-name" class="text-base-content"
+            >laporan ini</strong
+          >? Seluruh titik dan foto dokumentasi di dalamnya akan ikut terhapus
+          secara permanen.
+        </p>
+      </div>
+    </div>
+
+    <div class="modal-action mt-5">
+      <button type="button" class="btn btn-sm btn-ghost" data-modal-close>
+        Batal
+      </button>
+      <button type="button" id="delete-csr-confirm" class="btn btn-sm btn-error">
+        Ya, Hapus
+      </button>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>tutup</button></form>
+</dialog>

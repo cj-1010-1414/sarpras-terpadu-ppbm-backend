@@ -1,24 +1,58 @@
-// preview blog (icon mata)
-function initBlogPreviewModal() {
-  const dialog = document.getElementById("modal-blog-preview");
-  if (!(dialog instanceof HTMLDialogElement)) return;
+function initDeleteReportModal() {
+  const dialog = document.getElementById("modal-delete-csr");
+  const nameEl = document.getElementById("delete-csr-name");
+  const confirmBtn = document.getElementById("delete-csr-confirm");
 
-  const titleEl = dialog.querySelector("[data-bp-title]");
-  const metaEl = dialog.querySelector("[data-bp-meta]");
-  const divEl = dialog.querySelector("[data-bp-div]");
-  const bodyEl = dialog.querySelector("[data-bp-body]");
+  if (
+    !(dialog instanceof HTMLDialogElement) ||
+    !(confirmBtn instanceof HTMLButtonElement)
+  ) {
+    return;
+  }
 
-  document.querySelectorAll("[data-blog-preview]").forEach((btn) => {
+  let activeSubmitBtn = null;
+
+  document.querySelectorAll("[data-delete-csr]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (titleEl) titleEl.textContent = btn.getAttribute("data-title") || "";
-      if (metaEl) metaEl.textContent = btn.getAttribute("data-meta") || "";
-      if (divEl) divEl.textContent = btn.getAttribute("data-division") || "";
-      if (bodyEl) bodyEl.textContent = btn.getAttribute("data-excerpt") || "";
+      const submitBtn = btn
+        .closest("form")
+        ?.querySelector("[data-delete-csr-submit]");
+      if (!(submitBtn instanceof HTMLButtonElement)) return;
+
+      activeSubmitBtn = submitBtn;
+      confirmBtn.disabled = false;
+
+      if (nameEl) {
+        nameEl.textContent =
+          btn.getAttribute("data-item-name") || "laporan ini";
+      }
+
       dialog.showModal();
     });
+  });
+
+  dialog.querySelectorAll("[data-modal-close]").forEach((btn) => {
+    btn.addEventListener("click", () => dialog.close());
+  });
+
+  dialog.addEventListener("close", () => {
+    activeSubmitBtn = null;
+  });
+
+  confirmBtn.addEventListener("click", () => {
+    const targetBtn = activeSubmitBtn;
+    if (!targetBtn) {
+      dialog.close();
+      return;
+    }
+
+    confirmBtn.disabled = true;
+    activeSubmitBtn = null;
+    dialog.close();
+    targetBtn.click();
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initBlogPreviewModal();
+  initDeleteReportModal();
 });

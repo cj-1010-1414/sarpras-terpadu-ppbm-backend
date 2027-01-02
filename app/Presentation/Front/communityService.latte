@@ -17,7 +17,7 @@
       <div class="breadcrumbs text-xs sm:text-sm text-base-content/70 p-0">
         <ul>
           <li>
-            <a href="/pages/home/" class="link link-hover">Depan</a>
+            <a n:href="Front:default" class="link link-hover">Depan</a>
           </li>
           <li class="font-medium text-base-content">Blog Kerja Bakti</li>
         </ul>
@@ -48,6 +48,8 @@
       class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-base-300"
     >
       <form
+        method="get"
+        action="{link this, page => null, q => null, urutkan => null}"
         role="search"
         class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto flex-1 max-w-xl"
       >
@@ -70,6 +72,7 @@
           <input
             type="search"
             name="q"
+            value="{$q}"
             placeholder="Cari lokasi atau kegiatan..."
             aria-label="Cari laporan kerja bakti"
             class="grow"
@@ -79,503 +82,382 @@
         <select
           name="urutkan"
           aria-label="Urutkan laporan"
+          onchange="this.form.submit()"
           class="select w-full sm:w-40"
         >
-          <option value="terbaru" selected>Terbaru</option>
-          <option value="terlama">Terlama</option>
+          <option value="terbaru" n:attr="selected: $sort === 'terbaru'">Terbaru</option>
+          <option value="terlama" n:attr="selected: $sort === 'terlama'">Terlama</option>
         </select>
       </form>
 
       <p
         class="text-xs sm:text-sm text-base-content/65 sm:text-right shrink-0"
       >
-        Menampilkan
-        <span class="font-semibold text-base-content">1–2</span> dari
-        <span class="font-semibold text-base-content">24</span> laporan
+        {if $totalReports > 0}
+          Menampilkan
+          <span class="font-semibold text-base-content">{$rangeStart}–{$rangeEnd}</span>
+          dari
+          <span class="font-semibold text-base-content">{$totalReports}</span>
+          laporan
+        {else}
+          <span class="font-semibold text-base-content">0</span> laporan
+        {/if}
       </p>
     </div>
 
     <!-- Blog List -->
-    <ul class="space-y-6 lg:space-y-8">
-      <!-- Blog Card 1 -->
-      <li
-        class="rounded-box bg-base-100 border border-base-300 overflow-hidden shadow-xs"
-      >
-        <article class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Text Column -->
-          <div class="lg:col-span-5 flex flex-col">
-            <div
-              class="bg-primary text-primary-content px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3"
-            >
-              <h2 class="font-bold text-base sm:text-lg">
-                Rabu, 13 September 2026
-              </h2>
-              <span
-                class="badge badge-sm bg-primary-content/15 text-primary-content border-0 shrink-0"
-              >
-                3 titik
-              </span>
-            </div>
-
-            <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
-              <p class="text-sm sm:text-base font-medium text-base-content">
-                Telah berlangsung kerja bakti di tiga titik:
-              </p>
-
-              <ol class="space-y-3">
-                <li class="flex items-start gap-3">
+    {if $reports}
+      <ul class="space-y-6 lg:space-y-8">
+        {foreach $reports as $report}
+          {var $hasPhotos = count($report->photos) > 0}
+          <li
+            class="rounded-box bg-base-100 border border-base-300 overflow-hidden shadow-xs"
+          >
+            <article class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Text Column -->
+              <div class="{$hasPhotos ? 'lg:col-span-5' : 'lg:col-span-12'} flex flex-col">
+                <div
+                  class="bg-primary text-primary-content px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3"
+                >
+                  <h2 class="font-bold text-base sm:text-lg">
+                    {$report->activityDateLabel}
+                  </h2>
                   <span
-                    class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                    class="badge badge-sm bg-primary-content/15 text-primary-content border-0 shrink-0"
                   >
-                    1
-                  </span>
-                  <div>
-                    <div class="font-semibold text-sm sm:text-base">
-                      Masjid
-                    </div>
-                    <div class="text-sm text-base-content/75">
-                      Pengecoran tembok tahap dua
-                    </div>
-                  </div>
-                </li>
-
-                <li class="flex items-start gap-3">
-                  <span
-                    class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
-                  >
-                    2
-                  </span>
-                  <div>
-                    <div class="font-semibold text-sm sm:text-base">
-                      Lapangan
-                    </div>
-                    <div class="text-sm text-base-content/75">
-                      Pemotongan rumput
-                    </div>
-                  </div>
-                </li>
-
-                <li class="flex items-start gap-3">
-                  <span
-                    class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
-                  >
-                    3
-                  </span>
-                  <div>
-                    <div class="font-semibold text-sm sm:text-base">
-                      MCK Utara
-                    </div>
-                    <div class="text-sm text-base-content/75">
-                      Perawatan toilet
-                    </div>
-                  </div>
-                </li>
-              </ol>
-
-              <div
-                class="mt-auto pt-4 border-t border-base-200 flex items-center justify-between gap-2 text-xs sm:text-sm italic text-base-content/60"
-              >
-                <div>
-                  <span>Diupdate:</span>
-                  <span class="text-base-content/80">
-                    Rabu, 13 September 2026, jam 20.00
+                    {$report->spotCount} titik
                   </span>
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <!-- Masonry Gallery Column -->
-          <div
-            class="lg:col-span-7 p-4 sm:p-6 bg-base-200/40 border-t lg:border-t-0 lg:border-l border-base-200"
-          >
-            <div class="columns-2 sm:columns-3 gap-3 sm:gap-4">
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 1"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/1.jpg"
-                  alt="Dokumentasi kerja bakti 1"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
+                  <p class="text-sm sm:text-base font-medium text-base-content">
+                    Telah berlangsung kerja bakti di {$report->spotCountWord} titik:
+                  </p>
 
-              <!-- Portrait image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 2"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/2.jpg"
-                  alt="Dokumentasi kerja bakti 2"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
+                  <ol class="space-y-3">
+                    {foreach $report->spots as $spot}
+                      <li class="flex items-start gap-3">
+                        <span
+                          class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                        >
+                          {$iterator->counter}
+                        </span>
+                        <div>
+                          <div class="font-semibold text-sm sm:text-base">
+                            {$spot->title}
+                          </div>
+                          <div class="text-sm text-base-content/75">
+                            {$spot->description}
+                          </div>
+                        </div>
+                      </li>
+                    {/foreach}
+                  </ol>
 
-              <!-- Landscape image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 3"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/3.jpg"
-                  alt="Dokumentasi kerja bakti 3"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-
-              <!-- Square image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 4"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/4.jpg"
-                  alt="Dokumentasi kerja bakti 4"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-
-              <!-- Tall portrait image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 5"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/5.jpg"
-                  alt="Dokumentasi kerja bakti 5"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-            </div>
-          </div>
-        </article>
-      </li>
-
-      <!-- Blog Card 2 -->
-      <li
-        class="rounded-box bg-base-100 border border-base-300 overflow-hidden shadow-xs"
-      >
-        <article class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Text Column -->
-          <div class="lg:col-span-5 flex flex-col">
-            <div
-              class="bg-primary text-primary-content px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3"
-            >
-              <h2 class="font-bold text-base sm:text-lg">
-                Rabu, 13 September 2026
-              </h2>
-              <span
-                class="badge badge-sm bg-primary-content/15 text-primary-content border-0 shrink-0"
-              >
-                3 titik
-              </span>
-            </div>
-
-            <div class="p-5 sm:p-6 flex-1 flex flex-col gap-4">
-              <p class="text-sm sm:text-base font-medium text-base-content">
-                Telah berlangsung kerja bakti di tiga titik:
-              </p>
-
-              <ol class="space-y-3">
-                <li class="flex items-start gap-3">
-                  <span
-                    class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
+                  <div
+                    class="mt-auto pt-4 border-t border-base-200 flex items-center justify-between gap-2 text-xs sm:text-sm italic text-base-content/60"
                   >
-                    1
-                  </span>
-                  <div>
-                    <div class="font-semibold text-sm sm:text-base">
-                      Masjid
-                    </div>
-                    <div class="text-sm text-base-content/75">
-                      Pengecoran tembok tahap dua
+                    <div>
+                      <span>Diupdate:</span>
+                      <span class="text-base-content/80">
+                        {$report->updatedAtLabel}
+                      </span>
                     </div>
                   </div>
-                </li>
-
-                <li class="flex items-start gap-3">
-                  <span
-                    class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
-                  >
-                    2
-                  </span>
-                  <div>
-                    <div class="font-semibold text-sm sm:text-base">
-                      Lapangan
-                    </div>
-                    <div class="text-sm text-base-content/75">
-                      Pemotongan rumput
-                    </div>
-                  </div>
-                </li>
-
-                <li class="flex items-start gap-3">
-                  <span
-                    class="badge badge-soft badge-primary badge-sm font-bold shrink-0 mt-0.5"
-                  >
-                    3
-                  </span>
-                  <div>
-                    <div class="font-semibold text-sm sm:text-base">
-                      MCK Utara
-                    </div>
-                    <div class="text-sm text-base-content/75">
-                      Perawatan toilet
-                    </div>
-                  </div>
-                </li>
-              </ol>
-
-              <div
-                class="mt-auto pt-4 border-t border-base-200 flex items-center justify-between gap-2 text-xs sm:text-sm italic text-base-content/60"
-              >
-                <div>
-                  <span>Diupdate:</span>
-                  <span class="text-base-content/80">
-                    Rabu, 13 September 2026, jam 20.00
-                  </span>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- Masonry Gallery Column -->
-          <div
-            class="lg:col-span-7 p-4 sm:p-6 bg-base-200/40 border-t lg:border-t-0 lg:border-l border-base-200"
+              <!-- Masonry Gallery Column -->
+              {if $hasPhotos}
+                <div
+                  class="lg:col-span-7 p-4 sm:p-6 bg-base-200/40 border-t lg:border-t-0 lg:border-l border-base-200"
+                >
+                  <div class="columns-2 sm:columns-3 gap-3 sm:gap-4">
+                    {foreach $report->photos as $photo}
+                      <button
+                        type="button"
+                        data-lightbox-trigger
+                        data-caption="{$report->activityDateLabel} — Dokumentasi {$iterator->counter}"
+                        class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
+                      >
+                        <img
+                          src="{$basePath}/{$photo->filePath}"
+                          alt="Dokumentasi kerja bakti {$report->activityDateLabel} ({$iterator->counter})"
+                          loading="lazy"
+                          class="w-full h-auto block transition-transform duration-300 hover:scale-105"
+                        />
+                      </button>
+                    {/foreach}
+                  </div>
+                </div>
+              {/if}
+            </article>
+          </li>
+        {/foreach}
+      </ul>
+    {else}
+      <div class="rounded-box bg-base-100 border border-base-300 py-10 px-6 text-center space-y-2.5">
+        {if $q !== ''}
+          <p class="text-sm text-base-content/70">
+            Tidak ada laporan kerja bakti yang sesuai dengan kata kunci
+            <strong class="text-base-content">{$q}</strong>.
+          </p>
+          <a
+            n:href="this, page => null, q => null, urutkan => $sort === 'terlama' ? 'terlama' : null"
+            class="btn btn-sm btn-ghost border border-base-300"
           >
-            <div class="columns-2 sm:columns-3 gap-3 sm:gap-4">
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 1"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/1.jpg"
-                  alt="Dokumentasi kerja bakti 1"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-
-              <!-- Portrait image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 2"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/2.jpg"
-                  alt="Dokumentasi kerja bakti 2"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-
-              <!-- Landscape image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 3"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/3.jpg"
-                  alt="Dokumentasi kerja bakti 3"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-
-              <!-- Square image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 4"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/4.jpg"
-                  alt="Dokumentasi kerja bakti 4"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-
-              <!-- Tall portrait image -->
-              <button
-                type="button"
-                data-lightbox-trigger
-                data-caption="Rabu, 13 September 2026 — Dokumentasi 5"
-                class="block w-full break-inside-avoid mb-3 sm:mb-4 overflow-hidden rounded-box bg-base-300 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                <img
-                  src="/src/assets/pages/blog-kerja-bakti/5.jpg"
-                  alt="Dokumentasi kerja bakti 5"
-                  class="w-full h-auto block transition-transform duration-300 hover:scale-105"
-                />
-              </button>
-            </div>
-          </div>
-        </article>
-      </li>
-    </ul>
+            Atur ulang pencarian
+          </a>
+        {else}
+          <p class="text-sm text-base-content/70">
+            Belum ada laporan kerja bakti yang dipublikasikan.
+          </p>
+        {/if}
+      </div>
+    {/if}
 
     <!-- PAGINATION -->
-    <nav
-      aria-label="Navigasi halaman blog kerja bakti"
-      class="pt-6 border-t border-base-300"
-    >
-      <!-- Mobile (< sm): Compact Prev / Current / Next -->
-      <div
-        class="grid sm:hidden grid-cols-[1fr_auto_1fr] items-center gap-2"
+    {if $totalReports > 0 && $totalPages > 1}
+      <nav
+        aria-label="Navigasi halaman blog kerja bakti"
+        class="pt-6 border-t border-base-300"
       >
-        <a
-          aria-disabled="true"
-          tabindex="-1"
-          class="btn btn-sm btn-neutral btn-disabled justify-start gap-1"
+        <!-- Mobile (< sm): Compact Prev / Current / Next -->
+        <div
+          class="grid sm:hidden grid-cols-[1fr_auto_1fr] items-center gap-2"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-4 shrink-0"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M15.75 19.5 8.25 12l7.5-7.5"
-            />
-          </svg>
-          Sebelumnya
-        </a>
-
-        <span
-          class="px-2 text-xs font-semibold text-base-content/75 whitespace-nowrap"
-        >
-          Hal. 1 / 12
-        </span>
-
-        <a href="?page=2" class="btn btn-sm btn-neutral justify-end gap-1">
-          Selanjutnya
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-4 shrink-0"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="m8.25 4.5 7.5 7.5-7.5 7.5"
-            />
-          </svg>
-        </a>
-      </div>
-
-      <!-- Tablet & Desktop (>= sm): Full Numbered Join Bar -->
-      <div class="hidden sm:flex items-center justify-between gap-4">
-        <p class="text-sm text-base-content/65">
-          Halaman
-          <span class="font-semibold text-base-content">1</span> dari
-          <span class="font-semibold text-base-content">12</span>
-        </p>
-
-        <div class="join">
-          <a
-            aria-disabled="true"
-            tabindex="-1"
-            class="join-item btn btn-sm md:btn-md btn-neutral btn-disabled gap-1"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="size-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
+          {if $page <= 1}
+            <a
+              aria-disabled="true"
+              tabindex="-1"
+              class="btn btn-sm btn-neutral btn-disabled justify-start gap-1"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15.75 19.5 8.25 12l7.5-7.5"
-              />
-            </svg>
-            Sebelumnya
-          </a>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-4 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 19.5 8.25 12l7.5-7.5"
+                />
+              </svg>
+              Sebelumnya
+            </a>
+          {else}
+            <a
+              n:href="this, page => $page - 1, q => $q !== '' ? $q : null, urutkan => $sort === 'terlama' ? 'terlama' : null"
+              class="btn btn-sm btn-neutral justify-start gap-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-4 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 19.5 8.25 12l7.5-7.5"
+                />
+              </svg>
+              Sebelumnya
+            </a>
+          {/if}
 
-          <a
-            href="?page=1"
-            aria-current="page"
-            class="join-item btn btn-sm md:btn-md btn-primary btn-active"
-          >
-            1
-          </a>
-          <a
-            href="?page=2"
-            class="join-item btn btn-sm md:btn-md btn-ghost border border-base-300"
-          >
-            2
-          </a>
-          <a
-            href="?page=3"
-            class="join-item btn btn-sm md:btn-md btn-ghost border border-base-300"
-          >
-            3
-          </a>
           <span
-            class="join-item btn btn-sm md:btn-md btn-disabled bg-base-100 border border-base-300"
-            aria-hidden="true"
+            class="px-2 text-xs font-semibold text-base-content/75 whitespace-nowrap"
           >
-            …
+            Hal. {$page} / {$totalPages}
           </span>
-          <a
-            href="?page=12"
-            class="join-item btn btn-sm md:btn-md btn-ghost border border-base-300"
-          >
-            12
-          </a>
 
-          <a
-            href="?page=2"
-            class="join-item btn btn-sm md:btn-md btn-neutral gap-1"
-          >
-            Selanjutnya
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="size-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
+          {if $page >= $totalPages}
+            <a
+              aria-disabled="true"
+              tabindex="-1"
+              class="btn btn-sm btn-neutral btn-disabled justify-end gap-1"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-              />
-            </svg>
-          </a>
+              Selanjutnya
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-4 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </a>
+          {else}
+            <a
+              n:href="this, page => $page + 1, q => $q !== '' ? $q : null, urutkan => $sort === 'terlama' ? 'terlama' : null"
+              class="btn btn-sm btn-neutral justify-end gap-1"
+            >
+              Selanjutnya
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="size-4 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                />
+              </svg>
+            </a>
+          {/if}
         </div>
-      </div>
-    </nav>
+
+        <!-- Tablet & Desktop (>= sm): Full Numbered Join Bar -->
+        <div class="hidden sm:flex items-center justify-between gap-4">
+          <p class="text-sm text-base-content/65">
+            Halaman
+            <span class="font-semibold text-base-content">{$page}</span> dari
+            <span class="font-semibold text-base-content">{$totalPages}</span>
+          </p>
+
+          <div class="join">
+            {if $page <= 1}
+              <a
+                aria-disabled="true"
+                tabindex="-1"
+                class="join-item btn btn-sm md:btn-md btn-neutral btn-disabled gap-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 19.5 8.25 12l7.5-7.5"
+                  />
+                </svg>
+                Sebelumnya
+              </a>
+            {else}
+              <a
+                n:href="this, page => $page - 1, q => $q !== '' ? $q : null, urutkan => $sort === 'terlama' ? 'terlama' : null"
+                class="join-item btn btn-sm md:btn-md btn-neutral gap-1"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 19.5 8.25 12l7.5-7.5"
+                  />
+                </svg>
+                Sebelumnya
+              </a>
+            {/if}
+
+            {foreach $paginationPages as $p}
+              {if $p === null}
+                <span
+                  class="join-item btn btn-sm md:btn-md btn-disabled bg-base-100 border border-base-300"
+                  aria-hidden="true"
+                >
+                  …
+                </span>
+              {elseif $p === $page}
+                <a
+                  aria-current="page"
+                  class="join-item btn btn-sm md:btn-md btn-primary btn-active"
+                >
+                  {$p}
+                </a>
+              {else}
+                <a
+                  n:href="this, page => $p, q => $q !== '' ? $q : null, urutkan => $sort === 'terlama' ? 'terlama' : null"
+                  class="join-item btn btn-sm md:btn-md btn-ghost border border-base-300"
+                >
+                  {$p}
+                </a>
+              {/if}
+            {/foreach}
+
+            {if $page >= $totalPages}
+              <a
+                aria-disabled="true"
+                tabindex="-1"
+                class="join-item btn btn-sm md:btn-md btn-neutral btn-disabled gap-1"
+              >
+                Selanjutnya
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                  />
+                </svg>
+              </a>
+            {else}
+              <a
+                n:href="this, page => $page + 1, q => $q !== '' ? $q : null, urutkan => $sort === 'terlama' ? 'terlama' : null"
+                class="join-item btn btn-sm md:btn-md btn-neutral gap-1"
+              >
+                Selanjutnya
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                  />
+                </svg>
+              </a>
+            {/if}
+          </div>
+        </div>
+      </nav>
+    {/if}
   </section>
 </main>
 

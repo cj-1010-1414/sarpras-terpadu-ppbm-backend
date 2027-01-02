@@ -6,6 +6,7 @@ namespace App\Presentation\Admin;
 
 use App\Model\AvatarStorage;
 use App\Model\UserFacade;
+use App\Model\CommunityServiceReportFacade;
 use App\Presentation\SecuredPresenter;
 use Nette\Application\UI\Form;
 use Nette\Application\UI\Multiplier;
@@ -15,8 +16,11 @@ final class AdminPresenter extends SecuredPresenter
 {
     private ActiveRow $currentUserRow;
 
+    private const CSR_ADMIN_PER_PAGE = 2;
+
     public function __construct(
         private AvatarStorage $avatarStorage,
+        private CommunityServiceReportFacade $communityServiceReportFacade,
     ) {
         parent::__construct();
     }
@@ -320,6 +324,85 @@ final class AdminPresenter extends SecuredPresenter
                     }
 
                     $this->flashMessage('Akun berhasil dihapus.', 'success');
+                } catch (\RuntimeException $e) {
+                    $this->flashMessage($e->getMessage(), 'error');
+                }
+
+                $this->redirect('this');
+            };
+
+            return $form;
+        });
+    }
+
+    private function requireAdminAccount(): ActiveRow
+    {
+        $actor = $this->currentAccount
+            ?? $this->userFacade->getAccessState((int) $this->getUser()->getId());
+
+        if (!$actor || $actor->status !== 'approved' || !in_array($actor->role, ['admin', 'super_admin'], true)) {
+            $this->error('Akses ditolak.', 403);
+        }
+
+        return $actor;
+    }
+
+    private function requireCommunityServiceWriter(): ActiveRow
+    {
+        $actor = $this->requireAdminAccount();
+        if (!$this->communityServiceReportFacade->canWriteReport($actor)) {
+            $this->error('Akses ditolak. Anda tidak memiliki izin mengelola laporan kerja bakti.', 403);
+        }
+
+        return $actor;
+    }
+
+    public function renderCommunityServiceReport(int $page = 1, string $q = ''): void
+    {
+        $actor = $this->requireAdminAccount();
+        $isSuperAdmin = $actor->role === 'super_admin';
+        $canWrite = $this->communityServiceReportFacade->canWriteReport($actor);
+        $query = trim($q);
+
+        $result = $this->communityServiceReportFacade->getReportsPage(
+            page: $page,
+            perPage: self::CSR_ADMIN_PER_PAGE,
+            search: $query,
+            sort: 'terbaru',
+            actorId: (int) $actor->id,
+            isSuperAdmin: $isSuperAdmin,
+            canWrite: $canWrite,
+            includeAuthors: true,
+        );
+
+        $this->template->reports = $result['reports'];
+        $this->template->q = $query;
+        $this->template->page = $result['page'];
+        $this->template->totalReports = $result['totalReports'];
+        $this->template->totalPages = $result['totalPages'];
+        $this->template->rangeStart = $result['rangeStart'];
+        $this->template->rangeEnd = $result['rangeEnd'];
+        $this->template->paginationPages = $result['paginationPages'];
+        $this->template->canWrite = $canWrite;
+    }
+
+    protected function createComponentDeleteCommunityServiceReportForm(): Multiplier
+    {
+        $this->requireCommunityServiceWriter();
+
+        return new Multiplier(function (string $reportId): Form {
+            $form = new Form();
+
+            $form->addSubmit('delete', 'Hapus')->onClick[] = function () use ($reportId): void {
+                $actor = $this->requireCommunityServiceWriter();
+
+                if (!ctype_digit($reportId)) {
+                    $this->error('ID laporan tidak valid.');
+                }
+
+                try {
+                    $this->communityServiceReportFacade->deleteReport((int) $reportId, (int) $actor->id);
+                    $this->flashMessage('Laporan kerja bakti berhasil dihapus.', 'success');
                 } catch (\RuntimeException $e) {
                     $this->flashMessage($e->getMessage(), 'error');
                 }

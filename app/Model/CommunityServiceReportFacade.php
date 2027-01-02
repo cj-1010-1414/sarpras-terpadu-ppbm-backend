@@ -492,6 +492,483 @@ final class CommunityServiceReportFacade
         $this->unlinkRelativeFiles($photoPaths);
     }
 
+    /**
+     * Fetches a paginated list of reports for Admin or Front display.
+     *
+     * @return array{
+     *   reports: list<object{
+     *     id: int,
+     *     activityDate: string,
+     *     activityDateLabel: string,
+     *     updatedAtLabel: string,
+     *     spotCount: int,
+     *     spotCountWord: string,
+     *     canDelete: bool,
+     *     spots: list<object{id: int, title: string, description: string, authorId: ?int, authorLabel: string, isOwner: bool, isEditable: bool}>,
+     *     photos: list<object{id: int, filePath: string, originalName: string, fileSize: int, uploadedBy: ?int}>,
+     *   }>,
+     *   page: int,
+     *   perPage: int,
+     *   totalReports: int,
+     *   totalPages: int,
+     *   rangeStart: int,
+     *   rangeEnd: int,
+     *   paginationPages: list<?int>,
+     * }
+     */
+    public function getReportsPage(
+        int $page = 1,
+        int $perPage = 5,
+        string $search = '',
+        string $sort = 'terbaru',
+        ?int $actorId = null,
+        bool $isSuperAdmin = false,
+        bool $canWrite = false,
+        bool $includeAuthors = false,
+    ): array {
+        $perPage = max(1, min(50, $perPage));
+        $page = max(1, $page);
+        $direction = $sort === 'terlama' ? 'ASC' : 'DESC';
+
+        [$whereSql, $params] = $this->buildSearchCondition($search, $includeAuthors);
+
+        $fromSql = 'FROM community_service_reports r '
+            . 'LEFT JOIN community_service_spots s ON s.report_id = r.id ';
+        if ($includeAuthors) {
+            $fromSql .= 'LEFT JOIN users u ON u.id = s.author_id ';
+        }
+
+        $totalReports = (int) $this->database->query(
+            "SELECT COUNT(DISTINCT r.id) {$fromSql} {$whereSql}",
+            ...$params,
+        )->fetchField();
+
+        $totalPages = $totalReports > 0 ? (int) ceil($totalReports / $perPage) : 1;
+        $page = min($page, $totalPages);
+        $offset = ($page - 1) * $perPage;
+
+        if ($totalReports === 0) {
+            return [
+                'reports' => [],
+                'page' => 1,
+                'perPage' => $perPage,
+                'totalReports' => 0,
+                'totalPages' => 1,
+                'rangeStart' => 0,
+                'rangeEnd' => 0,
+                'paginationPages' => [],
+            ];
+        }
+
+        $idRows = $this->database->query(
+            "SELECT DISTINCT r.id, r.activity_date {$fromSql} {$whereSql} "
+                . "ORDER BY r.activity_date {$direction}, r.id {$direction} "
+                . 'LIMIT ? OFFSET ?',
+            ...[...$params, $perPage, $offset],
+        )->fetchAll();
+
+        $reportIds = [];
+        foreach ($idRows as $row) {
+            $reportIds[] = (int) $row->id;
+        }
+
+        $reportRowsById = [];
+        foreach ($this->database->table('community_service_reports')->where('id', $reportIds) as $row) {
+            $reportRowsById[(int) $row->id] = $row;
+        }
+
+        $spotsByReport = [];
+        $authorIds = [];
+        $spotRows = $this->database->table('community_service_spots')
+            ->where('report_id', $reportIds)
+            ->order('sort_order ASC, id ASC')
+            ->fetchAll();
+
+        foreach ($spotRows as $row) {
+            $rid = (int) $row->report_id;
+            $spotsByReport[$rid][] = $row;
+            if ($includeAuthors && $row->author_id !== null) {
+                $authorIds[] = (int) $row->author_id;
+            }
+        }
+
+        $authorLabels = $includeAuthors ? $this->loadAuthorLabels($authorIds) : [];
+
+        $photosByReport = [];
+        $photoRows = $this->database->table('community_service_photos')
+            ->where('report_id', $reportIds)
+            ->order('sort_order ASC, id ASC')
+            ->fetchAll();
+
+        foreach ($photoRows as $row) {
+            $photosByReport[(int) $row->report_id][] = $row;
+        }
+
+        $reports = [];
+        foreach ($reportIds as $rid) {
+            $report = $reportRowsById[$rid] ?? null;
+            if (!$report) {
+                continue;
+            }
+
+            $spots = [];
+            $allSpotsOwnedByActor = true;
+            foreach ($spotsByReport[$rid] ?? [] as $sRow) {
+                $authorId = $sRow->author_id !== null ? (int) $sRow->author_id : null;
+                $isOwner = $actorId !== null && $authorId === $actorId;
+                if (!$isOwner) {
+                    $allSpotsOwnedByActor = false;
+                }
+
+                $spots[] = (object) [
+                    'id' => (int) $sRow->id,
+                    'title' => (string) $sRow->title,
+                    'description' => (string) $sRow->description,
+                    'authorId' => $authorId,
+                    'authorLabel' => $includeAuthors
+                        ? ($authorId !== null
+                            ? ($authorLabels[$authorId] ?? 'Pengurus tidak dikenal')
+                            : 'Akun telah dihapus')
+                        : '',
+                    'isOwner' => $isOwner,
+                    'isEditable' => $canWrite && ($isSuperAdmin || $isOwner),
+                ];
+            }
+
+            $photos = [];
+            $allPhotosOwnedByActor = true;
+            foreach ($photosByReport[$rid] ?? [] as $pRow) {
+                $uploadedBy = $pRow->uploaded_by !== null ? (int) $pRow->uploaded_by : null;
+                if ($actorId === null || $uploadedBy !== $actorId) {
+                    $allPhotosOwnedByActor = false;
+                }
+
+                $photos[] = (object) [
+                    'id' => (int) $pRow->id,
+                    'filePath' => (string) $pRow->file_path,
+                    'originalName' => (string) $pRow->original_name,
+                    'fileSize' => (int) $pRow->file_size,
+                    'uploadedBy' => $uploadedBy,
+                ];
+            }
+
+            $activityDate = $report->activity_date instanceof \DateTimeInterface
+                ? $report->activity_date->format('Y-m-d')
+                : (string) $report->activity_date;
+
+            $updatedAt = $report->updated_at instanceof \DateTimeInterface
+                ? $report->updated_at->format('Y-m-d H:i:s')
+                : (string) $report->updated_at;
+
+            $canDelete = $canWrite && (
+                $isSuperAdmin
+                || (
+                    $actorId !== null
+                    && $allPhotosOwnedByActor
+                    && (count($spots) === 0
+                        ? ($report->created_by !== null && (int) $report->created_by === $actorId)
+                        : $allSpotsOwnedByActor)
+                )
+            );
+
+            $spotCount = count($spots);
+
+            $reports[] = (object) [
+                'id' => $rid,
+                'activityDate' => $activityDate,
+                'activityDateLabel' => self::formatIndonesianDate($activityDate),
+                'updatedAtLabel' => self::formatIndonesianDateTime($updatedAt),
+                'spotCount' => $spotCount,
+                'spotCountWord' => self::numberToWordsId($spotCount),
+                'canDelete' => $canDelete,
+                'spots' => $spots,
+                'photos' => $photos,
+            ];
+        }
+
+        return [
+            'reports' => $reports,
+            'page' => $page,
+            'perPage' => $perPage,
+            'totalReports' => $totalReports,
+            'totalPages' => $totalPages,
+            'rangeStart' => $offset + 1,
+            'rangeEnd' => min($totalReports, $offset + count($reports)),
+            'paginationPages' => self::buildPaginationPages($page, $totalPages),
+        ];
+    }
+
+    /**
+     * @return array{0: string, 1: list<int|string>}
+     */
+    private function buildSearchCondition(string $search, bool $includeAuthors): array
+    {
+        $q = trim($search);
+        if ($q === '') {
+            return ['', []];
+        }
+
+        $like = '%' . addcslashes($q, '\\%_') . '%';
+        $orParts = [
+            's.title LIKE ?',
+            's.description LIKE ?',
+            "DATE_FORMAT(r.activity_date, '%Y-%m-%d') LIKE ?",
+        ];
+        $params = [$like, $like, $like];
+
+        if ($includeAuthors) {
+            $orParts[] = 'u.full_name LIKE ?';
+            $orParts[] = 'u.nickname LIKE ?';
+            $params[] = $like;
+            $params[] = $like;
+        }
+
+        // Recognize Indonesian date queries (e.g. "rabu", "desember 2026", "rabu, 30 desember 2026")
+        $dayMap = [
+            'minggu' => 1,
+            'ahad' => 1,
+            'senin' => 2,
+            'selasa' => 3,
+            'rabu' => 4,
+            'kamis' => 5,
+            'jumat' => 6,
+            "jum'at" => 6,
+            'sabtu' => 7,
+        ];
+        $monthMap = [
+            'januari' => 1,
+            'februari' => 2,
+            'maret' => 3,
+            'april' => 4,
+            'mei' => 5,
+            'juni' => 6,
+            'juli' => 7,
+            'agustus' => 8,
+            'september' => 9,
+            'oktober' => 10,
+            'november' => 11,
+            'desember' => 12,
+        ];
+
+        $tokens = preg_split('/[\s,.\-\/]+/', mb_strtolower($q), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $dayOfWeek = null;
+        $dayNum = null;
+        $monthNum = null;
+        $yearNum = null;
+        $isDateOnly = $tokens !== [];
+
+        foreach ($tokens as $tok) {
+            if (isset($dayMap[$tok]) && $dayOfWeek === null) {
+                $dayOfWeek = $dayMap[$tok];
+            } elseif (isset($monthMap[$tok]) && $monthNum === null) {
+                $monthNum = $monthMap[$tok];
+            } elseif (preg_match('/^(19|20|21)\d{2}$/', $tok) === 1 && $yearNum === null) {
+                $yearNum = (int) $tok;
+            } elseif (preg_match('/^\d{1,2}$/', $tok) === 1 && (int) $tok >= 1 && (int) $tok <= 31 && $dayNum === null) {
+                $dayNum = (int) $tok;
+            } else {
+                $isDateOnly = false;
+                break;
+            }
+        }
+
+        // Require at least one day name, month name, or 4-digit year so bare numbers like "30" stay text-only
+        $hasAnchor = $dayOfWeek !== null || $monthNum !== null || $yearNum !== null;
+        if ($isDateOnly && $hasAnchor) {
+            $dateParts = [];
+            if ($dayOfWeek !== null) {
+                $dateParts[] = 'DAYOFWEEK(r.activity_date) = ?';
+                $params[] = $dayOfWeek;
+            }
+            if ($dayNum !== null) {
+                $dateParts[] = 'DAY(r.activity_date) = ?';
+                $params[] = $dayNum;
+            }
+            if ($monthNum !== null) {
+                $dateParts[] = 'MONTH(r.activity_date) = ?';
+                $params[] = $monthNum;
+            }
+            if ($yearNum !== null) {
+                $dateParts[] = 'YEAR(r.activity_date) = ?';
+                $params[] = $yearNum;
+            }
+            $orParts[] = '(' . implode(' AND ', $dateParts) . ')';
+        }
+
+        return ['WHERE (' . implode(' OR ', $orParts) . ')', $params];
+    }
+
+    /**
+     * Returns page numbers with `null` representing an ellipsis ("…").
+     *
+     * @return list<?int>
+     */
+    public static function buildPaginationPages(int $currentPage, int $totalPages): array
+    {
+        if ($totalPages <= 1) {
+            return [];
+        }
+
+        if ($totalPages <= 7) {
+            return range(1, $totalPages);
+        }
+
+        $windowStart = max(1, $currentPage - 1);
+        $windowEnd = min($totalPages, $currentPage + 1);
+
+        if ($currentPage <= 2) {
+            $windowEnd = 3;
+        } elseif ($currentPage >= $totalPages - 1) {
+            $windowStart = $totalPages - 2;
+        }
+
+        $pages = [1];
+
+        if ($windowStart > 2) {
+            $pages[] = null;
+        }
+
+        for ($p = max(2, $windowStart); $p <= min($totalPages - 1, $windowEnd); $p++) {
+            $pages[] = $p;
+        }
+
+        if ($windowEnd < $totalPages - 1) {
+            $pages[] = null;
+        }
+
+        $pages[] = $totalPages;
+
+        return $pages;
+    }
+
+    public static function formatIndonesianDate(string $ymd): string
+    {
+        $days = [
+            1 => 'Senin',
+            2 => 'Selasa',
+            3 => 'Rabu',
+            4 => 'Kamis',
+            5 => 'Jumat',
+            6 => 'Sabtu',
+            7 => 'Minggu',
+        ];
+        $months = [
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
+        ];
+
+        $dt = \DateTimeImmutable::createFromFormat('!Y-m-d', trim($ymd));
+        if (!$dt) {
+            return $ymd;
+        }
+
+        return sprintf(
+            '%s, %d %s %s',
+            $days[(int) $dt->format('N')],
+            (int) $dt->format('j'),
+            $months[(int) $dt->format('n')],
+            $dt->format('Y'),
+        );
+    }
+
+    public static function formatIndonesianDateTime(string $ymdHis): string
+    {
+        $days = [
+            1 => 'Senin',
+            2 => 'Selasa',
+            3 => 'Rabu',
+            4 => 'Kamis',
+            5 => 'Jumat',
+            6 => 'Sabtu',
+            7 => 'Minggu',
+        ];
+        $months = [
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
+        ];
+
+        $dt = \DateTimeImmutable::createFromFormat('Y-m-d H:i:s', trim($ymdHis))
+            ?: date_create_immutable(trim($ymdHis));
+        if (!$dt) {
+            return $ymdHis;
+        }
+
+        return sprintf(
+            '%s, %d %s %s, jam %s',
+            $days[(int) $dt->format('N')],
+            (int) $dt->format('j'),
+            $months[(int) $dt->format('n')],
+            $dt->format('Y'),
+            $dt->format('H.i'),
+        );
+    }
+
+    public static function numberToWordsId(int $n): string
+    {
+        $num = max(0, $n);
+        $satuan = [
+            'nol',
+            'satu',
+            'dua',
+            'tiga',
+            'empat',
+            'lima',
+            'enam',
+            'tujuh',
+            'delapan',
+            'sembilan',
+            'sepuluh',
+            'sebelas',
+        ];
+
+        if ($num < 12) {
+            return $satuan[$num];
+        }
+        if ($num < 20) {
+            return $satuan[$num - 10] . ' belas';
+        }
+        if ($num < 100) {
+            $puluh = intdiv($num, 10);
+            $sisa = $num % 10;
+            return $sisa === 0
+                ? $satuan[$puluh] . ' puluh'
+                : $satuan[$puluh] . ' puluh ' . $satuan[$sisa];
+        }
+        if ($num < 200) {
+            $sisa = $num - 100;
+            return $sisa === 0 ? 'seratus' : 'seratus ' . self::numberToWordsId($sisa);
+        }
+        if ($num < 1000) {
+            $ratus = intdiv($num, 100);
+            $sisa = $num % 100;
+            return $sisa === 0
+                ? $satuan[$ratus] . ' ratus'
+                : $satuan[$ratus] . ' ratus ' . self::numberToWordsId($sisa);
+        }
+
+        return (string) $num;
+    }
+
     private function validateDate(string $activityDate): string
     {
         $trimmed = trim($activityDate);
@@ -602,7 +1079,7 @@ final class CommunityServiceReportFacade
             $sapaan = $row->way_of_address
                 ? (UserFacade::WAY_OF_ADDRESS_OPTIONS[$row->way_of_address] ?? $row->way_of_address)
                 : '';
-            $name = $row->full_name ?: ($row->nickname ?: $row->phone);
+            $name = $row->nickname ?: ($row->full_name ?: $row->phone);
             $labels[(int) $row->id] = trim($sapaan . ' ' . $name);
         }
 
