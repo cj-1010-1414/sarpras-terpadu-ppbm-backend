@@ -2,6 +2,10 @@
   Tulis Laporan Kerja Bakti
 {/block}
 
+{block script}
+  <script type="module" n:asset="adminForms/communityServiceReport.js"></script>
+{/block}
+
 {block content}
 
 <main class="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 min-w-0">
@@ -11,9 +15,10 @@
     >
       <div>
         <a
-          href="/blog/index.html"
+          n:href="Admin:communityServiceReport"
           class="btn btn-xs btn-ghost px-0 gap-1 text-base-content/65 hover:text-primary mb-1"
-          ><svg
+        >
+          <svg
             class="w-4 h-4 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
@@ -21,18 +26,24 @@
             stroke-width="1.75"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
           >
             <path d="m15 18-6-6 6-6" />
           </svg>
-          Kembali ke Laporan Harian</a
-        >
+          Kembali ke Laporan Kerja Bakti
+        </a>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
-          Tulis Laporan Harian
+          Formulir Laporan Kerja Bakti
         </h1>
+        <p class="text-sm text-base-content/70 mt-0.5">
+          Catat tanggal pelaksanaan, titik kerja bakti beserta
+          uraiannya, dan foto dokumentasi opsional.
+        </p>
       </div>
       <span
-        class="badge badge-sm bg-primary/10 text-primary border-primary/25 gap-1.5 self-start sm:self-auto"
-        ><svg
+        class="badge badge-sm bg-primary/10 text-primary border-primary/25 gap-1.5 self-start sm:self-auto shrink-0"
+      >
+        <svg
           class="w-3.5 h-3.5 shrink-0"
           viewBox="0 0 24 24"
           fill="none"
@@ -40,201 +51,640 @@
           stroke-width="1.75"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <rect x="3" y="11" width="18" height="11" rx="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          <circle cx="12" cy="8" r="4" />
+          <path d="M20 21a8 8 0 0 0-16 0" />
         </svg>
-        Penulis terkunci: Atok Fakhrudin</span
-      >
+        Pengisi saat ini: {$currentWriterName}
+      </span>
     </div>
 
-    <form class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="ppbm-card lg:col-span-8 p-5 sm:p-6 space-y-4">
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend text-xs font-semibold">
-            Judul Laporan <span class="text-error">*</span>
-          </legend>
-          <input
-            type="text"
-            name="title"
-            placeholder="Contoh: Pengecekan Jalur Pipa Tandon Utara"
-            class="input input-sm w-full border-base-300 bg-base-100"
-            required
-          />
-        </fieldset>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend text-xs font-semibold">
-              Tanggal Kegiatan <span class="text-error">*</span>
-            </legend>
-            <input
-              type="date"
-              name="activity_date"
-              value="2026-12-26"
-              class="input input-sm w-full border-base-300 bg-base-100 tabular-nums"
-              required
-            />
-          </fieldset>
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend text-xs font-semibold">
-              Divisi Terkait <span class="text-error">*</span>
-            </legend>
-            <select
-              name="division_id"
-              class="select select-sm w-full border-base-300 bg-base-100"
-              required
-            >
-              <option value="">Pilih divisi…</option>
-              <option value="air">Air &amp; Sanitasi</option>
-              <option value="listrik">
-                Kelistrikan &amp; Penerangan
-              </option>
-              <option value="bangunan">Bangunan &amp; Renovasi</option>
-              <option value="inventaris">
-                Inventaris &amp; Gudang
-              </option>
-              <option value="kebersihan">
-                Kebersihan &amp; Lingkungan
-              </option>
-            </select>
-          </fieldset>
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend text-xs font-semibold">
-              Ruang / Area
-            </legend>
-            <select
-              name="room_id"
-              class="select select-sm w-full border-base-300 bg-base-100"
-            >
-              <option value="">Area Umum / Pondok</option>
-              <option value="R-01">Masjid Utama</option>
-              <option value="R-02">Gedung Asrama Putra</option>
-              <option value="R-03">Aula Serbaguna</option>
-              <option value="R-04">Gudang Sarpras</option>
-            </select>
-          </fieldset>
-        </div>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend text-xs font-semibold">
-            Ringkasan Singkat <span class="text-error">*</span>
-          </legend>
-          <input
-            type="text"
-            name="excerpt"
-            maxlength="160"
-            placeholder="Satu kalimat intisari pekerjaan yang dilakukan…"
-            class="input input-sm w-full border-base-300 bg-base-100"
-            required
-          />
-        </fieldset>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend text-xs font-semibold">
-            Uraian Laporan Lengkap <span class="text-error">*</span>
-          </legend>
-          <textarea
-            name="body"
-            rows="8"
-            placeholder="Tuliskan kondisi awal, tindakan yang diambil, material/perkakas yang terpakai, serta catatan tindak lanjut…"
-            class="textarea w-full border-base-300 bg-base-100 text-sm leading-relaxed"
-            required
-          ></textarea>
-        </fieldset>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend text-xs font-semibold">
-            Foto Dokumentasi (Opsional)
-          </legend>
-          <div class="ppbm-subcard p-3.5 space-y-2">
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              class="file-input file-input-sm w-full border-base-300 bg-base-100"
-              data-image-input
-              data-max-bytes="512000"
-              data-status-target="#blog-photo-status"
-            />
-            <p
-              id="blog-photo-status"
-              class="text-xs text-base-content/60"
-            >
-              Format JPG/PNG/WebP. Disarankan ukuran ringkas agar hemat
-              penyimpanan hosting.
-            </p>
-          </div>
-        </fieldset>
-      </div>
+    <form
+      n:name="communityServiceReportForm"
+      enctype="multipart/form-data"
+      class="space-y-5"
+      data-spot-repeater
+      data-min-items="1"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Kolom Kiri: Tanggal, Teks Pembuka Otomatis, & Titik Kerja Bakti -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Tanggal & Teks Pembuka Otomatis -->
+          <div class="ppbm-card p-5 sm:p-6 space-y-4">
+            <div class="border-b border-base-300 pb-3">
+              <h2 class="font-semibold text-base">Tanggal Kegiatan</h2>
+              <p class="text-xs text-base-content/60">
+                Tanda <span class="text-error">*</span> menandakan kolom
+                wajib diisi.
+              </p>
+            </div>
 
-      <div class="lg:col-span-4 space-y-4">
-        <div class="ppbm-card p-5 space-y-4">
-          <h2
-            class="font-semibold text-sm border-b border-base-300 pb-2.5"
-          >
-            Publikasi &amp; Otoritas
-          </h2>
-          <fieldset class="fieldset">
-            <legend class="fieldset-legend text-xs font-semibold">
-              Status Laporan
-            </legend>
-            <select
-              name="status"
-              class="select select-sm w-full border-base-300 bg-base-100"
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end"
             >
-              <option value="published">
-                Terbit (Tampil di Daftar)
-              </option>
-              <option value="draft">Draf (Simpan Pribadi)</option>
-            </select>
-          </fieldset>
-          <div class="ppbm-subcard p-3.5 text-xs space-y-1.5">
-            <p
-              class="font-semibold text-base-content flex items-center gap-1.5"
+              <fieldset class="fieldset">
+                <legend class="fieldset-legend text-xs font-semibold">
+                  Pilih Tanggal Kerja Bakti
+                  <span class="text-error">*</span>
+                </legend>
+                <input
+                  n:name="activity_date"
+                  aria-label="Tanggal Kegiatan Kerja Bakti"
+                  class="input input-sm w-full border-base-300 bg-base-100 tabular-nums"
+                />
+              </fieldset>
+
+              <div
+                class="ppbm-subcard px-3 py-2 flex items-center justify-between gap-2 text-xs"
+              >
+                <span class="text-base-content/65"
+                  >Jumlah titik tercatat</span
+                >
+                <span
+                  class="badge badge-sm bg-primary/10 text-primary border-primary/25 font-semibold tabular-nums"
+                >
+                  <span data-spot-count>3</span>&nbsp;titik
+                </span>
+              </div>
+            </div>
+
+            <!-- Teks Pembuka Nonaktif / Otomatis -->
+            <fieldset class="fieldset">
+              <legend
+                class="fieldset-legend w-full flex items-center justify-between gap-2 text-xs font-semibold"
+              >
+                <span
+                  class="inline-flex items-center gap-1.5 text-base-content/75"
+                >
+                  <svg
+                    class="w-3.5 h-3.5 shrink-0 opacity-70"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  Kalimat Pembuka (Tidak Dapat Diubah)
+                </span>
+                <span class="badge badge-xs badge-ghost font-medium"
+                  >Otomatis</span
+                >
+              </legend>
+              <div
+                aria-disabled="true"
+                class="w-full rounded-lg border border-base-300 bg-base-200/80 px-3.5 py-2.5 text-sm text-base-content/70 cursor-not-allowed select-none"
+              >
+                <p data-spot-sentence>
+                  Telah berlangsung kerja bakti di
+                  <strong
+                    data-spot-word
+                    class="font-semibold text-base-content/85"
+                    >tiga</strong
+                  >
+                  titik:
+                </p>
+              </div>
+              <p class="text-[11px] text-base-content/55 mt-1">
+                Kata jumlah titik otomatis mengikuti banyaknya baris
+                titik kerja bakti di bawah ini.
+              </p>
+            </fieldset>
+          </div>
+
+          <!-- Daftar Titik Kerja Bakti (Repeater) -->
+          <div class="ppbm-card p-5 sm:p-6 space-y-4">
+            <div
+              class="border-b border-base-300 pb-3 flex items-start justify-between gap-3"
+            >
+              <div>
+                <h2 class="font-semibold text-base">
+                  Daftar Titik Kerja Bakti
+                  <span class="text-error">*</span>
+                </h2>
+                <p class="text-xs text-base-content/60">
+                  Tambahkan lokasi dan uraian pekerjaan. Titik milik
+                  pengurus lain terkunci dan tidak dapat Anda sunting.
+                </p>
+              </div>
+              <span
+                class="badge badge-xs bg-base-200 text-base-content/75 border-base-300 font-semibold tabular-nums shrink-0 mt-0.5"
+              >
+                <span data-spot-count-badge>3</span>&nbsp;baris
+              </span>
+            </div>
+
+            <div class="space-y-3" data-spot-list>
+              {foreach $spots as $spot}
+                {if $spot->isEditable}
+                  {* Editable spot: milik Anda (atau super_admin) *}
+                  <div
+                    class="ppbm-subcard p-3.5 sm:p-4 space-y-3"
+                    data-spot-item
+                  >
+                    <input type="hidden" name="spot_ids[]" value="{$spot->id ?? ''}" />
+
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-spot-index
+                          class="w-6 h-6 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-primary flex items-center justify-center shrink-0 tabular-nums"
+                          >{$iterator->counter}</span
+                        >
+                        <span class="text-xs font-semibold text-base-content">
+                          Titik Kerja Bakti
+                        </span>
+                        <span
+                          class="badge badge-xs bg-primary/15 text-primary border-primary/25 font-medium"
+                          >{$spot->isOwner ? 'Anda' : $spot->authorLabel}</span
+                        >
+                      </div>
+                      <button
+                        type="button"
+                        data-spot-remove
+                        class="btn btn-xs btn-ghost btn-square text-base-content/45 hover:text-error hover:bg-error/10 disabled:opacity-30 disabled:pointer-events-none"
+                        aria-label="Hapus titik kerja bakti"
+                        title="Hapus titik"
+                      >
+                        <svg
+                          class="w-4 h-4 shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                      <fieldset class="fieldset">
+                        <legend class="fieldset-legend text-[11px] font-semibold">
+                          Nama Titik / Lokasi
+                          <span class="text-error">*</span>
+                        </legend>
+                        <input
+                          type="text"
+                          name="spot_titles[]"
+                          value="{$spot->title}"
+                          placeholder="Contoh: Masjid, Lapangan, MCK Utara"
+                          class="input input-sm w-full border-base-300 bg-base-100"
+                          required
+                        />
+                      </fieldset>
+                      <fieldset class="fieldset">
+                        <legend class="fieldset-legend text-[11px] font-semibold">
+                          Uraian Pekerjaan <span class="text-error">*</span>
+                        </legend>
+                        <textarea
+                          name="spot_descriptions[]"
+                          rows="2"
+                          placeholder="Contoh: Pengecoran tembok tahap dua"
+                          class="textarea textarea-sm w-full border-base-300 bg-base-100 text-sm leading-snug resize-y min-h-[58px]"
+                          required
+                        >{$spot->description}</textarea>
+                      </fieldset>
+                    </div>
+                  </div>
+                {else}
+                  {* Locked spot: milik pengurus lain *}
+                  <div
+                    class="rounded-lg border border-dashed border-base-300 bg-base-200/60 p-3.5 sm:p-4 space-y-3"
+                    data-spot-item
+                    data-spot-locked="true"
+                  >
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span
+                          data-spot-index
+                          class="w-6 h-6 rounded-full bg-base-100 border border-base-300 text-xs font-semibold text-base-content/55 flex items-center justify-center shrink-0 tabular-nums"
+                          >{$iterator->counter}</span
+                        >
+                        <span class="text-xs font-semibold text-base-content/65">
+                          Titik Kerja Bakti
+                        </span>
+                        <span class="badge badge-xs badge-ghost gap-1 font-medium">
+                          <svg
+                            class="w-3 h-3 shrink-0"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                          </svg>
+                          Terkunci · {$spot->authorLabel}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        data-spot-remove
+                        disabled
+                        class="btn btn-xs btn-ghost btn-square opacity-30 pointer-events-none"
+                        aria-label="Titik terkunci tidak dapat dihapus"
+                        title="Hanya penulis titik yang dapat menghapus"
+                      >
+                        <svg
+                          class="w-4 h-4 shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="3" y="11" width="18" height="11" rx="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                      <fieldset class="fieldset">
+                        <legend class="fieldset-legend text-[11px] font-semibold text-base-content/60">
+                          Nama Titik / Lokasi
+                        </legend>
+                        <input
+                          type="text"
+                          value="{$spot->title}"
+                          disabled
+                          class="input input-sm w-full border-base-300 bg-base-200/80 text-base-content/60 cursor-not-allowed"
+                        />
+                      </fieldset>
+                      <fieldset class="fieldset">
+                        <legend class="fieldset-legend text-[11px] font-semibold text-base-content/60">
+                          Uraian Pekerjaan
+                        </legend>
+                        <textarea
+                          rows="2"
+                          disabled
+                          class="textarea textarea-sm w-full border-base-300 bg-base-200/80 text-base-content/60 text-sm leading-snug resize-none min-h-[58px] cursor-not-allowed"
+                        >{$spot->description}</textarea>
+                      </fieldset>
+                    </div>
+                  </div>
+                {/if}
+              {/foreach}
+            </div>
+
+            <button
+              type="button"
+              data-spot-add
+              class="btn btn-sm btn-outline border-dashed border-base-300 hover:border-primary hover:bg-primary/5 hover:text-primary w-full justify-center gap-1.5"
+            >
+              <svg
+                class="w-4 h-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Tambah Titik Kerja Bakti
+            </button>
+
+            <!-- Template Baris Titik Baru (tanpa injeksi string HTML) -->
+            <template data-spot-template>
+              <div
+                class="ppbm-subcard p-3.5 sm:p-4 space-y-3"
+                data-spot-item
+              >
+                <input type="hidden" name="spot_ids[]" value="" />
+
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span
+                      data-spot-index
+                      class="w-6 h-6 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-primary flex items-center justify-center shrink-0 tabular-nums"
+                    ></span>
+                    <span
+                      class="text-xs font-semibold text-base-content"
+                    >
+                      Titik Kerja Bakti
+                    </span>
+                    <span
+                      class="badge badge-xs bg-primary/15 text-primary border-primary/25 font-medium"
+                      >Anda</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    data-spot-remove
+                    class="btn btn-xs btn-ghost btn-square text-base-content/45 hover:text-error hover:bg-error/10 disabled:opacity-30 disabled:pointer-events-none"
+                    aria-label="Hapus titik kerja bakti"
+                    title="Hapus titik"
+                  >
+                    <svg
+                      class="w-4 h-4 shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 6h18" />
+                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="space-y-2.5">
+                  <fieldset class="fieldset">
+                    <legend
+                      class="fieldset-legend text-[11px] font-semibold"
+                    >
+                      Nama Titik / Lokasi
+                      <span class="text-error">*</span>
+                    </legend>
+                    <input
+                      type="text"
+                      name="spot_titles[]"
+                      placeholder="Contoh: Gudang Sarpras, Aula, Taman"
+                      class="input input-sm w-full border-base-300 bg-base-100"
+                      required
+                    />
+                  </fieldset>
+                  <fieldset class="fieldset">
+                    <legend
+                      class="fieldset-legend text-[11px] font-semibold"
+                    >
+                      Uraian Pekerjaan <span class="text-error">*</span>
+                    </legend>
+                    <textarea
+                      name="spot_descriptions[]"
+                      rows="2"
+                      placeholder="Tuliskan kegiatan yang dilaksanakan di titik ini…"
+                      class="textarea textarea-sm w-full border-base-300 bg-base-100 text-sm leading-snug resize-y min-h-[58px]"
+                      required
+                    ></textarea>
+                  </fieldset>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Unggah Foto Dokumentasi (Opsional, Repeatable) & Info Aturan -->
+        <div class="lg:col-span-5 space-y-5">
+          <div
+            class="ppbm-card p-5 sm:p-6 space-y-4"
+            data-photo-repeater
+            data-min-items="0"
+          >
+            <div
+              class="border-b border-base-300 pb-3 flex items-start justify-between gap-2"
+            >
+              <div>
+                <h2 class="font-semibold text-base">
+                  Foto Dokumentasi
+                  <span class="text-xs font-normal text-base-content/55"
+                    >(Opsional)</span
+                  >
+                </h2>
+                <p class="text-xs text-base-content/60">
+                  Unggah satu atau beberapa foto kegiatan dalam format
+                  JPG, PNG, atau WebP (disarankan ≤ 200 KB per foto).
+                </p>
+              </div>
+              <span
+                class="badge badge-xs bg-base-200 text-base-content/75 border-base-300 font-semibold tabular-nums shrink-0 mt-0.5"
+              >
+                <span data-photo-count>1</span>&nbsp;foto
+              </span>
+            </div>
+
+            <div data-deleted-photos class="hidden"></div>
+
+            <div class="space-y-3" data-photo-list>
+              {foreach $existingPhotos as $photo}
+                <div class="ppbm-subcard p-3 flex items-start gap-3" data-photo-item data-existing-photo-id="{$photo->id}">
+                  <div class="w-20 sm:w-24 aspect-[4/3] rounded-md border border-base-300 bg-base-200 overflow-hidden shrink-0">
+                    <img
+                      src="{$basePath}/{$photo->filePath}"
+                      alt="Foto dokumentasi {$photo->originalName}"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold text-base-content">
+                        Foto <span data-photo-index class="tabular-nums">{$iterator->counter}</span>
+                      </span>
+                      <button
+                        type="button"
+                        data-photo-remove
+                        n:attr="disabled: !$photo->canDelete, data-photo-locked: !$photo->canDelete"
+                        class="btn btn-xs btn-ghost btn-square text-base-content/45 hover:text-error hover:bg-error/10 disabled:opacity-30 disabled:pointer-events-none"
+                        aria-label="Hapus foto tersimpan"
+                        title="{$photo->canDelete ? 'Hapus foto' : 'Hanya pengunggah foto yang dapat menghapus'}"
+                      >
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </button>
+                    </div>
+                    <p class="text-[11px] text-base-content/60 leading-snug">
+                      Tersimpan · {number_format($photo->fileSize / 1024, 1)} KB
+                    </p>
+                  </div>
+                </div>
+              {/foreach}
+            </div>
+
+            <div
+              data-photo-empty
+              class="hidden rounded-lg border border-dashed border-base-300 py-5 px-4 text-center text-xs text-base-content/60"
+            >
+              Belum ada slot foto. Laporan tetap dapat disimpan tanpa
+              foto.
+            </div>
+
+            <button
+              type="button"
+              data-photo-add
+              class="btn btn-xs sm:btn-sm btn-outline border-dashed border-base-300 hover:border-primary hover:bg-primary/5 hover:text-primary w-full justify-center gap-1.5"
             >
               <svg
                 class="w-3.5 h-3.5 shrink-0"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Tambah Foto
+            </button>
+
+            <!-- Template Slot Foto Baru -->
+            <template data-photo-template>
+              <div
+                class="ppbm-subcard p-3 flex items-start gap-3"
+                data-photo-item
+              >
+                <div
+                  class="w-20 sm:w-24 aspect-[4/3] rounded-md border border-base-300 bg-base-200 overflow-hidden shrink-0"
+                >
+                  <img
+                    data-photo-preview
+                    alt="Pratinjau foto dokumentasi"
+                    class="w-full h-full object-cover hidden"
+                  />
+                  <div
+                    data-photo-placeholder
+                    class="ppbm-grid-bg w-full h-full flex items-center justify-center text-base-content/45"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <circle cx="9" cy="9" r="2" />
+                      <path
+                        d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      class="text-xs font-semibold text-base-content"
+                    >
+                      Foto
+                      <span
+                        data-photo-index
+                        class="tabular-nums"
+                      ></span>
+                    </span>
+                    <button
+                      type="button"
+                      data-photo-remove
+                      class="btn btn-xs btn-ghost btn-square text-base-content/45 hover:text-error hover:bg-error/10"
+                      aria-label="Hapus slot foto"
+                      title="Hapus foto"
+                    >
+                      <svg
+                        class="w-3.5 h-3.5 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 6h18" />
+                        <path
+                          d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"
+                        />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                      </svg>
+                    </button>
+                  </div>
+                  <input
+                    type="file"
+                    name="photos[]"
+                    accept="image/jpeg,image/png,image/webp"
+                    class="file-input file-input-sm w-full border-base-300 bg-base-100"
+                    data-photo-input
+                    data-max-bytes="204800"
+                  />
+                  <p
+                    data-photo-status
+                    class="text-[11px] text-base-content/60 leading-snug"
+                  >
+                    JPG, PNG, atau WebP · Maks. 200 KB.
+                  </p>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div
+            class="ppbm-card p-5 space-y-2 text-xs text-base-content/70"
+          >
+            <p
+              class="font-semibold text-base-content flex items-center gap-1.5"
+            >
+              <svg
+                class="w-3.5 h-3.5 shrink-0 text-primary"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
                 stroke-width="1.75"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                aria-hidden="true"
               >
                 <rect x="3" y="11" width="18" height="11" rx="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
-              Identitas Penulis Terkunci
+              Aturan Penyuntingan Titik
             </p>
-            <p class="text-base-content/70 leading-relaxed">
-              Laporan ini tercatat atas nama
-              <strong>Atok Fakhrudin</strong>. Rekan admin lain hanya
-              bisa membaca isi laporan tanpa dapat mengubah atau
-              menghapusnya.
-            </p>
-          </div>
-          <div class="flex flex-col gap-2 pt-2">
-            <button type="submit" class="btn btn-sm btn-primary w-full">
-              Simpan Laporan
-            </button>
-            <a
-              href="/blog/index.html"
-              class="btn btn-sm btn-ghost w-full"
-              >Batalkan</a
-            >
+            <ul class="list-disc list-inside space-y-1 leading-relaxed">
+              <li>
+                Semua pengurus dapat menambah laporan atau menambahkan
+                titik baru pada tanggal yang sama.
+              </li>
+              <li>
+                Setiap titik hanya dapat diubah atau dihapus oleh
+                pengurus yang menulisnya.
+              </li>
+              <li>
+                Foto bersifat opsional; Anda bisa menambahkan hingga
+                beberapa foto sekaligus.
+              </li>
+            </ul>
           </div>
         </div>
-        <div
-          class="ppbm-card p-5 space-y-2 text-xs text-base-content/70"
+      </div>
+
+      <!-- Bar Aksi Formulir -->
+      <div
+        class="ppbm-card px-5 py-4 flex flex-wrap items-center justify-end gap-2"
+      >
+        <a n:href="Admin:communityServiceReport" class="btn btn-sm btn-ghost">Batal</a>
+        <button
+          type="reset"
+          class="btn btn-sm btn-outline border-base-300"
         >
-          <p class="font-semibold text-base-content">
-            Panduan Penulisan Singkat
-          </p>
-          <ul class="list-disc list-inside space-y-1 leading-relaxed">
-            <li>Sebutkan lokasi ruang secara spesifik.</li>
-            <li>Catat jumlah alat/bahan yang dipakai.</li>
-            <li>
-              Jika butuh pembelian lanjutan, buat entri terpisah di
-              <strong>Laporan Kebutuhan</strong>.
-            </li>
-          </ul>
-        </div>
+          Atur Ulang
+        </button>
+        <button n:name="send" type="submit" class="btn btn-sm btn-primary px-5">
+          Simpan Laporan
+        </button>
       </div>
     </form>
   </section>

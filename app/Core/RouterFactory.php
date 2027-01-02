@@ -34,7 +34,7 @@ final class RouterFactory
         $router->addRoute('admin/sub-bidang', 'Admin:division');
         $router->addRoute('admin/pengurus-peran', 'Admin:administratorRole');
         // Admin Form Pages
-        $router->addRoute('admin/laporan-kerja-bakti/tulis', 'AdminForms:communityServiceReport');
+        $router->addRoute('admin/laporan-kerja-bakti/tulis[/<id \d+>]', 'AdminForms:communityServiceReport');
         $router->addRoute('admin/laporan-kebutuhan/tulis', 'AdminForms:necessityReport');
         $router->addRoute('admin/peralatan-perlengkapan/tambah', 'AdminForms:toolEquipment');
         $router->addRoute('admin/ruang-area/tambah', 'AdminForms:roomArea');
@@ -42,6 +42,7 @@ final class RouterFactory
 
         // Front Pages
         $router->addRoute('', 'Front:default');
+        $router->addRoute('blog-kerja-bakti', 'Front:communityService');
         $router->addRoute('struktur-kepengurusan', 'Front:organizationalStructure');
 
         // Catch All Routes

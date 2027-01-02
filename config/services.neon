@@ -2,6 +2,7 @@ services:
 	- App\Core\RouterFactory::createRouter
 	- App\Model\UserFacade
 	- App\Model\AvatarStorage(%wwwDir%)
+	- App\Model\CommunityServiceReportFacade(wwwDir: %wwwDir%)
 
 
 search:

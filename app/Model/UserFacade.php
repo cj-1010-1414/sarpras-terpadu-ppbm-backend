@@ -366,4 +366,126 @@ final class UserFacade implements Authenticator
 
         return $avatarPath;
     }
+
+    public const PERM_COMMUNITY_SERVICE_WRITE = 'community_service_report.write';
+
+    public const PERMISSION_OPTIONS = [
+        self::PERM_COMMUNITY_SERVICE_WRITE => 'Tulis Laporan Kerja Bakti',
+        // Register future module permissions here
+    ];
+
+    /** @var array<int, list<string>> */
+    private array $permissionCache = [];
+
+    /**
+     * Checks whether an account can perform a specific action.
+     * super_admin always passes; regular admins need an explicit row in user_permissions.
+     */
+    public function hasPermission(ActiveRow $actor, string $permission): bool
+    {
+        if ($actor->status !== 'approved') {
+            return false;
+        }
+
+        if ($actor->role === 'super_admin') {
+            return true;
+        }
+
+        if ($actor->role !== 'admin') {
+            return false;
+        }
+
+        if (!array_key_exists($permission, self::PERMISSION_OPTIONS)) {
+            return false;
+        }
+
+        return in_array($permission, $this->getUserPermissions((int) $actor->id), true);
+    }
+
+    /**
+     * Returns explicit permission keys granted to a user (cached per request).
+     *
+     * @return list<string>
+     */
+    public function getUserPermissions(int $userId): array
+    {
+        if (isset($this->permissionCache[$userId])) {
+            return $this->permissionCache[$userId];
+        }
+
+        /** @var list<string> $rows */
+        $rows = array_values(
+            $this->database->table('user_permissions')
+                ->select('permission')
+                ->where('user_id', $userId)
+                ->order('permission ASC')
+                ->fetchPairs(null, 'permission'),
+        );
+
+        $this->permissionCache[$userId] = $rows;
+        return $rows;
+    }
+
+    /**
+     * Replaces an admin's granted permissions (super_admin only).
+     * Diffs against existing rows so granted_by/granted_at stay intact for unchanged grants.
+     *
+     * @param list<string> $permissions
+     */
+    public function setUserPermissions(int $targetUserId, array $permissions, int $actorId): void
+    {
+        $actor = $this->getAccessState($actorId);
+        if (!$actor || $actor->status !== 'approved' || $actor->role !== 'super_admin') {
+            throw new \RuntimeException('Akses ditolak. Khusus super admin.');
+        }
+
+        $target = $this->getAccessState($targetUserId);
+        if (!$target || $target->status !== 'approved') {
+            throw new \RuntimeException('Akun pengurus tidak ditemukan atau belum disetujui.');
+        }
+
+        if ($target->role !== 'admin') {
+            throw new \RuntimeException('Hak akses granular hanya berlaku untuk akun dengan role admin.');
+        }
+
+        $desired = [];
+        foreach ($permissions as $perm) {
+            if (!array_key_exists($perm, self::PERMISSION_OPTIONS)) {
+                throw new \InvalidArgumentException("Hak akses tidak dikenali: {$perm}");
+            }
+            $desired[] = $perm;
+        }
+        $desired = array_values(array_unique($desired));
+
+        $current = $this->getUserPermissions($targetUserId);
+        $toDelete = array_values(array_diff($current, $desired));
+        $toInsert = array_values(array_diff($desired, $current));
+
+        $this->database->beginTransaction();
+        try {
+            if ($toDelete !== []) {
+                $this->database->table('user_permissions')
+                    ->where('user_id', $targetUserId)
+                    ->where('permission', $toDelete)
+                    ->delete();
+            }
+
+            foreach ($toInsert as $perm) {
+                $this->database->table('user_permissions')->insert([
+                    'user_id' => $targetUserId,
+                    'permission' => $perm,
+                    'granted_by' => $actorId,
+                ]);
+            }
+
+            $this->database->commit();
+        } catch (\Throwable $e) {
+            if ($this->database->getConnection()->getPdo()->inTransaction()) {
+                $this->database->rollBack();
+            }
+            throw $e;
+        }
+
+        unset($this->permissionCache[$targetUserId]);
+    }
 }

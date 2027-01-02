@@ -8,8 +8,8 @@
 
     {asset 'front/style.css'}
 
-    {asset 'front/mode-DlnLpC0H.js'}
-    {asset 'front/navbar-PVgblfsG.js'}
+    {asset 'front/mode.js'}
+    {asset 'front/navbar.js'}
   	{asset? 'main.js'}
   </head>
 
@@ -114,7 +114,7 @@
             Depan
           </a>
           <a
-            href="/pages/blog-kerja-bakti/"
+            n:href="Front:communityService"
             class="btn btn-ghost btn-sm font-medium"
           >
             Blog Kerja Bakti
@@ -539,7 +539,7 @@
               <a href="/pages/home/">Depan</a>
             </li>
             <li>
-              <a href="/pages/blog-kerja-bakti/">Blog Kerja Bakti</a>
+              <a n:href="Front:communityService">Blog Kerja Bakti</a>
             </li>
             <li>
               <a href="/pages/laporan-kebutuhan-lapangan/">
@@ -1083,7 +1083,7 @@
               </li>
               <li>
                 <a
-                  href="/pages/blog-kerja-bakti/"
+                  n:href="Front:communityService"
                   class="link link-hover hover:text-primary transition-colors"
                 >
                   Blog Kerja Bakti
@@ -1356,7 +1356,10 @@
       </div>
     </footer>
 
-    {asset 'front/toastDismiss.js'}
     {asset 'front/netteForms.min.js'}
+    {asset 'front/toastDismiss.js'}
+    {ifset script}
+      {include script}
+    {/ifset}
   </body>
 </html>

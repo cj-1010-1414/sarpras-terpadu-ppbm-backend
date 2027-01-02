@@ -21,6 +21,10 @@ node_modules/
 !/www/uploads/**/.htaccess
 !/www/uploads/**/.gitkeep
 
+/www/uploads/community-service/*
+!/www/uploads/community-service/.gitkeep
+!/www/uploads/community-service/.htaccess
+
 # --- OS & editor files ---
 .DS_Store
 Thumbs.db
